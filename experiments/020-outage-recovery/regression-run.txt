@@ -1,0 +1,22 @@
+=== recovery ===
+OUTAGE: Recovery, start 1882ms, end 3382ms, 872 dropped during blackout, 7 queued packets purged
+OUTAGE PEER 0: 401 stall ticks during blackout; 0 steps after the first second of blackout; final head 24, confirmed 24, ack 24
+OUTAGE PEER 1: 76 stall ticks during blackout; 0 steps after the first second of blackout; final head 24, confirmed 24, ack 24
+PASS: 12 exact checkpoints, 49152 RAM words, 230400 pixels, 7168 PCM samples
+RELAY: 2290 ingress, 1168 dropped, 183 duplicate deliveries scheduled, 1287 delivered, 11 pending
+PEER 0: 24 inputs, 13 predictions, 11 corrections, 19 replayed frames, 977 stalls, 4 peak speculation, 4 peak unacked, 65 commands, 205 MMIO retries (43 after acceptance, 22 skipped doorbells), 5253 bus reads, 332 writes
+TRACE 0: [(737, 4), (3817, 8), (4360, 12), (4891, 16), (5874, 20), (6374, 24)]
+PEER 1: 24 inputs, 22 predictions, 18 corrections, 39 replayed frames, 172 stalls, 4 peak speculation, 4 peak unacked, 72 commands, 259 MMIO retries (48 after acceptance, 24 skipped doorbells), 7600 bus reads, 363 writes
+TRACE 1: [(1363, 4), (1877, 8), (4336, 12), (4856, 16), (5399, 20), (6394, 24)]
+=== abort ===
+OUTAGE: Abort, start 1866ms, end 4888ms, 2795 dropped during blackout, 4 queued packets purged
+ABORT 0: at 4881ms; head 11, confirmed 8, ack 7; no later steps
+OUTAGE PEER 0: 871 stall ticks during blackout; 0 steps after the first second of blackout; final head 11, confirmed 8, ack 7
+ABORT 1: at 4867ms; head 11, confirmed 8, ack 7; no later steps
+OUTAGE PEER 1: 163 stall ticks during blackout; 0 steps after the first second of blackout; final head 11, confirmed 8, ack 7
+PASS: 4 exact checkpoints, 16384 RAM words, 76800 pixels, 2816 PCM samples
+RELAY: 3467 ingress, 2957 dropped, 78 duplicate deliveries scheduled, 584 delivered, 0 pending
+PEER 0: 8 inputs, 11 predictions, 6 corrections, 13 replayed frames, 1140 stalls, 4 peak speculation, 4 peak unacked, 27 commands, 104 MMIO retries (18 after acceptance, 9 skipped doorbells), 3299 bus reads, 135 writes
+TRACE 0: [(731, 4), (1875, 8)]
+PEER 1: 8 inputs, 11 predictions, 5 corrections, 12 replayed frames, 207 stalls, 4 peak speculation, 4 peak unacked, 26 commands, 102 MMIO retries (17 after acceptance, 9 skipped doorbells), 3186 bus reads, 130 writes
+TRACE 1: [(1355, 4), (1862, 8)]

@@ -29,6 +29,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 017 | [Host Mailbox](experiments/017-host-mailbox) | Sequence-numbered, transactional host control with coherent state snapshot | Linux tests and Cyclone V mapping passed · [study results](experiments/017-host-mailbox/RESULTS.md) |
 | 018 | [Rust Mailbox Driver](experiments/018-rust-mailbox-driver) | Typed commands, uncertain-request recovery and live RTL output | Four Rust tests and live console comparison passed · [study results](experiments/018-rust-mailbox-driver/RESULTS.md) |
 | 019 | [Rust Netplay](experiments/019-rust-netplay) | Independent Rust UDP hosts driving two live RTL mailboxes | Simultaneous network and bus faults converged · [study results](experiments/019-rust-netplay/RESULTS.md) |
+| 020 | [Outage Recovery](experiments/020-outage-recovery) | In-flight blackout, bounded stall, recovery and permanent-outage abort | Both Linux scenarios verified · [study results](experiments/020-outage-recovery/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -153,6 +154,12 @@ The Rust host now controls the real simulated mailbox using a transport-independ
 
 The network endpoint, transactional Rust driver and synthesizable console now form an end-to-end Linux simulation. One observed run recovered from 288 dropped UDP datagrams and 449 mailbox retries; all 12 canonical checkpoints and exact raster/PCM outputs matched the independent interpreter. [Read the netplay study](experiments/019-rust-netplay/RESULTS.md).
 
+### 020 · Outage Recovery
+
+<img src="experiments/020-outage-recovery/trace.svg" width="100%" alt="Measured checkpoint progression during a 1.5-second complete UDP blackout" />
+
+The end-to-end Rust/RTL stack now survives a complete in-flight network blackout by stalling instead of overflowing the rollback window. Both peers recovered after communication returned; the permanent-outage scenario explicitly aborted without claiming completion. [Read the outage study](experiments/020-outage-recovery/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -161,7 +168,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, and independent Rust UDP hosts using live mailboxes. Experiments 016–017 also have optional Yosys synthesis entry points. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, and complete-outage recovery/termination. Experiments 016–017 also have optional Yosys synthesis entry points. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 

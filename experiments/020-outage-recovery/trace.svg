@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" role="img"><title>Observed checkpoint times through a complete network blackout</title><rect width="940" height="460" rx="16" fill="#101c2c"/><g font-family="monospace" fill="#e6f0f7"><text x="28" y="39" font-size="22" font-weight="bold">RECOVERABLE OUTAGE / LIVE TRACE</text><text x="28" y="64" font-size="13" fill="#90a8bc">Wall clock of Linux simulation, with actual UDP blackout interval</text>
+<path d="M80 390.0H900" stroke="#2f465a"/><text x="65" y="394.0" text-anchor="end" font-size="12">0</text>
+<path d="M80 343.0H900" stroke="#2f465a"/><text x="65" y="347.0" text-anchor="end" font-size="12">4</text>
+<path d="M80 296.0H900" stroke="#2f465a"/><text x="65" y="300.0" text-anchor="end" font-size="12">8</text>
+<path d="M80 249.0H900" stroke="#2f465a"/><text x="65" y="253.0" text-anchor="end" font-size="12">12</text>
+<path d="M80 202.0H900" stroke="#2f465a"/><text x="65" y="206.0" text-anchor="end" font-size="12">16</text>
+<path d="M80 155.0H900" stroke="#2f465a"/><text x="65" y="159.0" text-anchor="end" font-size="12">20</text>
+<path d="M80 108.0H900" stroke="#2f465a"/><text x="65" y="112.0" text-anchor="end" font-size="12">24</text>
+<path d="M80.0 108V390" stroke="#26384b"/><text x="80.0" y="411" text-anchor="middle" font-size="12">0s</text>
+<path d="M206.15384615384616 108V390" stroke="#26384b"/><text x="206.15384615384616" y="411" text-anchor="middle" font-size="12">1s</text>
+<path d="M332.3076923076923 108V390" stroke="#26384b"/><text x="332.3076923076923" y="411" text-anchor="middle" font-size="12">2s</text>
+<path d="M458.4615384615385 108V390" stroke="#26384b"/><text x="458.4615384615385" y="411" text-anchor="middle" font-size="12">3s</text>
+<path d="M584.6153846153846 108V390" stroke="#26384b"/><text x="584.6153846153846" y="411" text-anchor="middle" font-size="12">4s</text>
+<path d="M710.7692307692308 108V390" stroke="#26384b"/><text x="710.7692307692308" y="411" text-anchor="middle" font-size="12">5s</text>
+<path d="M836.923076923077 108V390" stroke="#26384b"/><text x="836.923076923077" y="411" text-anchor="middle" font-size="12">6s</text>
+<rect x="315.02461538461534" y="108" width="189.23076923076923" height="282" fill="#f3bc78" opacity="0.14"/><text x="409.64" y="101" font-size="13" text-anchor="middle" fill="#f3bc78">1,500 ms blackout</text>
+<path d="M80.0 390.0 H168.93846153846152 V343.0 H316.6646153846154 V296.0 H565.5661538461538 V249.0 H692.2246153846154 V202.0 H768.9261538461539 V155.0 H832.5076923076923 V108.0" stroke="#75e4ed" stroke-width="3" fill="none"/>
+<circle cx="168.93846153846152" cy="343.0" r="4" fill="#75e4ed"/>
+<circle cx="316.6646153846154" cy="296.0" r="4" fill="#75e4ed"/>
+<circle cx="565.5661538461538" cy="249.0" r="4" fill="#75e4ed"/>
+<circle cx="692.2246153846154" cy="202.0" r="4" fill="#75e4ed"/>
+<circle cx="768.9261538461539" cy="155.0" r="4" fill="#75e4ed"/>
+<circle cx="832.5076923076923" cy="108.0" r="4" fill="#75e4ed"/>
+<path d="M80.0 390.0 H250.18153846153845 V343.0 H314.3938461538462 V296.0 H626.4984615384615 V249.0 H702.5692307692308 V202.0 H767.16 V155.0 H835.4092307692307 V108.0" stroke="#f3bc78" stroke-width="3" fill="none"/>
+<circle cx="250.18153846153845" cy="343.0" r="4" fill="#f3bc78"/>
+<circle cx="314.3938461538462" cy="296.0" r="4" fill="#f3bc78"/>
+<circle cx="626.4984615384615" cy="249.0" r="4" fill="#f3bc78"/>
+<circle cx="702.5692307692308" cy="202.0" r="4" fill="#f3bc78"/>
+<circle cx="767.16" cy="155.0" r="4" fill="#f3bc78"/>
+<circle cx="835.4092307692307" cy="108.0" r="4" fill="#f3bc78"/>
+<rect x="80" y="438" width="18" height="10" fill="#75e4ed"/><text x="106" y="448" font-size="13">Peer A</text><rect x="220" y="438" width="18" height="10" fill="#f3bc78"/><text x="246" y="448" font-size="13">Peer B</text><text x="480" y="448" font-size="13" fill="#90a8bc">Both resume and converge.</text></g></svg>
