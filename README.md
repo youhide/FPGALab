@@ -22,6 +22,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 010 | [Instruction Core](experiments/010-instruction-core) | Original CPU, shared RAM arbitration and rollback | RTL vs Rust instruction execution verified · [study results](experiments/010-instruction-core/RESULTS.md) |
 | 011 | [Frame Presenter](experiments/011-frame-presenter) | Two-clock double-buffered presentation during rollback | Actual simulated rasters captured · [study results](experiments/011-frame-presenter/RESULTS.md) |
 | 012 | [Confirmed Audio](experiments/012-confirmed-audio) | Speculative event replacement and once-only confirmed output | Exact event/PCM stream verified · [study results](experiments/012-confirmed-audio/RESULTS.md) |
+| 013 | [Console Integration](experiments/013-console-integration) | CPU, memory rollback, confirmation, raster and audio together | Integrated local simulation verified · [study results](experiments/013-console-integration/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -104,15 +105,21 @@ A two-clock double-buffered presenter rendered the corrected Rally state without
 
 A bounded event gate separates reversible audio predictions from irreversible playback. Seven confirmed test pulses produced 896 exact PCM samples; stale, changed and unconfirmed events never reached the sink. [Listen to the short captured test signal and read the study](experiments/012-confirmed-audio/RESULTS.md).
 
+### 013 · Console Integration
+
+<img src="experiments/013-console-integration/console.png" width="320" alt="Confirmed CPU-driven diagnostic raster captured from RTL" />
+
+The CPU, hybrid rollback, incremental RAM, confirmation policy, raster presenter and audio event path now work together in a scripted local session. RAM, registers, 96,000 actual pixels and 1,664 PCM samples matched the independent reference. [View captured evidence](experiments/013-console-integration/RESULTS.md).
+
 ## Run locally
 
-Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA board required.
+Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
 
 ```sh
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, and confirmed audio output. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, and integrated console verification. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 

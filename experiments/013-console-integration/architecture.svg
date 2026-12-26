@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430">
+<rect width="1100" height="430" rx="16" fill="#0b1625"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34" y="43" fill="#84f1ff" font-size="14" letter-spacing="3">013 / CONSOLE INTEGRATION</text>
+<text x="32" y="79" fill="#f0f7fc" font-size="29" font-weight="bold">One timeline, coherent CPU and outputs.</text>
+<rect x="35" y="108" width="305" height="123" rx="12" fill="#142941" stroke="#84f1ff"/>
+<text x="54" y="139" fill="#84f1ff" font-size="13" letter-spacing="1">REVERSIBLE EXECUTION</text>
+<text x="54" y="174" fill="#f0f7fc" font-size="22" font-weight="bold">CPU + RAM</text>
+<text x="54" y="202" fill="#bcd4e8" font-size="15">Registers / page undo / inputs</text>
+<rect x="397" y="108" width="306" height="123" rx="12" fill="#322b25" stroke="#fbb77b"/>
+<text x="417" y="139" fill="#fbb77b" font-size="13" letter-spacing="1">CONFIRMATION BARRIER</text>
+<text x="417" y="174" fill="#fff0e3" font-size="22" font-weight="bold">Bounded prediction</text>
+<text x="417" y="202" fill="#efd0b9" font-size="15">No rewinding committed output</text>
+<rect x="760" y="108" width="305" height="123" rx="12" fill="#14322c" stroke="#94eac3"/>
+<text x="780" y="139" fill="#94eac3" font-size="13" letter-spacing="1">IRREVERSIBLE OUTPUT</text>
+<text x="780" y="174" fill="#f0f7fc" font-size="22" font-weight="bold">Video + audio</text>
+<text x="780" y="202" fill="#cae8dc" font-size="15">Raster swap / confirmed events</text>
+<g fill="none" stroke="#84f1ff" stroke-width="2"><path d="M340 170H397M390 165L397 170L390 175M703 170H760M753 165L760 170L753 175"/></g>
+<text x="550" y="252" text-anchor="middle" fill="#fbb77b" font-size="15">Late inputs → corrected register + memory timeline → replace pending events</text>
+<rect x="35" y="277" width="320" height="104" rx="9" fill="#13273b" stroke="#35546d"/>
+<rect x="390" y="277" width="320" height="104" rx="9" fill="#13273b" stroke="#35546d"/>
+<rect x="745" y="277" width="320" height="104" rx="9" fill="#13273b" stroke="#35546d"/>
+<g font-weight="bold" font-size="27" fill="#94eac3" text-anchor="middle"><text x="195" y="322">8,192</text><text x="550" y="322">96,000</text><text x="905" y="322">1,664</text></g>
+<g font-size="14" fill="#bcd4e8" text-anchor="middle"><text x="195" y="351">RAM words matched</text><text x="550" y="351">Pixels matched</text><text x="905" y="351">Samples matched</text></g>
+<text x="35" y="411" fill="#91a9bc" font-size="12">Scripted local simulation with independent oracle. Not a networked or physical console.</text>
+</g></svg>
