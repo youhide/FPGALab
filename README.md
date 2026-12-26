@@ -16,6 +16,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 004 | [Predictive Link](experiments/004-predictive-link) | Prediction and network-triggered RTL rollback | Three fault schedules converged · [study results](experiments/004-predictive-link/RESULTS.md) |
 | 005 | [Transactional Core](experiments/005-transactional-core) | Variable-latency checkpoint/step handshake | Backpressure and faults verified · [study results](experiments/005-transactional-core/RESULTS.md) |
 | 006 | [Streamed Checkpoints](experiments/006-streamed-checkpoints) | Word-oriented atomic checkpoint storage | 16 KiB state and fault tests passed · [study results](experiments/006-streamed-checkpoints/RESULTS.md) |
+| 007 | [Streamed Rollback](experiments/007-streamed-rollback) | Memory-backed rollback with staged restoration | Full-state equivalence verified · [study results](experiments/007-streamed-rollback/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -62,6 +63,12 @@ A transactional core interface now decouples replay from the time a core needs t
 
 A 32-bit word stream stores 16 KiB checkpoints with one staging bank shared by four logical slots. The previous published snapshots survived partial and final-word write faults or cancellation. 262,736 output bytes matched their deterministic patterns. [Read the study](experiments/006-streamed-checkpoints/RESULTS.md).
 
+### 007 · Streamed Rollback
+
+<img src="experiments/007-streamed-rollback/architecture.svg" width="100%" alt="Rollback scheduler coordinates a mutable word-array core and shared-staging-bank checkpoint store" />
+
+The rollback scheduler now saves and restores a core with 16 KiB of actual mutable simulation state over the narrow stream. 86,016 full-state word comparisons matched the independent oracle; partially imported states were never committed in the fault trials. [Read the study](experiments/007-streamed-rollback/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA board required.
@@ -70,7 +77,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA boar
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, and streamed checkpoint storage. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, and memory-backed rollback. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
@@ -84,7 +91,7 @@ The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison,
 
 - Add a raster renderer and a platform-independent frame/control interface to Frame Sync.
 - Create a MiSTer target with the ARM–FPGA mailbox and prove a real hardware checkpoint round trip.
-- Integrate the streamed checkpoint path with the replay scheduler, then measure memory bandwidth and resimulation throughput before targeting a full console.
+- Improve the streamed path using burst transactions or dirty-state tracking, then measure memory bandwidth and resimulation throughput before targeting a full console.
 - Investigate portable core architectures, other FPGA boards, and hybrid browser/software peers separately.
 
 Each experiment owns its README, source, test entry point and results. New experiments live in their own numbered directory.

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="405" viewBox="0 0 1100 405">
+<rect width="1100" height="405" rx="16" fill="#0b1625"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34" y="43" fill="#84f1ff" font-size="14" letter-spacing="3">007 / STREAMED ROLLBACK</text>
+<text x="32" y="79" fill="#f0f7fc" font-size="29" font-weight="bold">Replay a memory-resident machine.</text>
+<rect x="355" y="105" width="390" height="64" rx="11" fill="#142941" stroke="#84f1ff"/>
+<text x="550" y="130" text-anchor="middle" fill="#84f1ff" font-size="14" letter-spacing="1">ROLLBACK SCHEDULER</text>
+<text x="550" y="152" text-anchor="middle" fill="#deedf8" font-size="16">Frame control + input history + publication</text>
+<rect x="35" y="206" width="430" height="103" rx="12" fill="#14322c" stroke="#94eac3"/>
+<text x="53" y="234" fill="#94eac3" font-size="14" letter-spacing="1">CORE · 16 KiB MUTABLE STATE</text>
+<rect x="55" y="251" width="182" height="36" rx="6" fill="#1c493c" stroke="#94eac3"/>
+<rect x="246" y="251" width="199" height="36" rx="6" fill="#322b25" stroke="#fbb77b"/>
+<text x="146" y="274" text-anchor="middle" fill="#cae8dc" font-size="14">Active bank</text><text x="346" y="274" text-anchor="middle" fill="#efd0b9" font-size="14">Restore staging</text>
+<rect x="635" y="206" width="430" height="103" rx="12" fill="#142941" stroke="#84f1ff"/>
+<text x="653" y="234" fill="#84f1ff" font-size="14" letter-spacing="1">CHECKPOINT STORE · 80 KiB MODEL</text>
+<g fill="#164151" stroke="#84f1ff"><rect x="655" y="251" width="72" height="36" rx="5"/><rect x="735" y="251" width="72" height="36" rx="5"/><rect x="815" y="251" width="72" height="36" rx="5"/><rect x="895" y="251" width="72" height="36" rx="5"/></g>
+<rect x="975" y="251" width="72" height="36" rx="5" fill="#322b25" stroke="#fbb77b"/><g text-anchor="middle" fill="#c0d5e9" font-size="13"><text x="691" y="274">1</text><text x="771" y="274">2</text><text x="851" y="274">3</text><text x="931" y="274">4</text><text x="1011" y="274" fill="#fbb77b">spare</text></g>
+<g fill="none" stroke-width="2"><path d="M550 169V187H250V206M550 187H850V206" stroke="#6f8aa2"/><path d="M465 247H635M628 242L635 247L628 252M635 272H465M472 267L465 272L472 277" stroke="#84f1ff"/></g>
+<rect x="475" y="229" width="150" height="51" rx="6" fill="#0b1625" stroke="#84f1ff"/>
+<text x="550" y="250" text-anchor="middle" fill="#84f1ff" font-size="14" font-weight="bold">32-bit stream</text>
+<text x="550" y="267" text-anchor="middle" fill="#c0d5e9" font-size="12">ready / valid</text>
+<rect x="265" y="327" width="570" height="45" rx="9" fill="#15332c" stroke="#94eac3"/>
+<text x="550" y="355" text-anchor="middle" fill="#94eac3" font-size="18" font-weight="bold">86,016 exact word comparisons</text>
+<text x="35" y="392" fill="#91a9bc" font-size="12">Simulation only; core banks and external storage are modeled, not physical FPGA memories.</text>
+</g></svg>
