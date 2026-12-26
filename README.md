@@ -14,6 +14,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 002 | [Hybrid Link](experiments/002-hybrid-link) | Live Rust/RTL lockstep over impaired UDP | Five Linux trials verified · [study results](experiments/002-hybrid-link/RESULTS.md) |
 | 003 | [Rollback Engine](experiments/003-rollback-engine) | Reusable bounded RTL checkpoint/replay controller | Two core configurations simulated · [study results](experiments/003-rollback-engine/RESULTS.md) |
 | 004 | [Predictive Link](experiments/004-predictive-link) | Prediction and network-triggered RTL rollback | Three fault schedules converged · [study results](experiments/004-predictive-link/RESULTS.md) |
+| 005 | [Transactional Core](experiments/005-transactional-core) | Variable-latency checkpoint/step handshake | Backpressure and faults verified · [study results](experiments/005-transactional-core/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -48,6 +49,12 @@ A separate RTL controller now handles corrections and replay, independently of t
 
 The live RTL rollback controller now corrects wrong predictions triggered by received datagrams. Across three controlled fault schedules, 1,080 speculative frames and 697 RTL corrections converged at all 18 confirmation barriers. [Read the study](experiments/004-predictive-link/RESULTS.md).
 
+### 005 · Transactional Core Interface
+
+<img src="experiments/005-transactional-core/architecture.svg" width="100%" alt="Rollback controller exchanges held request and acknowledged response with a variable-latency core" />
+
+A transactional core interface now decouples replay from the time a core needs to step or restore. All 22,446 accepted operations received a response and the 4,201-command reference trace still matched. Invalid responses quarantine the controller without publishing a bad state. [Read the study](experiments/005-transactional-core/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA board required.
@@ -56,7 +63,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA boar
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, and predictive networking. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, and variable-latency replay. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
@@ -70,7 +77,7 @@ The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison,
 
 - Add a raster renderer and a platform-independent frame/control interface to Frame Sync.
 - Create a MiSTer target with the ARM–FPGA mailbox and prove a real hardware checkpoint round trip.
-- Generalize the checkpoint interface for variable-latency cores; measure latency, memory bandwidth, and resimulation throughput before targeting a full console.
+- Design a streamed checkpoint path for larger state; measure memory bandwidth and resimulation throughput before targeting a full console.
 - Investigate portable core architectures, other FPGA boards, and hybrid browser/software peers separately.
 
 Each experiment owns its README, source, test entry point and results. New experiments live in their own numbered directory.
