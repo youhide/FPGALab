@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" role="img">
+ <title>Two independent live RTL peers, connected by input-only UDP</title>
+ <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#75e4ed"/></marker></defs>
+ <rect width="1000" height="380" rx="18" fill="#101c2c"/>
+ <g font-family="monospace" fill="#e6f0f7">
+ <text x="34" y="42" font-size="22" font-weight="bold">014 / NETWORK CONSOLE</text>
+ <text x="34" y="68" font-size="13" fill="#90a8bc">Two live simulations · independent input ownership · no state streaming</text>
+ <g fill="#152c3d" stroke="#75e4ed" stroke-width="2"><rect x="40" y="100" width="298" height="174" rx="14"/><rect x="662" y="100" width="298" height="174" rx="14"/></g>
+ <g font-size="18" font-weight="bold"><text x="58" y="132">PEER A</text><text x="680" y="132">PEER B</text></g>
+ <g font-size="14"><text x="58" y="158">Local player 0</text><text x="680" y="158">Local player 1</text><text x="58" y="187">CPU + memory + rollback</text><text x="680" y="187">CPU + memory + rollback</text><text x="58" y="211">Confirmed video + audio</text><text x="680" y="211">Confirmed video + audio</text></g>
+ <rect x="388" y="121" width="224" height="128" rx="12" fill="#263044" stroke="#f3bc78"/>
+ <text x="500" y="151" text-anchor="middle" font-size="17" fill="#f3bc78">UDP LOOPBACK</text><text x="500" y="177" text-anchor="middle" font-size="13">14-byte inputs</text><text x="500" y="199" text-anchor="middle" font-size="13">loss / delay / duplicate</text><text x="500" y="221" text-anchor="middle" font-size="13">controlled logical rounds</text>
+ <path d="M346 185H378 M622 185H654" stroke="#75e4ed" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+ <path d="M189 274V302H500 M811 274V302H500" fill="none" stroke="#90a8bc" stroke-width="2" stroke-dasharray="5 5"/>
+ <rect x="266" y="309" width="468" height="42" rx="9" fill="#23364a" stroke="#90a8bc"/>
+ <text x="500" y="335" text-anchor="middle" font-size="14">INDEPENDENT ORACLE / compare only at barriers</text>
+ </g>
+</svg>
