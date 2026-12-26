@@ -21,6 +21,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 009 | [Hybrid State](experiments/009-hybrid-state) | Coordinated register checkpoints and incremental RAM undo | Complete state matched the reference · [study results](experiments/009-hybrid-state/RESULTS.md) |
 | 010 | [Instruction Core](experiments/010-instruction-core) | Original CPU, shared RAM arbitration and rollback | RTL vs Rust instruction execution verified · [study results](experiments/010-instruction-core/RESULTS.md) |
 | 011 | [Frame Presenter](experiments/011-frame-presenter) | Two-clock double-buffered presentation during rollback | Actual simulated rasters captured · [study results](experiments/011-frame-presenter/RESULTS.md) |
+| 012 | [Confirmed Audio](experiments/012-confirmed-audio) | Speculative event replacement and once-only confirmed output | Exact event/PCM stream verified · [study results](experiments/012-confirmed-audio/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -97,6 +98,12 @@ An original experimental CPU now executes a real instruction program with loads,
 
 A two-clock double-buffered presenter rendered the corrected Rally state without exposing an aborted image or mixing front/back-bank pixels. All 115,200 active output pixels matched the geometric oracle. [See the actual raster captures and study](experiments/011-frame-presenter/RESULTS.md).
 
+### 012 · Confirmed Audio
+
+<img src="experiments/012-confirmed-audio/waveform.svg" width="100%" alt="Actual waveform of the seven confirmed non-musical test pulses" />
+
+A bounded event gate separates reversible audio predictions from irreversible playback. Seven confirmed test pulses produced 896 exact PCM samples; stale, changed and unconfirmed events never reached the sink. [Listen to the short captured test signal and read the study](experiments/012-confirmed-audio/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA board required.
@@ -105,7 +112,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA boar
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, and raster presentation. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, and confirmed audio output. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
