@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" role="img"><title>Measured independent checkpoint progression</title><rect width="940" height="460" rx="16" fill="#101c2c"/><g font-family="monospace" fill="#e6f0f7"><text x="28" y="39" font-size="22" font-weight="bold">INDEPENDENT CHECKPOINT PROGRESSION</text><text x="28" y="64" font-size="13" fill="#90a8bc">Wall time from Linux simulation run; not console latency</text>
+<path d="M85 390.0H895" stroke="#2f465a"/><text x="69" y="394.0" text-anchor="end" font-size="12">0</text>
+<path d="M85 354.75H895" stroke="#2f465a"/><text x="69" y="358.75" text-anchor="end" font-size="12">4</text>
+<path d="M85 319.5H895" stroke="#2f465a"/><text x="69" y="323.5" text-anchor="end" font-size="12">8</text>
+<path d="M85 284.25H895" stroke="#2f465a"/><text x="69" y="288.25" text-anchor="end" font-size="12">12</text>
+<path d="M85 249.0H895" stroke="#2f465a"/><text x="69" y="253.0" text-anchor="end" font-size="12">16</text>
+<path d="M85 213.75H895" stroke="#2f465a"/><text x="69" y="217.75" text-anchor="end" font-size="12">20</text>
+<path d="M85 178.5H895" stroke="#2f465a"/><text x="69" y="182.5" text-anchor="end" font-size="12">24</text>
+<path d="M85 143.25H895" stroke="#2f465a"/><text x="69" y="147.25" text-anchor="end" font-size="12">28</text>
+<path d="M85 108.0H895" stroke="#2f465a"/><text x="69" y="112.0" text-anchor="end" font-size="12">32</text>
+<path d="M85.0 108V390" stroke="#26384b"/><text x="85.0" y="411" text-anchor="middle" font-size="12">0s</text>
+<path d="M209.61538461538464 108V390" stroke="#26384b"/><text x="209.61538461538464" y="411" text-anchor="middle" font-size="12">1s</text>
+<path d="M334.2307692307693 108V390" stroke="#26384b"/><text x="334.2307692307693" y="411" text-anchor="middle" font-size="12">2s</text>
+<path d="M458.84615384615387 108V390" stroke="#26384b"/><text x="458.84615384615387" y="411" text-anchor="middle" font-size="12">3s</text>
+<path d="M583.4615384615386 108V390" stroke="#26384b"/><text x="583.4615384615386" y="411" text-anchor="middle" font-size="12">4s</text>
+<path d="M708.0769230769231 108V390" stroke="#26384b"/><text x="708.0769230769231" y="411" text-anchor="middle" font-size="12">5s</text>
+<path d="M832.6923076923077 108V390" stroke="#26384b"/><text x="832.6923076923077" y="411" text-anchor="middle" font-size="12">6s</text>
+<path d="M85.0 390.0 H155.4076923076923 V354.75 H307.8123076923077 V319.5 H379.0923076923077 V284.25 H452.98923076923074 V249.0 H544.456923076923 V213.75 H622.7153846153847 V178.5 H696.7369230769231 V143.25 H830.8230769230769 V108.0" stroke="#75e4ed" stroke-width="3" fill="none"/>
+<circle cx="155.4076923076923" cy="354.75" r="4" fill="#75e4ed"/>
+<circle cx="307.8123076923077" cy="319.5" r="4" fill="#75e4ed"/>
+<circle cx="379.0923076923077" cy="284.25" r="4" fill="#75e4ed"/>
+<circle cx="452.98923076923074" cy="249.0" r="4" fill="#75e4ed"/>
+<circle cx="544.456923076923" cy="213.75" r="4" fill="#75e4ed"/>
+<circle cx="622.7153846153847" cy="178.5" r="4" fill="#75e4ed"/>
+<circle cx="696.7369230769231" cy="143.25" r="4" fill="#75e4ed"/>
+<circle cx="830.8230769230769" cy="108.0" r="4" fill="#75e4ed"/>
+<path d="M85.0 390.0 H224.69384615384615 V354.75 H306.94000000000005 V319.5 H382.2076923076923 V284.25 H468.44153846153847 V249.0 H547.9461538461538 V213.75 H620.223076923077 V178.5 H697.8584615384615 V143.25 H769.8861538461539 V108.0" stroke="#f3bc78" stroke-width="3" fill="none"/>
+<circle cx="224.69384615384615" cy="354.75" r="4" fill="#f3bc78"/>
+<circle cx="306.94000000000005" cy="319.5" r="4" fill="#f3bc78"/>
+<circle cx="382.2076923076923" cy="284.25" r="4" fill="#f3bc78"/>
+<circle cx="468.44153846153847" cy="249.0" r="4" fill="#f3bc78"/>
+<circle cx="547.9461538461538" cy="213.75" r="4" fill="#f3bc78"/>
+<circle cx="620.223076923077" cy="178.5" r="4" fill="#f3bc78"/>
+<circle cx="697.8584615384615" cy="143.25" r="4" fill="#f3bc78"/>
+<circle cx="769.8861538461539" cy="108.0" r="4" fill="#f3bc78"/>
+<rect x="85" y="438" width="18" height="10" fill="#75e4ed"/><text x="111" y="448" font-size="13">Peer A</text><rect x="222" y="438" width="18" height="10" fill="#f3bc78"/><text x="248" y="448" font-size="13">Peer B</text><text x="480" y="448" font-size="13" fill="#90a8bc">Same frames, independently confirmed.</text></g></svg>

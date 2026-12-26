@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img">
+<title>Independent host loops with cumulative acknowledgments</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#75e4ed"/></marker></defs>
+<rect width="1000" height="400" rx="16" fill="#101c2c"/>
+<g font-family="monospace" fill="#e6f0f7">
+<text x="34" y="42" font-size="22" font-weight="bold">015 / INDEPENDENT PEERS</text><text x="34" y="68" font-size="13" fill="#90a8bc">Local pacing, bounded input ownership, cumulative acknowledgment</text>
+<g fill="#152c3d" stroke="#75e4ed" stroke-width="2"><rect x="30" y="96" width="340" height="227" rx="14"/><rect x="630" y="96" width="340" height="227" rx="14"/></g>
+<g font-size="18" font-weight="bold"><text x="48" y="128">PEER A / 3 ms nominal</text><text x="648" y="128">PEER B / 17 ms nominal</text></g>
+<g font-size="14"><text x="48" y="157">Local clock-driven host</text><text x="648" y="157">Local clock-driven host</text><text x="48" y="183">Input history ≤ 4 unacked</text><text x="648" y="183">Input history ≤ 4 unacked</text><text x="48" y="209">Speculation ≤ 4 frames</text><text x="648" y="209">Speculation ≤ 4 frames</text><text x="48" y="241">Live CPU + RAM + rollback</text><text x="648" y="241">Live CPU + RAM + rollback</text><text x="48" y="267">Local confirmation &amp; output</text><text x="648" y="267">Local confirmation &amp; output</text></g>
+<rect x="410" y="151" width="180" height="108" rx="10" fill="#263044" stroke="#f3bc78"/><text x="500" y="181" text-anchor="middle" font-size="16" fill="#f3bc78">UDP RELAY</text><text x="500" y="206" text-anchor="middle" font-size="13">Inputs + ACKs</text><text x="500" y="230" text-anchor="middle" font-size="13">Loss and jitter</text>
+<path d="M380 205H400M600 205H620" stroke="#75e4ed" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="48" y="301" font-size="13" fill="#f3bc78">Wait locally if history is full.</text><text x="648" y="301" font-size="13" fill="#f3bc78">Wait locally if history is full.</text>
+<path d="M200 323V348H800V323" stroke="#90a8bc" stroke-dasharray="5 5" fill="none"/><text x="500" y="377" text-anchor="middle" font-size="14" fill="#90a8bc">Offline reference compares outputs after completion only.</text>
+</g></svg>

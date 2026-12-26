@@ -1,0 +1,108 @@
+{
+  "peers": [
+    {
+      "accepted": 32,
+      "corrections": 22,
+      "duplicate": 568,
+      "peak_speculation": 4,
+      "peak_unacked": 4,
+      "predicted": 26,
+      "rasters": 8,
+      "replayed": 41,
+      "sent": 566,
+      "stall_ticks": 376
+    },
+    {
+      "accepted": 32,
+      "corrections": 19,
+      "duplicate": 416,
+      "peak_speculation": 4,
+      "peak_unacked": 4,
+      "predicted": 27,
+      "rasters": 8,
+      "replayed": 42,
+      "sent": 682,
+      "stall_ticks": 61
+    }
+  ],
+  "relay": {
+    "checkpoints": 16,
+    "delivered": 1097,
+    "dropped": 275,
+    "duplicate_scheduled": 131,
+    "ingress": 1248,
+    "pcm_samples": 12032,
+    "pixels": 307200,
+    "ram_words": 65536
+  },
+  "trace_ms": [
+    [
+      [
+        549,
+        4
+      ],
+      [
+        1719,
+        8
+      ],
+      [
+        2307,
+        12
+      ],
+      [
+        2855,
+        16
+      ],
+      [
+        3451,
+        20
+      ],
+      [
+        4065,
+        24
+      ],
+      [
+        5192,
+        28
+      ],
+      [
+        5778,
+        32
+      ]
+    ],
+    [
+      [
+        1091,
+        4
+      ],
+      [
+        1675,
+        8
+      ],
+      [
+        2268,
+        12
+      ],
+      [
+        2868,
+        16
+      ],
+      [
+        3458,
+        20
+      ],
+      [
+        4110,
+        24
+      ],
+      [
+        4690,
+        28
+      ],
+      [
+        5804,
+        32
+      ]
+    ]
+  ]
+}
