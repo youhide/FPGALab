@@ -41,6 +41,8 @@ The trace records reset, step, checkpoint restore and idle cycles. Directed case
 
 The UDP demo runs both players as separate threads bound to temporary loopback ports. It exchanges input datagrams for each frame and verifies the final state against a third, local reference. The demo explicitly rejects unexpected packets and times out if a packet is missing. It does not implement reliable internet transport, real-time pacing, interactive controls, or hardware input.
 
+[Read the study and measured results →](RESULTS.md)
+
 ## State contract, version 1
 
 One logical tick uses a pair of button masks. Bit 0 = up, bit 1 = down; both held = neutral. A tick moves each paddle two cells, clamped to 0–96, then moves the ball one cell on each axis within a 160×120 field. Paddle contact uses the new vertical ball position and the new paddle positions. Goals reset the ball to the center. Frame and score counters wrap modulo their widths.

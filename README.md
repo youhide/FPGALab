@@ -4,13 +4,14 @@
 
 **A hands-on laboratory for FPGA architecture, hardware/software co-design and retro computing.**
 
-Small experiments, measurable results, and clear boundaries between simulation and physical hardware. The goal is to learn what programmable silicon can do differently, not to build another collection of console clones.
+Small experiments, measurable results, and clear boundaries between simulation and physical hardware. The goal is to learn what programmable silicon can do differently, from original cores to distributed hardware emulation.
 
 ## Experiments
 
 | # | Experiment | Focus | Status |
 |---|---|---|---|
-| 001 | [Frame Sync](experiments/001-frame-sync) | Deterministic simulation, checkpoints and multiplayer inputs | Linux simulation verified; hardware target planned |
+| 001 | [Frame Sync](experiments/001-frame-sync) | Deterministic simulation, checkpoints and multiplayer inputs | Linux simulation verified · [study results](experiments/001-frame-sync/RESULTS.md) |
+| 002 | [Hybrid Link](experiments/002-hybrid-link) | Live Rust/RTL lockstep over impaired UDP | Five Linux trials verified · [study results](experiments/002-hybrid-link/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -27,6 +28,12 @@ The first experiment implements an original rally game twice: a SystemVerilog st
 
 These are Linux simulation results, not FPGA timing, network latency, or hardware compatibility claims.
 
+### 002 · Hybrid Link
+
+<img src="experiments/002-hybrid-link/architecture.svg" width="100%" alt="Rust and an RTL simulator communicate through a fault-injecting UDP relay" />
+
+The software model and a live RTL simulator now exchange real input datagrams. Five consecutive trials completed 1,200 frames in total, despite 505 intentionally dropped datagrams and 464 out-of-order deliveries. Every checkpoint matched. Read the [methodology and measurements](experiments/002-hybrid-link/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA board required.
@@ -34,9 +41,11 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA boar
 ```sh
 cd experiments/001-frame-sync
 bash test.sh
+cd ../002-hybrid-link
+bash test.sh
 ```
 
-The script runs formatting checks, Rust tests, the UDP demo, and the RTL comparison. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, and the hybrid network experiment. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
