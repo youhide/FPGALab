@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>Observed transport retries</title><rect width="940" height="380" rx="16" fill="#101c2c"/><g font-family="monospace" fill="#e6f0f7"><text x="30" y="42" font-size="22" font-weight="bold">296 RECOVERED TRANSPORT FAULTS</text><text x="30" y="67" font-size="13" fill="#90a8bc">Measured from the live Rust-to-RTL test</text>
+<text x="30" y="118" font-size="15">Doorbell receipt withheld</text><rect x="300" y="100" width="140.4" height="26" rx="4" fill="#75e4ed"/><text x="452.4" y="118" font-size="15">52</text>
+<text x="30" y="174" font-size="15">Doorbell skipped</text><rect x="300" y="156" width="70.2" height="26" rx="4" fill="#75e4ed"/><text x="382.2" y="174" font-size="15">26</text>
+<text x="30" y="230" font-size="15">Read receipt withheld</text><rect x="300" y="212" width="521.1" height="26" rx="4" fill="#75e4ed"/><text x="833.1" y="230" font-size="15">193</text>
+<text x="30" y="286" font-size="15">Staging receipt withheld</text><rect x="300" y="268" width="67.5" height="26" rx="4" fill="#75e4ed"/><text x="379.5" y="286" font-size="15">25</text>
+<text x="30" y="350" font-size="14" fill="#f3bc78">78 completed sequences · no duplicate execution</text></g></svg>
