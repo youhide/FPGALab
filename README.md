@@ -20,6 +20,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 008 | [Page Undo](experiments/008-page-undo) | Incremental first-write page history | Sparse/dense traffic and rewind validated · [study results](experiments/008-page-undo/RESULTS.md) |
 | 009 | [Hybrid State](experiments/009-hybrid-state) | Coordinated register checkpoints and incremental RAM undo | Complete state matched the reference · [study results](experiments/009-hybrid-state/RESULTS.md) |
 | 010 | [Instruction Core](experiments/010-instruction-core) | Original CPU, shared RAM arbitration and rollback | RTL vs Rust instruction execution verified · [study results](experiments/010-instruction-core/RESULTS.md) |
+| 011 | [Frame Presenter](experiments/011-frame-presenter) | Two-clock double-buffered presentation during rollback | Actual simulated rasters captured · [study results](experiments/011-frame-presenter/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -90,6 +91,12 @@ A coordinator now restores complete register checkpoints together with increment
 
 An original experimental CPU now executes a real instruction program with loads, intercepted stores, branches and frame yields. The independent Rust interpreter and RTL agree across 75 command vectors and 307,200 RAM words. [Read the study](experiments/010-instruction-core/RESULTS.md).
 
+### 011 · Frame Presenter
+
+<img src="experiments/011-frame-presenter/after.png" width="320" alt="Actual simulated raster of corrected logical frame 34" />
+
+A two-clock double-buffered presenter rendered the corrected Rally state without exposing an aborted image or mixing front/back-bank pixels. All 115,200 active output pixels matched the geometric oracle. [See the actual raster captures and study](experiments/011-frame-presenter/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA board required.
@@ -98,7 +105,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA boar
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, and instruction-core execution. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, and raster presentation. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 

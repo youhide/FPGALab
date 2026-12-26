@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" role="img" aria-labelledby="title desc">
+<title id="title">Backpressure preserved the state contract</title>
+<desc id="desc">4,201 reference vectors passed, 22,446 core requests accepted and responses received, 23,240 request backpressure cycles, 354 maximum simulated edges, zero intermediate publications.</desc>
+<rect width="1100" height="500" rx="18" fill="#0B1625"/>
+<g font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<text x="35" y="36" font-size="13" fill="#8CF4FF" text-anchor="start" font-weight="bold">FPGALAB  /  STUDY 005  /  MEASURED RESULTS</text>
+<text x="35" y="72" font-size="28" fill="#F1F7FC" text-anchor="start" font-weight="bold">Backpressure preserved the state contract</text>
+<text x="35" y="98" font-size="15" fill="#BED1E3" text-anchor="start">Variable-latency RTL transaction adapter, with deliberate fault injection.</text>
+<rect x="35" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="35" y="116" width="5" height="93" rx="2" fill="#8CF4FF"/>
+<text x="51" y="153" font-size="29" fill="#8CF4FF" text-anchor="start" font-weight="bold">4,201</text>
+<text x="51" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Reference vectors passed</text>
+<text x="51" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">Exact comparisons after each command</text>
+<rect x="385" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="385" y="116" width="5" height="93" rx="2" fill="#94EAC3"/>
+<text x="401" y="153" font-size="29" fill="#94EAC3" text-anchor="start" font-weight="bold">22,446</text>
+<text x="401" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Requests = responses</text>
+<text x="401" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">Accepted and received counts matched</text>
+<rect x="735" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="735" y="116" width="5" height="93" rx="2" fill="#FFD38A"/>
+<text x="751" y="153" font-size="29" fill="#FFD38A" text-anchor="start" font-weight="bold">0</text>
+<text x="751" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Intermediate publications</text>
+<text x="751" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">Observed during replay</text>
+<rect x="35" y="226" width="690" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="51" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">TRANSACTION COUNTS AND STALL CYCLES</text>
+<text x="270" y="267" font-size="11" fill="#8EA8BC" text-anchor="start">0</text>
+<text x="600" y="267" font-size="11" fill="#8EA8BC" text-anchor="end">24,000 count</text>
+<text x="51" y="295" font-size="14" fill="#F1F7FC" text-anchor="start">Requests accepted</text>
+<rect x="270" y="280" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="280" width="308.6325" height="19" rx="4" fill="#8CF4FF"/>
+<text x="706" y="295" font-size="14" fill="#8CF4FF" text-anchor="end" font-weight="bold">22,446</text>
+<text x="51" y="348" font-size="14" fill="#F1F7FC" text-anchor="start">Responses received</text>
+<rect x="270" y="333" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="333" width="308.6325" height="19" rx="4" fill="#94EAC3"/>
+<text x="706" y="348" font-size="14" fill="#94EAC3" text-anchor="end" font-weight="bold">22,446</text>
+<text x="51" y="401" font-size="14" fill="#F1F7FC" text-anchor="start">Backpressure cycles</text>
+<rect x="270" y="386" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="386" width="319.55" height="19" rx="4" fill="#FFD38A"/>
+<text x="706" y="401" font-size="14" fill="#FFD38A" text-anchor="end" font-weight="bold">23,240</text>
+<rect x="745" y="226" width="320" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="761" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">FAULT CONTAINMENT</text>
+<text x="761" y="283" font-size="22" fill="#FFD38A" text-anchor="start" font-weight="bold">354 edges</text>
+<text x="761" y="303" font-size="12" fill="#BED1E3" text-anchor="start">Longest host command (simulated)</text>
+<text x="761" y="338" font-size="22" fill="#94EAC3" text-anchor="start" font-weight="bold">PASS</text>
+<text x="761" y="358" font-size="12" fill="#BED1E3" text-anchor="start">Wrong-frame response quarantined</text>
+<text x="761" y="393" font-size="22" fill="#94EAC3" text-anchor="start" font-weight="bold">PASS</text>
+<text x="761" y="413" font-size="12" fill="#BED1E3" text-anchor="start">Corrupt restore + reset recovery</text>
+<text x="35" y="482" font-size="12" fill="#8EA8BC" text-anchor="start">Documented run: 2026-12-26  •  Deterministic 1–8 service-cycle latency schedule; no elapsed hardware time.</text>
+</g></svg>

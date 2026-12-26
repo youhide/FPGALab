@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" role="img" aria-labelledby="title desc">
+<title id="title">Speculation converged at every barrier</title>
+<desc id="desc">Three runs passed across 1,080 frames and 18 confirmation barriers. There were 975 speculative disagreements, 536 Rust corrections and 697 RTL corrections.</desc>
+<rect width="1100" height="500" rx="18" fill="#0B1625"/>
+<g font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<text x="35" y="36" font-size="13" fill="#8CF4FF" text-anchor="start" font-weight="bold">FPGALAB  /  STUDY 004  /  MEASURED RESULTS</text>
+<text x="35" y="72" font-size="28" fill="#F1F7FC" text-anchor="start" font-weight="bold">Speculation converged at every barrier</text>
+<text x="35" y="98" font-size="15" fill="#BED1E3" text-anchor="start">Independent reference comparison after each confirmation barrier.</text>
+<rect x="35" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="35" y="116" width="5" height="93" rx="2" fill="#94EAC3"/>
+<text x="51" y="153" font-size="29" fill="#94EAC3" text-anchor="start" font-weight="bold">18 / 18</text>
+<text x="51" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Confirmed barriers matched</text>
+<text x="51" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">Six barriers per run</text>
+<rect x="385" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="385" y="116" width="5" height="93" rx="2" fill="#8CF4FF"/>
+<text x="401" y="153" font-size="29" fill="#8CF4FF" text-anchor="start" font-weight="bold">1,080</text>
+<text x="401" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Frames across three runs</text>
+<text x="401" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">All three fault offsets passed</text>
+<rect x="735" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="735" y="116" width="5" height="93" rx="2" fill="#FFD38A"/>
+<text x="751" y="153" font-size="29" fill="#FFD38A" text-anchor="start" font-weight="bold">12,077</text>
+<text x="751" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">UDP deliveries</text>
+<text x="751" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">10,050 counted out of order</text>
+<rect x="35" y="226" width="690" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="51" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">SPECULATION AND REPLAY COUNTS</text>
+<text x="270" y="267" font-size="11" fill="#8EA8BC" text-anchor="start">0</text>
+<text x="600" y="267" font-size="11" fill="#8EA8BC" text-anchor="end">1,000 events</text>
+<text x="51" y="295" font-size="14" fill="#F1F7FC" text-anchor="start">Disagreements</text>
+<rect x="270" y="280" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="280" width="321.75" height="19" rx="4" fill="#FF9B9D"/>
+<text x="706" y="295" font-size="14" fill="#FF9B9D" text-anchor="end" font-weight="bold">975</text>
+<text x="51" y="348" font-size="14" fill="#F1F7FC" text-anchor="start">Rust corrections</text>
+<rect x="270" y="333" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="333" width="176.88" height="19" rx="4" fill="#8CF4FF"/>
+<text x="706" y="348" font-size="14" fill="#8CF4FF" text-anchor="end" font-weight="bold">536</text>
+<text x="51" y="401" font-size="14" fill="#F1F7FC" text-anchor="start">RTL corrections</text>
+<rect x="270" y="386" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="386" width="230.01" height="19" rx="4" fill="#94EAC3"/>
+<text x="706" y="401" font-size="14" fill="#94EAC3" text-anchor="end" font-weight="bold">697</text>
+<rect x="745" y="226" width="320" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="761" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">FAULT INJECTION</text>
+<text x="761" y="283" font-size="22" fill="#FF9B9D" text-anchor="start" font-weight="bold">2,747</text>
+<text x="761" y="303" font-size="12" fill="#BED1E3" text-anchor="start">Dropped before socket send</text>
+<text x="761" y="338" font-size="22" fill="#8CF4FF" text-anchor="start" font-weight="bold">7 / 6 frames</text>
+<text x="761" y="358" font-size="12" fill="#BED1E3" text-anchor="start">Maximum Rust / RTL replay depth</text>
+<text x="761" y="393" font-size="22" fill="#FFD38A" text-anchor="start" font-weight="bold">15 edges</text>
+<text x="761" y="413" font-size="12" fill="#BED1E3" text-anchor="start">Maximum RTL command duration</text>
+<text x="35" y="482" font-size="12" fill="#8EA8BC" text-anchor="start">Documented run: 2026-12-26  •  Controlled logical-round injection; not measured Internet loss or latency.</text>
+</g></svg>

@@ -1,10 +1,14 @@
 # Study 001 · Cross-implementation determinism
 
+![Measured results from the documented experiment](results-evidence.svg)
+
 ## Hypothesis
 
 A small, fixed-width integer state machine can be implemented independently in software and RTL, with identical canonical checkpoints for identical inputs.
 
 ## Method
+
+![Experiment architecture](architecture.svg)
 
 - Linux x86-64; Rust 1.103 nightly and Icarus Verilog 12.0.
 - The Rust reference emits explicit operation/input/checkpoint/expected-state vectors.

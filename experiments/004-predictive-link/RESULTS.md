@@ -1,10 +1,14 @@
 # Study 004 · Predictive RTL/software convergence
 
+![Measured results from the documented experiment](results-evidence.svg)
+
 ## Hypothesis
 
 Combining independent deterministic execution, bounded checkpoint/replay and frame-numbered inputs should permit the peers to advance before receiving remote commands, revise wrong predictions and converge after confirmation.
 
 ## Method
+
+![Experiment architecture](architecture.svg)
 
 - Linux x86-64, Rust 1.103 nightly, Icarus Verilog 12.0.
 - One Rust timeline, one live `vvp` process running the experiment 003 rollback controller, and a third non-networked reference model with the true input sequence.

@@ -1,10 +1,14 @@
 # Study 003 · Bounded hardware rollback
 
+![Measured results from the documented experiment](results-evidence.svg)
+
 ## Question and hypothesis
 
 A deterministic state machine with a complete checkpoint interface can delegate rollback to a separate RTL controller. The controller should restore a past state, adjust one input, replay to the same current frame, and make the corrected state visible atomically at completion without exposing intermediate states.
 
 ## Method
+
+![Experiment architecture](architecture.svg)
 
 - Linux x86-64, Rust 1.103 nightly and Icarus Verilog 12.0.
 - Reuse the independent Rally model from study 001 as a reference, with a 32-entry software timeline. Generate directed operations for empty history, oldest retained frame, evicted frame, future/current frame, repeated corrections, reset and pseudorandom input/reorder patterns.

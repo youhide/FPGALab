@@ -1,10 +1,14 @@
 # Study 002 · Hybrid deterministic execution over impaired UDP
 
+![Measured results from the documented experiment](results-evidence.svg)
+
 ## Hypothesis
 
 Two independently implemented deterministic state machines can reach the same frame state over an unreliable packet link by accepting inputs for an explicit frame number and gating progression until both inputs are available.
 
 ## Method
+
+![Experiment architecture](architecture.svg)
 
 - Host: Linux x86-64, Rust 1.103 nightly and Icarus Verilog 12.0.
 - Two real UDP loopback sockets communicate through a third UDP socket acting as a relay.

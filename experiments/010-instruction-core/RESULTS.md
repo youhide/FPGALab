@@ -1,10 +1,14 @@
 # Study 010 · Instruction execution with hybrid rollback
 
+![Measured results from the documented experiment](results-evidence.svg)
+
 ## Hypothesis
 
 The hybrid register/RAM checkpoint design can support a clocked instruction-executing machine with variable-latency loads, intercepted stores, conditional control flow and frame boundaries, when the full architecturally visible register state and RAM are restored together.
 
 ## Method
+
+![Experiment architecture](architecture.svg)
 
 - Linux x86-64, Rust 1.103 nightly and Icarus Verilog 12.0.
 - Implement an original 9-opcode, four-register instruction core in SystemVerilog with a 16 KiB RAM address space; separately implement a software interpreter in Rust.

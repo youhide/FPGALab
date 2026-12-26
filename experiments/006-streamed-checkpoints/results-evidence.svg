@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" role="img" aria-labelledby="title desc">
+<title id="title">Staged replacement kept checkpoints atomic</title>
+<desc id="desc">23 successful save/load operations, 8 rejected or aborted, 37,195 accepted writes, 65,686 reads, 65,684 verified output words.</desc>
+<rect width="1100" height="500" rx="18" fill="#0B1625"/>
+<g font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<text x="35" y="36" font-size="13" fill="#8CF4FF" text-anchor="start" font-weight="bold">FPGALAB  /  STUDY 006  /  MEASURED RESULTS</text>
+<text x="35" y="72" font-size="28" fill="#F1F7FC" text-anchor="start" font-weight="bold">Staged replacement kept checkpoints atomic</text>
+<text x="35" y="98" font-size="15" fill="#BED1E3" text-anchor="start">Narrow acknowledged word stream with a separate staging bank.</text>
+<rect x="35" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="35" y="116" width="5" height="93" rx="2" fill="#8CF4FF"/>
+<text x="51" y="153" font-size="29" fill="#8CF4FF" text-anchor="start" font-weight="bold">16 KiB</text>
+<text x="51" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Checkpoint size</text>
+<text x="51" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">4,096 × 32-bit words</text>
+<rect x="385" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="385" y="116" width="5" height="93" rx="2" fill="#94EAC3"/>
+<text x="401" y="153" font-size="29" fill="#94EAC3" text-anchor="start" font-weight="bold">262,736</text>
+<text x="401" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Output bytes verified</text>
+<text x="401" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">65,684 streamed words checked</text>
+<rect x="735" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="735" y="116" width="5" height="93" rx="2" fill="#FFD38A"/>
+<text x="751" y="153" font-size="29" fill="#FFD38A" text-anchor="start" font-weight="bold">23 / 8</text>
+<text x="751" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Successful / rejected or aborted</text>
+<text x="751" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">Prior snapshot retained on faults</text>
+<rect x="35" y="226" width="690" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="51" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">MEMORY AND STREAM WORD COUNTS</text>
+<text x="270" y="267" font-size="11" fill="#8EA8BC" text-anchor="start">0</text>
+<text x="600" y="267" font-size="11" fill="#8EA8BC" text-anchor="end">70,000 words</text>
+<text x="51" y="295" font-size="14" fill="#F1F7FC" text-anchor="start">Accepted writes</text>
+<rect x="270" y="280" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="280" width="175.34785714285715" height="19" rx="4" fill="#FFD38A"/>
+<text x="706" y="295" font-size="14" fill="#FFD38A" text-anchor="end" font-weight="bold">37,195</text>
+<text x="51" y="348" font-size="14" fill="#F1F7FC" text-anchor="start">Accepted reads</text>
+<rect x="270" y="333" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="333" width="309.6625714285714" height="19" rx="4" fill="#8CF4FF"/>
+<text x="706" y="348" font-size="14" fill="#8CF4FF" text-anchor="end" font-weight="bold">65,686</text>
+<text x="51" y="401" font-size="14" fill="#F1F7FC" text-anchor="start">Output words checked</text>
+<rect x="270" y="386" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="386" width="309.6531428571429" height="19" rx="4" fill="#94EAC3"/>
+<text x="706" y="401" font-size="14" fill="#94EAC3" text-anchor="end" font-weight="bold">65,684</text>
+<rect x="745" y="226" width="320" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="761" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">LOGICAL VS PHYSICAL BANKS</text>
+<rect x="761" y="282" width="50" height="48" rx="6" fill="#94EAC3"/>
+<text x="786" y="312" font-size="15" fill="#0B1625" text-anchor="middle" font-weight="bold">1</text>
+<rect x="819" y="282" width="50" height="48" rx="6" fill="#94EAC3"/>
+<text x="844" y="312" font-size="15" fill="#0B1625" text-anchor="middle" font-weight="bold">2</text>
+<rect x="877" y="282" width="50" height="48" rx="6" fill="#94EAC3"/>
+<text x="902" y="312" font-size="15" fill="#0B1625" text-anchor="middle" font-weight="bold">3</text>
+<rect x="935" y="282" width="50" height="48" rx="6" fill="#94EAC3"/>
+<text x="960" y="312" font-size="15" fill="#0B1625" text-anchor="middle" font-weight="bold">4</text>
+<rect x="993" y="282" width="50" height="48" rx="6" fill="#FFD38A"/>
+<text x="1018" y="312" font-size="15" fill="#0B1625" text-anchor="middle" font-weight="bold">S</text>
+<text x="761" y="355" font-size="21" fill="#94EAC3" text-anchor="start" font-weight="bold">64 KiB logical</text>
+<text x="761" y="379" font-size="15" fill="#BED1E3" text-anchor="start">80 KiB simulated backing</text>
+<text x="761" y="415" font-size="14" fill="#FFD38A" text-anchor="start" font-weight="bold">25% extra staging capacity</text>
+<text x="35" y="482" font-size="12" fill="#8EA8BC" text-anchor="start">Documented run: 2026-12-26  •  Four logical banks + one staging bank; simulated memory, not DDR throughput.</text>
+</g></svg>

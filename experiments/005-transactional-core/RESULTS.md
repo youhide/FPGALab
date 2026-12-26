@@ -1,6 +1,10 @@
 # Study 005 · Variable-latency handshake and fault containment
 
+![Measured results from the documented experiment](results-evidence.svg)
+
 ## Method
+
+![Experiment architecture](architecture.svg)
 
 - Linux x86-64, Rust 1.103 nightly, Icarus Verilog 12.0.
 - Reuse all 4,201 command vectors from study 003 against a new transactional rollback controller rather than the previous single-cycle path.

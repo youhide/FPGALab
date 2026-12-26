@@ -1,10 +1,14 @@
 # Study 009 · Coordinated register and incremental memory rollback
 
+![Measured results from the documented experiment](results-evidence.svg)
+
 ## Hypothesis
 
 A bounded ring of small register checkpoints plus incremental RAM before-images can provide an exact rewind/replay path without full RAM copies, provided that every mutable part of the machine participates in the same frame transaction.
 
 ## Method
+
+![Experiment architecture](architecture.svg)
 
 - Linux x86-64 and Icarus Verilog 12.0.
 - Simulated core with a 128-bit register checkpoint: frame, accumulator, PRNG and flags. It sends two acknowledged writes to the 16 KiB memory per step. The pattern mutates one 128-byte page per frame.

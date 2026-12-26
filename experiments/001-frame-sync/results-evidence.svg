@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" role="img" aria-labelledby="title desc">
+<title id="title">Identical checkpoints across Rust and RTL</title>
+<desc id="desc">10,642 RTL transition vectors matched, five Rust tests passed, and two UDP peers matched a third reference after 600 frames.</desc>
+<rect width="1100" height="500" rx="18" fill="#0B1625"/>
+<g font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<text x="35" y="36" font-size="13" fill="#8CF4FF" text-anchor="start" font-weight="bold">FPGALAB  /  STUDY 001  /  MEASURED RESULTS</text>
+<text x="35" y="72" font-size="28" fill="#F1F7FC" text-anchor="start" font-weight="bold">Identical checkpoints across Rust and RTL</text>
+<text x="35" y="98" font-size="15" fill="#BED1E3" text-anchor="start">Exact integer state matching, plus an independent software UDP test.</text>
+<rect x="35" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="35" y="116" width="5" height="93" rx="2" fill="#8CF4FF"/>
+<text x="51" y="153" font-size="29" fill="#8CF4FF" text-anchor="start" font-weight="bold">10,642</text>
+<text x="51" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">RTL transition vectors matched</text>
+<text x="51" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">Every 128-bit checkpoint checked</text>
+<rect x="385" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="385" y="116" width="5" height="93" rx="2" fill="#94EAC3"/>
+<text x="401" y="153" font-size="29" fill="#94EAC3" text-anchor="start" font-weight="bold">600</text>
+<text x="401" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">UDP frames</text>
+<text x="401" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">All software peers equal at completion</text>
+<rect x="735" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="735" y="116" width="5" height="93" rx="2" fill="#FFD38A"/>
+<text x="751" y="153" font-size="29" fill="#FFD38A" text-anchor="start" font-weight="bold">5 / 5</text>
+<text x="751" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Rust unit tests passed</text>
+<text x="751" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">Validation, collisions and replay</text>
+<rect x="35" y="226" width="690" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="51" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">VERIFICATION PATH</text>
+<rect x="51" y="279" width="199" height="76" rx="8" fill="#223D55"/>
+<text x="63" y="307" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Rust reference</text>
+<text x="63" y="329" font-size="12" fill="#BED1E3" text-anchor="start">Expected state vectors</text>
+<text x="255" y="323" font-size="17" fill="#8CF4FF" text-anchor="start" font-weight="bold">→</text>
+<rect x="272" y="279" width="199" height="76" rx="8" fill="#223D55"/>
+<text x="284" y="307" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">SystemVerilog</text>
+<text x="284" y="329" font-size="12" fill="#BED1E3" text-anchor="start">Clocked RTL state</text>
+<text x="476" y="323" font-size="17" fill="#8CF4FF" text-anchor="start" font-weight="bold">→</text>
+<rect x="493" y="279" width="199" height="76" rx="8" fill="#223D55"/>
+<text x="505" y="307" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Exact equality</text>
+<text x="505" y="329" font-size="12" fill="#BED1E3" text-anchor="start">128 checkpoint bits</text>
+<text x="51" y="389" font-size="15" fill="#94EAC3" text-anchor="start" font-weight="bold">Invalid RTL checkpoint rejected; state unchanged.</text>
+<text x="51" y="418" font-size="14" fill="#BED1E3" text-anchor="start">UDP test: 1,200 input datagrams across two software peers.</text>
+<rect x="745" y="226" width="320" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="761" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">FINAL UDP CHECKPOINT</text>
+<text x="761" y="287" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold" font-family="DejaVu Sans Mono,monospace">0000000003000400</text>
+<text x="761" y="311" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold" font-family="DejaVu Sans Mono,monospace">172b302600000258</text>
+<text x="761" y="355" font-size="26" fill="#F1F7FC" text-anchor="start" font-weight="bold">128 bits</text>
+<text x="761" y="379" font-size="13" fill="#BED1E3" text-anchor="start">Identical final software state</text>
+<text x="35" y="482" font-size="12" fill="#8EA8BC" text-anchor="start">Documented run: 2026-12-26  •  Simulation and localhost only; no physical FPGA timing measured.</text>
+</g></svg>

@@ -1,10 +1,14 @@
 # Study 007 · Integrated memory-backed rollback
 
+![Measured results from the documented experiment](results-evidence.svg)
+
 ## Hypothesis
 
 If checkpoint export and staged import are explicit transactions, a rollback controller can coordinate a memory-resident core without requiring a full-state parallel interface or publishing incomplete restoration.
 
 ## Method
+
+![Experiment architecture](architecture.svg)
 
 - Linux x86-64, Icarus Verilog 12.0.
 - A simulated core with 4,096 32-bit mutable state words (16 KiB) maintains an active and staging bank. Its first word is the frame counter; each step changes that word and two deterministic locations in memory based on the selected inputs.

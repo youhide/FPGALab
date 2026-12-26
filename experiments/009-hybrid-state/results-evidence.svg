@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" role="img" aria-labelledby="title desc">
+<title id="title">Registers and incremental RAM agreed</title>
+<desc id="desc">61 full-register comparisons and 249,856 RAM word comparisons, 999,424 bytes checked; 3,305 undo writes, 2,368 reads; zero premature publication violations.</desc>
+<rect width="1100" height="500" rx="18" fill="#0B1625"/>
+<g font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<text x="35" y="36" font-size="13" fill="#8CF4FF" text-anchor="start" font-weight="bold">FPGALAB  /  STUDY 009  /  MEASURED RESULTS</text>
+<text x="35" y="72" font-size="28" fill="#F1F7FC" text-anchor="start" font-weight="bold">Registers and incremental RAM agreed</text>
+<text x="35" y="98" font-size="15" fill="#BED1E3" text-anchor="start">Coordinated rollback/replay against a complete independent register and RAM oracle.</text>
+<rect x="35" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="35" y="116" width="5" height="93" rx="2" fill="#8CF4FF"/>
+<text x="51" y="153" font-size="29" fill="#8CF4FF" text-anchor="start" font-weight="bold">61</text>
+<text x="51" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Full-register comparisons</text>
+<text x="51" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">Complete 128-bit state each time</text>
+<rect x="385" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="385" y="116" width="5" height="93" rx="2" fill="#94EAC3"/>
+<text x="401" y="153" font-size="29" fill="#94EAC3" text-anchor="start" font-weight="bold">249,856</text>
+<text x="401" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Exact RAM word comparisons</text>
+<text x="401" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">999,424 bytes checked</text>
+<rect x="735" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="735" y="116" width="5" height="93" rx="2" fill="#FFD38A"/>
+<text x="751" y="153" font-size="29" fill="#FFD38A" text-anchor="start" font-weight="bold">0</text>
+<text x="751" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Premature register publications</text>
+<text x="751" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">Observed while controller was busy</text>
+<rect x="35" y="226" width="690" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="51" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">UNDO-LOG WORD TRAFFIC</text>
+<text x="270" y="267" font-size="11" fill="#8EA8BC" text-anchor="start">0</text>
+<text x="600" y="267" font-size="11" fill="#8EA8BC" text-anchor="end">3,500 words</text>
+<text x="51" y="295" font-size="14" fill="#F1F7FC" text-anchor="start">Accepted writes</text>
+<rect x="270" y="280" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="280" width="311.6142857142857" height="19" rx="4" fill="#8CF4FF"/>
+<text x="706" y="295" font-size="14" fill="#8CF4FF" text-anchor="end" font-weight="bold">3,305</text>
+<text x="51" y="365" font-size="14" fill="#F1F7FC" text-anchor="start">Accepted reads</text>
+<rect x="270" y="350" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="350" width="223.26857142857142" height="19" rx="4" fill="#94EAC3"/>
+<text x="706" y="365" font-size="14" fill="#94EAC3" text-anchor="end" font-weight="bold">2,368</text>
+<rect x="745" y="226" width="320" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="761" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">COORDINATED OUTCOMES</text>
+<text x="761" y="283" font-size="22" fill="#94EAC3" text-anchor="start" font-weight="bold">55 / 4</text>
+<text x="761" y="303" font-size="12" fill="#BED1E3" text-anchor="start">Successful / rejected or faulted</text>
+<text x="761" y="338" font-size="22" fill="#8CF4FF" text-anchor="start" font-weight="bold">61 × 4,096</text>
+<text x="761" y="358" font-size="12" fill="#BED1E3" text-anchor="start">Checks × live RAM words</text>
+<text x="761" y="393" font-size="22" fill="#94EAC3" text-anchor="start" font-weight="bold">PASS</text>
+<text x="761" y="413" font-size="12" fill="#BED1E3" text-anchor="start">Capture failure isolated + reset</text>
+<text x="35" y="482" font-size="12" fill="#8EA8BC" text-anchor="start">Documented run: 2026-12-26  •  Traffic includes repeat replay captures and injected fault; simulated machine only.</text>
+</g></svg>

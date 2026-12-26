@@ -1,10 +1,14 @@
 # Study 006 · Atomic word-streamed checkpoint storage
 
+![Measured results from the documented experiment](results-evidence.svg)
+
 ## Hypothesis
 
 A single shared staging bank can make full checkpoint replacement atomic in a narrow, acknowledged word interface. If a transfer is interrupted or fails, the old checkpoint remains reachable through its unchanged logical mapping.
 
 ## Method
+
+![Experiment architecture](architecture.svg)
 
 - Linux x86-64, Icarus Verilog 12.0.
 - Four logical slots, 4,096 32-bit words per snapshot (16 KiB); five physical banks (80 KiB simulated backing storage). External memory deliberately delays readiness and responses.

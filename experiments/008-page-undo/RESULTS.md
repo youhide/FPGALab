@@ -1,6 +1,10 @@
 # Study 008 · First-write page before-images
 
+![Measured results from the documented experiment](results-evidence.svg)
+
 ## Method
+
+![Experiment architecture](architecture.svg)
 
 - Linux x86-64 and Icarus Verilog 12.0.
 - Simulate 16 KiB of live memory, 128-byte pages and a four-frame undo history over the same variable-latency, word-acknowledging memory model used by the checkpoint experiments.

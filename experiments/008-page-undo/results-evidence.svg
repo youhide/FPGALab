@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" role="img" aria-labelledby="title desc">
+<title id="title">Sparse writes cut checkpoint-copy payload</title>
+<desc id="desc">Sparse pattern across 11 committed frames: 2,432 logged bytes compared to 180,224 full-copy baseline bytes, a 98.65 percent reduction.</desc>
+<rect width="1100" height="500" rx="18" fill="#0B1625"/>
+<g font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<text x="35" y="36" font-size="13" fill="#8CF4FF" text-anchor="start" font-weight="bold">FPGALAB  /  STUDY 008  /  MEASURED RESULTS</text>
+<text x="35" y="72" font-size="28" fill="#F1F7FC" text-anchor="start" font-weight="bold">Sparse writes cut checkpoint-copy payload</text>
+<text x="35" y="98" font-size="15" fill="#BED1E3" text-anchor="start">First-write page before-images, synthetic sparse pattern only.</text>
+<rect x="35" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="35" y="116" width="5" height="93" rx="2" fill="#94EAC3"/>
+<text x="51" y="153" font-size="29" fill="#94EAC3" text-anchor="start" font-weight="bold">98.65%</text>
+<text x="51" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Less copied payload</text>
+<text x="51" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">Compared with full-copy baseline</text>
+<rect x="385" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="385" y="116" width="5" height="93" rx="2" fill="#8CF4FF"/>
+<text x="401" y="153" font-size="29" fill="#8CF4FF" text-anchor="start" font-weight="bold">2,432 B</text>
+<text x="401" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Sparse logged payload</text>
+<text x="401" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">608 words across 11 frames</text>
+<rect x="735" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="735" y="116" width="5" height="93" rx="2" fill="#FFD38A"/>
+<text x="751" y="153" font-size="29" fill="#FFD38A" text-anchor="start" font-weight="bold">90,112</text>
+<text x="751" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Live word comparisons</text>
+<text x="751" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">Exact independent reference checks</text>
+<rect x="35" y="226" width="690" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="51" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">COPY PAYLOAD · SAME 11 SPARSE FRAMES</text>
+<text x="270" y="267" font-size="11" fill="#8EA8BC" text-anchor="start">0</text>
+<text x="600" y="267" font-size="11" fill="#8EA8BC" text-anchor="end">180,224 bytes</text>
+<text x="51" y="295" font-size="14" fill="#F1F7FC" text-anchor="start">Full-copy baseline</text>
+<rect x="270" y="280" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="280" width="330.0" height="19" rx="4" fill="#FFD38A"/>
+<text x="706" y="295" font-size="14" fill="#FFD38A" text-anchor="end" font-weight="bold">180,224</text>
+<text x="51" y="365" font-size="14" fill="#F1F7FC" text-anchor="start">Page before-images</text>
+<rect x="270" y="350" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="350" width="4.453125" height="19" rx="2.2265625" fill="#94EAC3"/>
+<text x="706" y="365" font-size="14" fill="#94EAC3" text-anchor="end" font-weight="bold">2,432</text>
+<rect x="745" y="226" width="320" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="761" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">PATTERN BOUNDARIES</text>
+<text x="761" y="283" font-size="22" fill="#94EAC3" text-anchor="start" font-weight="bold">0 words</text>
+<text x="761" y="303" font-size="12" fill="#BED1E3" text-anchor="start">Empty-frame payload</text>
+<text x="761" y="338" font-size="22" fill="#FFD38A" text-anchor="start" font-weight="bold">4,096 words</text>
+<text x="761" y="358" font-size="12" fill="#BED1E3" text-anchor="start">Dense-frame payload = full copy</text>
+<text x="761" y="393" font-size="22" fill="#8CF4FF" text-anchor="start" font-weight="bold">128 B</text>
+<text x="761" y="413" font-size="12" fill="#BED1E3" text-anchor="start">Page size in tested configuration</text>
+<text x="35" y="482" font-size="12" fill="#8EA8BC" text-anchor="start">Documented run: 2026-12-26  •  Payload-write reduction only; not bandwidth, storage footprint or real FPGA speed.</text>
+</g></svg>

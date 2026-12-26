@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="410" viewBox="0 0 1100 410">
+<rect width="1100" height="410" rx="16" fill="#0b1625"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34" y="43" fill="#84f1ff" font-size="14" letter-spacing="3">011 / FRAME PRESENTER</text>
+<text x="32" y="79" fill="#f0f7fc" font-size="29" font-weight="bold">Rollback never tears the displayed raster.</text>
+<rect x="35" y="110" width="295" height="139" rx="12" fill="#142941" stroke="#84f1ff"/>
+<text x="54" y="142" fill="#84f1ff" font-size="13" letter-spacing="1">PRODUCER CLOCK</text>
+<text x="54" y="179" fill="#f0f7fc" font-size="22" font-weight="bold">Latched render</text>
+<text x="54" y="209" fill="#bcd4e8" font-size="15">Immutable snapshot</text>
+<text x="54" y="230" fill="#bcd4e8" font-size="15">Abort partial images</text>
+<rect x="404" y="110" width="292" height="139" rx="12" fill="#322b25" stroke="#fbb77b"/>
+<text x="423" y="142" fill="#fbb77b" font-size="13" letter-spacing="1">TWO RAM BANKS</text>
+<rect x="425" y="161" width="120" height="66" rx="7" fill="#164151" stroke="#84f1ff"/>
+<rect x="555" y="161" width="120" height="66" rx="7" fill="#15332c" stroke="#94eac3"/>
+<text x="485" y="189" text-anchor="middle" fill="#84f1ff" font-size="16" font-weight="bold">BACK</text><text x="485" y="211" text-anchor="middle" fill="#c0d5e9" font-size="12">Write only</text>
+<text x="615" y="189" text-anchor="middle" fill="#94eac3" font-size="16" font-weight="bold">FRONT</text><text x="615" y="211" text-anchor="middle" fill="#cae8dc" font-size="12">Read only</text>
+<rect x="770" y="110" width="295" height="139" rx="12" fill="#14322c" stroke="#94eac3"/>
+<text x="789" y="142" fill="#94eac3" font-size="13" letter-spacing="1">DISPLAY CLOCK</text>
+<text x="789" y="179" fill="#f0f7fc" font-size="22" font-weight="bold">Continuous raster</text>
+<text x="789" y="209" fill="#cae8dc" font-size="15">160 × 120 active pixels</text>
+<text x="789" y="230" fill="#cae8dc" font-size="15">Swap at raster boundary</text>
+<path d="M330 194H404M397 189L404 194L397 199M696 194H770M763 189L770 194L763 199" stroke="#84f1ff" stroke-width="2" fill="none"/>
+<path d="M185 249V279H915V249" stroke="#94eac3" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<text x="550" y="273" text-anchor="middle" fill="#94eac3" font-size="13">Synchronized request / acknowledgment transfers bank ownership</text>
+<rect x="250" y="307" width="600" height="57" rx="10" fill="#15332c" stroke="#94eac3"/>
+<text x="550" y="332" text-anchor="middle" fill="#94eac3" font-size="19" font-weight="bold">115,200 exact pixels · no mixed-tag rasters</text>
+<text x="550" y="351" text-anchor="middle" fill="#cae8dc" font-size="13">Six complete rasters · 800 aborted pixels never displayed</text>
+<text x="35" y="392" fill="#91a9bc" font-size="12">Two simulated clocks and RAM banks. No physical CDC sign-off or HDMI result.</text>
+</g></svg>

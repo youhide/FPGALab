@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" role="img" aria-labelledby="title desc">
+<title id="title">Instruction execution matched full-state oracle</title>
+<desc id="desc">75 register snapshots and 307,200 RAM words checked; 1,228,800 bytes checked. Arbiter completed 80 transactions and exercised 134 simultaneous competing request cycles.</desc>
+<rect width="1100" height="500" rx="18" fill="#0B1625"/>
+<g font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<text x="35" y="36" font-size="13" fill="#8CF4FF" text-anchor="start" font-weight="bold">FPGALAB  /  STUDY 010  /  MEASURED RESULTS</text>
+<text x="35" y="72" font-size="28" fill="#F1F7FC" text-anchor="start" font-weight="bold">Instruction execution matched full-state oracle</text>
+<text x="35" y="98" font-size="15" fill="#BED1E3" text-anchor="start">Original instruction core and separate Rust interpreter with hybrid rollback.</text>
+<rect x="35" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="35" y="116" width="5" height="93" rx="2" fill="#8CF4FF"/>
+<text x="51" y="153" font-size="29" fill="#8CF4FF" text-anchor="start" font-weight="bold">75</text>
+<text x="51" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Full-register checkpoints</text>
+<text x="51" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">Exact comparison of all 256 bits</text>
+<rect x="385" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="385" y="116" width="5" height="93" rx="2" fill="#94EAC3"/>
+<text x="401" y="153" font-size="29" fill="#94EAC3" text-anchor="start" font-weight="bold">307,200</text>
+<text x="401" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Exact RAM word comparisons</text>
+<text x="401" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">1,228,800 bytes checked</text>
+<rect x="735" y="116" width="330" height="93" rx="10" fill="#13273B" stroke="#294660"/>
+<rect x="735" y="116" width="5" height="93" rx="2" fill="#FFD38A"/>
+<text x="751" y="153" font-size="29" fill="#FFD38A" text-anchor="start" font-weight="bold">PASS</text>
+<text x="751" y="177" font-size="15" fill="#F1F7FC" text-anchor="start" font-weight="bold">Arbiter response ownership</text>
+<text x="751" y="195" font-size="12" fill="#8EA8BC" text-anchor="start">Exact responses and backpressure</text>
+<rect x="35" y="226" width="690" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="51" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">ARBITER WORKLOAD COUNTERS</text>
+<text x="270" y="267" font-size="11" fill="#8EA8BC" text-anchor="start">0</text>
+<text x="600" y="267" font-size="11" fill="#8EA8BC" text-anchor="end">150 count</text>
+<text x="51" y="295" font-size="14" fill="#F1F7FC" text-anchor="start">Transactions</text>
+<rect x="270" y="280" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="280" width="176" height="19" rx="4" fill="#8CF4FF"/>
+<text x="706" y="295" font-size="14" fill="#8CF4FF" text-anchor="end" font-weight="bold">80</text>
+<text x="51" y="365" font-size="14" fill="#F1F7FC" text-anchor="start">Competing request cycles</text>
+<rect x="270" y="350" width="330" height="19" rx="4" fill="#223D55"/>
+<rect x="270" y="350" width="294.8" height="19" rx="4" fill="#94EAC3"/>
+<text x="706" y="365" font-size="14" fill="#94EAC3" text-anchor="end" font-weight="bold">134</text>
+<rect x="745" y="226" width="320" height="230" rx="10" fill="#13273B" stroke="#294660"/>
+<text x="761" y="252" font-size="15" fill="#8CF4FF" text-anchor="start" font-weight="bold">CORE AND ROLLBACK</text>
+<text x="761" y="283" font-size="22" fill="#94EAC3" text-anchor="start" font-weight="bold">128</text>
+<text x="761" y="303" font-size="12" fill="#BED1E3" text-anchor="start">Accepted CPU load requests</text>
+<text x="761" y="338" font-size="22" fill="#8CF4FF" text-anchor="start" font-weight="bold">4,064 words</text>
+<text x="761" y="358" font-size="12" fill="#BED1E3" text-anchor="start">Undo-log writes</text>
+<text x="761" y="393" font-size="22" fill="#94EAC3" text-anchor="start" font-weight="bold">PASS</text>
+<text x="761" y="413" font-size="12" fill="#BED1E3" text-anchor="start">Load fault quarantined before publish</text>
+<text x="35" y="482" font-size="12" fill="#8EA8BC" text-anchor="start">Documented run: 2026-12-26  •  Original 9-opcode core; not a commercial ISA or physical FPGA performance claim.</text>
+</g></svg>
