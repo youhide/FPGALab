@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img">
+<title>Sequence-numbered transactional mailbox and coherent snapshot</title>
+<defs><marker id="a" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="6" refY="4"><path d="M0 0L8 4L0 8Z" fill="#75e4ed"/></marker></defs>
+<rect width="1000" height="400" rx="16" fill="#101c2c"/>
+<g font-family="monospace" fill="#e6f0f7">
+<text x="30" y="42" font-size="22" font-weight="bold">017 / HOST MAILBOX</text><text x="30" y="66" font-size="13" fill="#90a8bc">Board-neutral word interface · one transaction and command outstanding</text>
+<rect x="28" y="99" width="222" height="220" rx="12" fill="#152c3d" stroke="#75e4ed"/>
+<text x="139" y="130" text-anchor="middle" font-size="18" font-weight="bold">SOFTWARE HOST</text>
+<g font-size="13"><text x="44" y="166">1. Stage opcode</text><text x="44" y="188">2. Stage arguments</text><text x="44" y="210">3. Ring doorbell</text><text x="44" y="232">4. Read status</text><text x="44" y="254">5. Read snapshot</text><text x="44" y="285" fill="#f3bc78">Retry same sequence</text></g>
+<rect x="321" y="99" width="358" height="220" rx="12" fill="#263044" stroke="#f3bc78"/>
+<text x="500" y="131" text-anchor="middle" font-size="18" font-weight="bold">SYNTHESIZABLE MAILBOX</text>
+<rect x="340" y="149" width="320" height="42" rx="7" fill="#152c3d"/><text x="500" y="175" text-anchor="middle" font-size="14">Staged → atomically latched</text>
+<rect x="340" y="200" width="320" height="42" rx="7" fill="#152c3d"/><text x="500" y="226" text-anchor="middle" font-size="14">Expected / active / completed seq</text>
+<rect x="340" y="251" width="320" height="48" rx="7" fill="#152c3d"/><text x="500" y="271" text-anchor="middle" font-size="14">Coherent snapshot</text><text x="500" y="290" text-anchor="middle" font-size="12" fill="#90a8bc">8 register words + confirmed frontier</text>
+<rect x="750" y="99" width="222" height="220" rx="12" fill="#152c3d" stroke="#75e4ed"/>
+<text x="861" y="130" text-anchor="middle" font-size="17" font-weight="bold">CONSOLE RTL</text><g font-size="13"><text x="766" y="165">Step / correct</text><text x="766" y="189">Confirm / render</text><text x="766" y="224">CPU and RAM</text><text x="766" y="248">Rollback controller</text><text x="766" y="272">Confirmed A/V</text></g>
+<path d="M260 209H309 M689 209H738" stroke="#75e4ed" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="500" y="355" text-anchor="middle" font-size="14" fill="#90a8bc">No physical bus, pin assignments or clock-domain bridge claimed.</text>
+</g></svg>

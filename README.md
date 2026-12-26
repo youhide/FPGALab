@@ -26,6 +26,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 014 | [Network Console](experiments/014-network-console) | Two live CPU consoles, input-only UDP and confirmed audiovisual output | Two Linux trials converged · [study results](experiments/014-network-console/RESULTS.md) |
 | 015 | [Independent Peers](experiments/015-independent-peers) | Independently paced hosts and bounded cumulative input acknowledgments | Linux simulation converged · [study results](experiments/015-independent-peers/RESULTS.md) |
 | 016 | [Synthesis Baseline](experiments/016-synthesis-baseline) | Synthesizable console, synchronous RAM and Cyclone V mapping | Both simulation and synthesis configurations passed · [study results](experiments/016-synthesis-baseline/RESULTS.md) |
+| 017 | [Host Mailbox](experiments/017-host-mailbox) | Sequence-numbered, transactional host control with coherent state snapshot | Linux tests and Cyclone V mapping passed · [study results](experiments/017-host-mailbox/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -132,6 +133,12 @@ The console hosts now step independently instead of sharing logical network roun
 
 The integrated console now uses a synthesizable boot-initialized RAM and portable top. Both clock configurations passed simulation and Cyclone V-family technology mapping; choosing a shared display clock reduced mapped general ALUT cells by 76.2% while moving raster storage to block RAM. [Read the synthesis study](experiments/016-synthesis-baseline/RESULTS.md).
 
+### 017 · Host Mailbox
+
+<img src="experiments/017-host-mailbox/architecture.svg" width="100%" alt="Sequence-numbered host mailbox and coherent snapshot" />
+
+A 32-bit transaction interface now controls the integrated console through staged, retry-safe commands. The complete test exercised 2,419 bus transactions and 60 duplicate doorbells without a second execution, preserving exact rollback and confirmed output. [Read the mailbox study](experiments/017-host-mailbox/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -140,7 +147,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, and synchronous memory integration. Experiment 016 also has an optional Yosys synthesis entry point. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, and transactional host mailbox operation. Experiments 016–017 also have optional Yosys synthesis entry points. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
