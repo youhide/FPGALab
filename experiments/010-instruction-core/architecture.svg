@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430">
+<rect width="1100" height="430" rx="16" fill="#0b1625"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34" y="43" fill="#84f1ff" font-size="14" letter-spacing="3">010 / INSTRUCTION CORE</text>
+<text x="32" y="79" fill="#f0f7fc" font-size="29" font-weight="bold">Fetch. Decode. Execute. Rewind.</text>
+<rect x="35" y="110" width="300" height="140" rx="12" fill="#14322c" stroke="#94eac3"/>
+<text x="53" y="142" fill="#94eac3" font-size="14" letter-spacing="1">32-BIT REGISTER CPU</text>
+<text x="53" y="181" fill="#f0f7fc" font-size="22" font-weight="bold">9 instruction opcodes</text>
+<text x="53" y="210" fill="#cae8dc" font-size="15">PC / registers / flags / timer</text>
+<text x="53" y="231" fill="#cae8dc" font-size="15">Explicit frame boundary</text>
+<rect x="402" y="110" width="296" height="140" rx="12" fill="#322b25" stroke="#fbb77b"/>
+<text x="422" y="142" fill="#fbb77b" font-size="14" letter-spacing="1">HYBRID ROLLBACK</text>
+<text x="422" y="181" fill="#fff0e3" font-size="22" font-weight="bold">Register history</text>
+<text x="422" y="210" fill="#efd0b9" font-size="15">First-write page capture</text>
+<text x="422" y="231" fill="#efd0b9" font-size="15">Corrected input replay</text>
+<rect x="765" y="110" width="300" height="140" rx="12" fill="#142941" stroke="#84f1ff"/>
+<text x="785" y="142" fill="#84f1ff" font-size="14" letter-spacing="1">SHARED MEMORY</text>
+<text x="785" y="181" fill="#f0f7fc" font-size="22" font-weight="bold">16 KiB RAM</text>
+<text x="785" y="210" fill="#bcd4e8" font-size="15">Serialized bus arbiter</text>
+<text x="785" y="231" fill="#bcd4e8" font-size="15">Acknowledged transactions</text>
+<g fill="none" stroke="#84f1ff" stroke-width="2"><path d="M335 178H402M395 173L402 178L395 183M698 178H765M758 173L765 178L758 183M185 250V278H915V250"/></g>
+<text x="550" y="272" text-anchor="middle" fill="#84f1ff" font-size="13">Read-only CPU bus · stores intercepted by rollback</text>
+<rect x="222" y="307" width="656" height="65" rx="10" fill="#15332c" stroke="#94eac3"/>
+<text x="550" y="334" text-anchor="middle" fill="#94eac3" font-size="19" font-weight="bold">Independent Rust interpreter: 75 / 75 states matched</text>
+<text x="550" y="354" text-anchor="middle" fill="#cae8dc" font-size="13">307,200 RAM words · 80 arbiter transactions</text>
+<text x="35" y="409" fill="#91a9bc" font-size="12">Original experimental ISA, simulated RTL; no commercial console compatibility or physical timing claim.</text>
+</g></svg>

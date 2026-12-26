@@ -19,6 +19,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 007 | [Streamed Rollback](experiments/007-streamed-rollback) | Memory-backed rollback with staged restoration | Full-state equivalence verified · [study results](experiments/007-streamed-rollback/RESULTS.md) |
 | 008 | [Page Undo](experiments/008-page-undo) | Incremental first-write page history | Sparse/dense traffic and rewind validated · [study results](experiments/008-page-undo/RESULTS.md) |
 | 009 | [Hybrid State](experiments/009-hybrid-state) | Coordinated register checkpoints and incremental RAM undo | Complete state matched the reference · [study results](experiments/009-hybrid-state/RESULTS.md) |
+| 010 | [Instruction Core](experiments/010-instruction-core) | Original CPU, shared RAM arbitration and rollback | RTL vs Rust instruction execution verified · [study results](experiments/010-instruction-core/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -83,6 +84,12 @@ An incremental before-image log copies only the first version of each modified p
 
 A coordinator now restores complete register checkpoints together with incremental memory history. All 61 full-register comparisons and 249,856 RAM word comparisons matched an independent oracle after mixed-depth input corrections. [Read the study](experiments/009-hybrid-state/RESULTS.md).
 
+### 010 · Instruction Core
+
+<img src="experiments/010-instruction-core/architecture.svg" width="100%" alt="An original instruction core and rollback controller share an arbitrated RAM port" />
+
+An original experimental CPU now executes a real instruction program with loads, intercepted stores, branches and frame yields. The independent Rust interpreter and RTL agree across 75 command vectors and 307,200 RAM words. [Read the study](experiments/010-instruction-core/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA board required.
@@ -91,7 +98,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA boar
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, and hybrid register/memory replay. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, and instruction-core execution. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
@@ -105,7 +112,7 @@ The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison,
 
 - Add a raster renderer and a platform-independent frame/control interface to Frame Sync.
 - Create a MiSTer target with the ARM–FPGA mailbox and prove a real hardware checkpoint round trip.
-- Explore full CPU/peripheral state and bus masters with the hybrid checkpoint contract; measure memory bandwidth and replay throughput before targeting a full console.
+- Extend instruction and peripheral coverage, verify multi-writer/DMA behavior and build a continuous output path; measure resources and throughput before targeting a full console.
 - Investigate portable core architectures, other FPGA boards, and hybrid browser/software peers separately.
 
 Each experiment owns its README, source, test entry point and results. New experiments live in their own numbered directory.
