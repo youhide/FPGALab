@@ -1,0 +1,11 @@
+/target/
+**/target/
+**/obj_dir/
+**/*.vcd
+**/*.rbf
+**/*.sof
+**/db/
+**/incremental_db/
+**/output_files/
+.env
+.env.*

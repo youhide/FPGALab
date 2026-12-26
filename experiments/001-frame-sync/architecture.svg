@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420">
+  <rect width="1100" height="420" rx="18" fill="#0b1625"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="35" y="43" font-size="15" letter-spacing="3" fill="#8cf4ff">001 / FRAME SYNC</text>
+    <text x="35" y="79" font-size="30" font-weight="bold" fill="#f1f7fc">Two implementations. One state contract.</text>
+    <g transform="translate(35 108)">
+      <rect width="400" height="163" rx="13" fill="#142941" stroke="#5e9db7"/>
+      <text x="20" y="34" font-size="13" letter-spacing="2" fill="#8cf4ff">LINUX · RUST</text>
+      <text x="20" y="72" font-size="25" font-weight="bold" fill="#f1f7fc">Software reference</text>
+      <text x="20" y="104" font-size="16" fill="#c0d5e9">Integer state + bounded rollback history</text>
+      <text x="20" y="134" font-size="16" fill="#c0d5e9">Input packets over localhost UDP</text>
+    </g>
+    <g transform="translate(665 108)">
+      <rect width="400" height="163" rx="13" fill="#142941" stroke="#87cbb2"/>
+      <text x="20" y="34" font-size="13" letter-spacing="2" fill="#94eac3">LINUX · RTL SIMULATOR</text>
+      <text x="20" y="72" font-size="25" font-weight="bold" fill="#f1f7fc">SystemVerilog machine</text>
+      <text x="20" y="104" font-size="16" fill="#c0d5e9">Reset / step / restore / hold</text>
+      <text x="20" y="134" font-size="16" fill="#c0d5e9">Future FPGA target: MiSTer adapter</text>
+    </g>
+    <path d="M435 189H665" stroke="#8cf4ff" stroke-width="2" stroke-dasharray="7 6"/>
+    <circle cx="435" cy="189" r="4" fill="#8cf4ff"/><circle cx="665" cy="189" r="4" fill="#8cf4ff"/>
+    <rect x="464" y="167" width="172" height="45" rx="7" fill="#0b1625" stroke="#8cf4ff"/>
+    <text x="550" y="185" text-anchor="middle" font-size="14" fill="#8cf4ff" font-weight="bold">STATE CONTRACT</text>
+    <text x="550" y="201" text-anchor="middle" font-size="12" fill="#c0d5e9">128 bits</text>
+    <path d="M235 271V300H865V271M550 300V316" stroke="#526d85" fill="none" stroke-width="2"/>
+    <rect x="309" y="316" width="482" height="62" rx="10" fill="#15332c" stroke="#94eac3"/>
+    <text x="550" y="343" text-anchor="middle" fill="#94eac3" font-size="19" font-weight="bold">10,642 exact state comparisons</text>
+    <text x="550" y="363" text-anchor="middle" fill="#cee9e0" font-size="13">Rust-generated vectors verified by independent RTL</text>
+    <text x="35" y="400" fill="#91a9bc" font-size="12">Simulation validated. Physical bitstream and FPGA-to-software networking are future work.</text>
+  </g>
+</svg>
