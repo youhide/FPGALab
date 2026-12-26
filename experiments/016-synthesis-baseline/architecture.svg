@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" role="img">
+<title>Synthesizable console top with synchronous memory and selectable display clock</title>
+<defs><marker id="a" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="6" refY="4"><path d="M0 0L8 4L0 8Z" fill="#75e4ed"/></marker></defs>
+<rect width="1000" height="390" rx="16" fill="#101c2c"/>
+<g font-family="monospace" fill="#e6f0f7">
+<text x="30" y="40" font-size="22" font-weight="bold">016 / SYNTHESIS BASELINE</text>
+<text x="30" y="66" font-size="13" fill="#90a8bc">Original CPU + rollback + RAM + confirmed audio/video</text>
+<rect x="26" y="86" width="948" height="268" rx="15" fill="none" stroke="#4d6277" stroke-width="2"/>
+<rect x="48" y="110" width="250" height="92" rx="10" fill="#152c3d" stroke="#75e4ed"/><text x="173" y="141" text-anchor="middle" font-size="16" font-weight="bold">HOST + CONFIRMATION</text><text x="173" y="168" text-anchor="middle" font-size="13">Controller inputs / rollback</text>
+<rect x="48" y="229" width="250" height="95" rx="10" fill="#152c3d" stroke="#75e4ed"/><text x="173" y="260" text-anchor="middle" font-size="16" font-weight="bold">CPU + PAGE UNDO</text><text x="173" y="285" text-anchor="middle" font-size="13">Register checkpoints</text>
+<rect x="364" y="229" width="250" height="95" rx="10" fill="#152c3d" stroke="#75e4ed"/><text x="489" y="260" text-anchor="middle" font-size="16" font-weight="bold">SYNCHRONOUS RAM</text><text x="489" y="285" text-anchor="middle" font-size="13">16 KiB live + 64 KiB history</text><text x="489" y="305" text-anchor="middle" font-size="13" fill="#90a8bc">4,096-cycle boot</text>
+<rect x="364" y="110" width="250" height="92" rx="10" fill="#152c3d" stroke="#75e4ed"/><text x="489" y="141" text-anchor="middle" font-size="16" font-weight="bold">CONFIRMED AUDIO</text><text x="489" y="168" text-anchor="middle" font-size="13">Once-only tagged samples</text>
+<rect x="680" y="110" width="268" height="214" rx="10" fill="#263044" stroke="#f3bc78"/><text x="814" y="141" text-anchor="middle" font-size="16" font-weight="bold">DISPLAY PIPELINE</text><text x="814" y="168" text-anchor="middle" font-size="13">160×120 indexed raster</text><text x="814" y="193" text-anchor="middle" font-size="13">Double-buffered 37.5 KiB</text><path d="M700 217H928" stroke="#506174"/><text x="814" y="242" text-anchor="middle" font-size="14" fill="#f3bc78">Dual clock / shared clock</text><text x="814" y="270" text-anchor="middle" font-size="13">Same frame ownership</text><text x="814" y="292" text-anchor="middle" font-size="13">Different memory mapping</text>
+<path d="M173 202V219M308 275H354M308 156H354M624 156H670" stroke="#75e4ed" stroke-width="2" marker-end="url(#a)"/>
+<text x="500" y="375" text-anchor="middle" font-size="13" fill="#90a8bc">Cyclone V technology mapping · no board pinout or timing closure</text>
+</g></svg>

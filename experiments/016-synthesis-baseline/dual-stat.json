@@ -1,0 +1,57 @@
+{
+   "creator": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\console_top": {
+         "num_wires":         10793,
+         "num_wire_bits":     39843,
+         "num_pub_wires":     10793,
+         "num_pub_wire_bits": 39843,
+         "num_ports":         41,
+         "num_port_bits":     575,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         24494,
+         "num_cells_by_type": {
+            "$scopeinfo": 10,
+            "MISTRAL_ALUT2": 1503,
+            "MISTRAL_ALUT3": 1585,
+            "MISTRAL_ALUT4": 2624,
+            "MISTRAL_ALUT5": 3785,
+            "MISTRAL_ALUT6": 1255,
+            "MISTRAL_ALUT_ARITH": 1295,
+            "MISTRAL_FF": 2116,
+            "MISTRAL_M10K": 80,
+            "MISTRAL_MLAB": 10214,
+            "MISTRAL_NOT": 27
+         }
+      }
+   },
+      "design": {
+         "num_wires":         10793,
+         "num_wire_bits":     39843,
+         "num_pub_wires":     10793,
+         "num_pub_wire_bits": 39843,
+         "num_ports":         41,
+         "num_port_bits":     575,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         24494,
+         "num_cells_by_type": {
+            "$scopeinfo": 10,
+            "MISTRAL_ALUT2": 1503,
+            "MISTRAL_ALUT3": 1585,
+            "MISTRAL_ALUT4": 2624,
+            "MISTRAL_ALUT5": 3785,
+            "MISTRAL_ALUT6": 1255,
+            "MISTRAL_ALUT_ARITH": 1295,
+            "MISTRAL_FF": 2116,
+            "MISTRAL_M10K": 80,
+            "MISTRAL_MLAB": 10214,
+            "MISTRAL_NOT": 27
+         }
+      }
+}
+

@@ -25,6 +25,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 013 | [Console Integration](experiments/013-console-integration) | CPU, memory rollback, confirmation, raster and audio together | Integrated local simulation verified · [study results](experiments/013-console-integration/RESULTS.md) |
 | 014 | [Network Console](experiments/014-network-console) | Two live CPU consoles, input-only UDP and confirmed audiovisual output | Two Linux trials converged · [study results](experiments/014-network-console/RESULTS.md) |
 | 015 | [Independent Peers](experiments/015-independent-peers) | Independently paced hosts and bounded cumulative input acknowledgments | Linux simulation converged · [study results](experiments/015-independent-peers/RESULTS.md) |
+| 016 | [Synthesis Baseline](experiments/016-synthesis-baseline) | Synthesizable console, synchronous RAM and Cyclone V mapping | Both simulation and synthesis configurations passed · [study results](experiments/016-synthesis-baseline/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -125,6 +126,12 @@ Two live instances of the integrated console now exchange inputs through impaire
 
 The console hosts now step independently instead of sharing logical network rounds. Each maintains a bounded four-frame input and rollback window with cumulative receipt acknowledgments. Both live simulations converged through loss and jitter, matching all 16 register checkpoints, 65,536 RAM words, 307,200 pixels and 12,032 PCM samples. [Read the study](experiments/015-independent-peers/RESULTS.md).
 
+### 016 · Synthesis Baseline
+
+<img src="experiments/016-synthesis-baseline/resources.svg" width="100%" alt="Measured Cyclone V primitive mapping for dual and shared clock console configurations" />
+
+The integrated console now uses a synthesizable boot-initialized RAM and portable top. Both clock configurations passed simulation and Cyclone V-family technology mapping; choosing a shared display clock reduced mapped general ALUT cells by 76.2% while moving raster storage to block RAM. [Read the synthesis study](experiments/016-synthesis-baseline/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -133,7 +140,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, and independently paced peers with cumulative acknowledgments. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, and synchronous memory integration. Experiment 016 also has an optional Yosys synthesis entry point. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
