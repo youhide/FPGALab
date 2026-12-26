@@ -1,0 +1,8 @@
+[package]
+name = "predictive-link"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+frame-sync = { path = "../001-frame-sync" }

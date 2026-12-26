@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420">
+<rect width="1100" height="420" rx="16" fill="#0b1625"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34" y="43" fill="#84f1ff" font-size="14" letter-spacing="3">004 / PREDICTIVE LINK</text>
+<text x="32" y="79" fill="#f0f7fc" font-size="29" font-weight="bold">Diverge speculatively. Converge exactly.</text>
+<rect x="35" y="114" width="300" height="120" rx="12" fill="#142941" stroke="#84f1ff"/>
+<text x="54" y="145" fill="#84f1ff" font-size="13" letter-spacing="1">SOFTWARE PEER</text>
+<text x="54" y="181" fill="#f0f7fc" font-size="23" font-weight="bold">Rust timeline</text>
+<text x="54" y="208" fill="#bcd4e8" font-size="15">Predict → correct → replay</text>
+<rect x="400" y="114" width="300" height="120" rx="12" fill="#322b25" stroke="#fbb77b"/>
+<text x="420" y="145" fill="#fbb77b" font-size="13" letter-spacing="1">FAULT SCHEDULE / UDP</text>
+<text x="420" y="181" fill="#fff0e3" font-size="23" font-weight="bold">Late inputs</text>
+<text x="420" y="208" fill="#efd0b9" font-size="15">Redundant datagrams + loss</text>
+<rect x="765" y="114" width="300" height="120" rx="12" fill="#14322c" stroke="#94eac3"/>
+<text x="785" y="145" fill="#94eac3" font-size="13" letter-spacing="1">RTL SIMULATION PEER</text>
+<text x="785" y="181" fill="#f0f7fc" font-size="23" font-weight="bold">Rollback Engine</text>
+<text x="785" y="208" fill="#cae8dc" font-size="15">Checkpoint ring + replay</text>
+<g stroke="#84f1ff" stroke-width="2" fill="none"><path d="M335 170H400M400 192H335M700 170H765M765 192H700"/><path d="M393 165L400 170L393 175M342 187L335 192L342 197M758 165L765 170L758 175M707 187L700 192L707 197"/></g>
+<path d="M185 234V272H915V234M550 272V291" stroke="#5f778a" stroke-width="2" fill="none"/>
+<rect x="254" y="291" width="592" height="64" rx="10" fill="#15332c" stroke="#94eac3"/>
+<text x="550" y="317" text-anchor="middle" fill="#94eac3" font-size="20" font-weight="bold">18 / 18 confirmed checkpoints matched</text>
+<text x="550" y="339" text-anchor="middle" fill="#cae8dc" font-size="14">975 temporary disagreements · 697 RTL corrections across 3 schedules</text>
+<text x="35" y="395" fill="#91a9bc" font-size="13">Controlled rounds, actual loopback UDP; no physical video, timing, or Internet performance claim.</text>
+</g></svg>
