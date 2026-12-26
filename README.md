@@ -18,6 +18,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 006 | [Streamed Checkpoints](experiments/006-streamed-checkpoints) | Word-oriented atomic checkpoint storage | 16 KiB state and fault tests passed · [study results](experiments/006-streamed-checkpoints/RESULTS.md) |
 | 007 | [Streamed Rollback](experiments/007-streamed-rollback) | Memory-backed rollback with staged restoration | Full-state equivalence verified · [study results](experiments/007-streamed-rollback/RESULTS.md) |
 | 008 | [Page Undo](experiments/008-page-undo) | Incremental first-write page history | Sparse/dense traffic and rewind validated · [study results](experiments/008-page-undo/RESULTS.md) |
+| 009 | [Hybrid State](experiments/009-hybrid-state) | Coordinated register checkpoints and incremental RAM undo | Complete state matched the reference · [study results](experiments/009-hybrid-state/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -76,6 +77,12 @@ The rollback scheduler now saves and restores a core with 16 KiB of actual mutab
 
 An incremental before-image log copies only the first version of each modified page per frame. The synthetic sparse workload reduced copied checkpoint payload by 98.65% (608 words instead of 45,056); the dense trial retained the full-copy payload, and all 90,112 live-memory word comparisons passed. [Read the study](experiments/008-page-undo/RESULTS.md).
 
+### 009 · Hybrid State
+
+<img src="experiments/009-hybrid-state/architecture.svg" width="100%" alt="A rollback coordinator restores both full register checkpoints and incremental RAM before-images" />
+
+A coordinator now restores complete register checkpoints together with incremental memory history. All 61 full-register comparisons and 249,856 RAM word comparisons matched an independent oracle after mixed-depth input corrections. [Read the study](experiments/009-hybrid-state/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA board required.
@@ -84,7 +91,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA boar
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, and incremental page undo. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, and hybrid register/memory replay. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
@@ -98,7 +105,7 @@ The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison,
 
 - Add a raster renderer and a platform-independent frame/control interface to Frame Sync.
 - Create a MiSTer target with the ARM–FPGA mailbox and prove a real hardware checkpoint round trip.
-- Integrate incremental page undo with full device/register state, then measure burst memory bandwidth and resimulation throughput before targeting a full console.
+- Explore full CPU/peripheral state and bus masters with the hybrid checkpoint contract; measure memory bandwidth and replay throughput before targeting a full console.
 - Investigate portable core architectures, other FPGA boards, and hybrid browser/software peers separately.
 
 Each experiment owns its README, source, test entry point and results. New experiments live in their own numbered directory.

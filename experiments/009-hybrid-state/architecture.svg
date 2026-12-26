@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="410" viewBox="0 0 1100 410">
+<rect width="1100" height="410" rx="16" fill="#0b1625"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34" y="43" fill="#84f1ff" font-size="14" letter-spacing="3">009 / HYBRID STATE</text>
+<text x="32" y="79" fill="#f0f7fc" font-size="29" font-weight="bold">One frame. Two coordinated histories.</text>
+<rect x="355" y="105" width="390" height="64" rx="11" fill="#142941" stroke="#84f1ff"/>
+<text x="550" y="130" text-anchor="middle" fill="#84f1ff" font-size="14" letter-spacing="1">ROLLBACK COORDINATOR</text>
+<text x="550" y="152" text-anchor="middle" fill="#deedf8" font-size="16">Rewind · restore · replay · publish</text>
+<rect x="35" y="206" width="465" height="109" rx="12" fill="#14322c" stroke="#94eac3"/>
+<text x="55" y="234" fill="#94eac3" font-size="14" letter-spacing="1">REGISTER CHECKPOINTS · 128 BITS</text>
+<g text-anchor="middle" font-size="13" fill="#cae8dc">
+<rect x="55" y="252" width="94" height="40" rx="6" fill="#1c493c" stroke="#94eac3"/><text x="102" y="276">Frame</text>
+<rect x="160" y="252" width="94" height="40" rx="6" fill="#1c493c" stroke="#94eac3"/><text x="207" y="276">Accumulator</text>
+<rect x="265" y="252" width="94" height="40" rx="6" fill="#1c493c" stroke="#94eac3"/><text x="312" y="276">PRNG</text>
+<rect x="370" y="252" width="108" height="40" rx="6" fill="#1c493c" stroke="#94eac3"/><text x="424" y="276">Flags</text></g>
+<rect x="600" y="206" width="465" height="109" rx="12" fill="#322b25" stroke="#fbb77b"/>
+<text x="620" y="234" fill="#fbb77b" font-size="14" letter-spacing="1">RAM UNDO · 16 KiB LIVE MEMORY</text>
+<rect x="620" y="252" width="207" height="40" rx="6" fill="#164151" stroke="#84f1ff"/><text x="724" y="276" text-anchor="middle" fill="#b5d8e9" font-size="14">Intercept all writes</text>
+<rect x="838" y="252" width="207" height="40" rx="6" fill="#543c29" stroke="#fbb77b"/><text x="942" y="276" text-anchor="middle" fill="#efd0b9" font-size="14">First-write before-image</text>
+<path d="M550 169V187H268V206M550 187H832V206" stroke="#6f8aa2" stroke-width="2" fill="none"/>
+<text x="35" y="355" fill="#94eac3" font-size="16" font-weight="bold">61 register checks</text>
+<text x="415" y="355" fill="#94eac3" font-size="16" font-weight="bold">249,856 RAM word checks</text>
+<text x="812" y="355" fill="#94eac3" font-size="16" font-weight="bold">One corrected timeline</text>
+<text x="35" y="392" fill="#91a9bc" font-size="12">Synthetic core, full-state comparison in simulation; no physical timing or console compatibility claim.</text>
+</g></svg>
