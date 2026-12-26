@@ -12,6 +12,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 |---|---|---|---|
 | 001 | [Frame Sync](experiments/001-frame-sync) | Deterministic simulation, checkpoints and multiplayer inputs | Linux simulation verified · [study results](experiments/001-frame-sync/RESULTS.md) |
 | 002 | [Hybrid Link](experiments/002-hybrid-link) | Live Rust/RTL lockstep over impaired UDP | Five Linux trials verified · [study results](experiments/002-hybrid-link/RESULTS.md) |
+| 003 | [Rollback Engine](experiments/003-rollback-engine) | Reusable bounded RTL checkpoint/replay controller | Two core configurations simulated · [study results](experiments/003-rollback-engine/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -34,6 +35,12 @@ These are Linux simulation results, not FPGA timing, network latency, or hardwar
 
 The software model and a live RTL simulator now exchange real input datagrams. Five consecutive trials completed 1,200 frames in total, despite 505 intentionally dropped datagrams and 464 out-of-order deliveries. Every checkpoint matched. Read the [methodology and measurements](experiments/002-hybrid-link/RESULTS.md).
 
+### 003 · Rollback Engine
+
+<img src="experiments/003-rollback-engine/architecture.svg" width="100%" alt="A reusable RTL controller restores past checkpoints, replays inputs and publishes the corrected state" />
+
+A separate RTL controller now handles corrections and replay, independently of the attached game/state machine. 4,201 Rally commands and a second 64-bit core configuration passed in simulation. The maximum 32-frame replay takes 67 simulated clock edges with the experiment’s single-cycle core. [Read the study](experiments/003-rollback-engine/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash. No FPGA board required.
@@ -43,9 +50,11 @@ cd experiments/001-frame-sync
 bash test.sh
 cd ../002-hybrid-link
 bash test.sh
+cd ../003-rollback-engine
+bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, and the hybrid network experiment. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
@@ -59,7 +68,7 @@ The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison,
 
 - Add a raster renderer and a platform-independent frame/control interface to Frame Sync.
 - Create a MiSTer target with the ARM–FPGA mailbox and prove a real hardware checkpoint round trip.
-- Evaluate latency, memory bandwidth and resimulation throughput before attempting full hardware rollback.
+- Generalize the checkpoint interface for variable-latency cores; measure latency, memory bandwidth, and resimulation throughput before targeting a full console.
 - Investigate portable core architectures, other FPGA boards, and hybrid browser/software peers separately.
 
 Each experiment owns its README, source, test entry point and results. New experiments live in their own numbered directory.

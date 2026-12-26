@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440">
+<rect width="1100" height="440" rx="16" fill="#0b1625"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34" y="43" fill="#84f1ff" font-size="14" letter-spacing="3">003 / ROLLBACK ENGINE</text>
+<text x="32" y="80" fill="#f0f7fc" font-size="29" font-weight="bold">Checkpoint. Correct. Replay. Publish.</text>
+<rect x="35" y="118" width="254" height="130" rx="12" fill="#142941" stroke="#84f1ff"/>
+<text x="55" y="150" fill="#84f1ff" font-size="13" letter-spacing="1">HOST COMMANDS</text>
+<text x="55" y="184" fill="#f0f7fc" font-size="22" font-weight="bold">Advance / correct</text>
+<text x="55" y="214" fill="#bcd4e8" font-size="15">Ready / valid handshake</text>
+<rect x="334" y="118" width="432" height="130" rx="12" fill="#223240" stroke="#fbb77b"/>
+<text x="355" y="150" fill="#fbb77b" font-size="13" letter-spacing="1">GENERIC RTL ENGINE</text>
+<text x="355" y="184" fill="#fff0e3" font-size="23" font-weight="bold">32-frame checkpoint ring</text>
+<g fill="#fbb77b"><rect x="355" y="204" width="31" height="21" rx="3"/><rect x="393" y="204" width="31" height="21" rx="3"/><rect x="431" y="204" width="31" height="21" rx="3"/><rect x="469" y="204" width="31" height="21" rx="3"/><rect x="507" y="204" width="31" height="21" rx="3" fill="#84f1ff"/><rect x="545" y="204" width="31" height="21" rx="3"/><rect x="583" y="204" width="31" height="21" rx="3"/><rect x="621" y="204" width="31" height="21" rx="3"/><rect x="659" y="204" width="30" height="21" rx="3"/><rect x="696" y="204" width="31" height="21" rx="3"/></g>
+<rect x="811" y="118" width="254" height="130" rx="12" fill="#14322c" stroke="#94eac3"/>
+<text x="831" y="150" fill="#94eac3" font-size="13" letter-spacing="1">ATTACHED CORE</text>
+<text x="831" y="184" fill="#f0f7fc" font-size="23" font-weight="bold">Game logic</text>
+<text x="831" y="214" fill="#cae8dc" font-size="15">Step / restore / state</text>
+<g stroke="#84f1ff" fill="none" stroke-width="2"><path d="M289 183H334M327 178L334 183L327 188M766 175H811M804 170L811 175L804 180M811 200H766M773 195L766 200L773 205"/></g>
+<path d="M550 248V277" stroke="#94eac3" stroke-width="2"/>
+<rect x="335" y="277" width="430" height="58" rx="9" fill="#15332c" stroke="#94eac3"/>
+<text x="550" y="301" text-anchor="middle" fill="#94eac3" font-size="18" font-weight="bold">Publish corrected checkpoint</text>
+<text x="550" y="321" text-anchor="middle" fill="#cae8dc" font-size="13">No intermediate replay state leaks</text>
+<g fill="#95b0c6" font-size="15"><text x="35" y="378">4,201 commands verified</text><text x="409" y="378">18,406 replayed frames</text><text x="791" y="378">67 max simulated edges</text></g>
+<text x="35" y="412" fill="#91a9bc" font-size="12">One shared controller, two tested state widths. No physical timing or bitstream result.</text>
+</g></svg>
