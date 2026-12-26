@@ -1,0 +1,6 @@
+PASS: 12 exact checkpoints, 49152 RAM words, 230400 pixels, 7168 PCM samples
+RELAY: 1353 ingress, 288 dropped, 173 duplicate deliveries scheduled, 1236 delivered, 2 pending
+PEER 0: 24 inputs, 16 predictions, 12 corrections, 19 replayed frames, 517 stalls, 4 peak speculation, 4 peak unacked, 66 commands, 202 MMIO retries (44 after acceptance, 22 skipped doorbells), 5253 bus reads, 333 writes
+TRACE 0: [(543, 4), (1663, 8), (2607, 12), (3198, 16), (4175, 20), (4701, 24)]
+PEER 1: 24 inputs, 19 predictions, 16 corrections, 33 replayed frames, 74 stalls, 4 peak speculation, 4 peak unacked, 70 commands, 247 MMIO retries (47 after acceptance, 23 skipped doorbells), 6914 bus reads, 355 writes
+TRACE 1: [(1157, 4), (1672, 8), (2193, 12), (3161, 16), (3704, 20), (4648, 24)]

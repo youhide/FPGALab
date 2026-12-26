@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" role="img"><title>Observed independently paced Rust netplay checkpoint times</title><rect width="940" height="460" rx="16" fill="#101c2c"/><g font-family="monospace" fill="#e6f0f7"><text x="28" y="39" font-size="22" font-weight="bold">RUST NETPLAY / LOCAL CHECKPOINTS</text><text x="28" y="64" font-size="13" fill="#90a8bc">Measured Linux simulation wall time — not physical latency</text>
+<path d="M80 390.0H900" stroke="#2f465a"/><text x="65" y="394.0" text-anchor="end" font-size="12">0</text>
+<path d="M80 343.0H900" stroke="#2f465a"/><text x="65" y="347.0" text-anchor="end" font-size="12">4</text>
+<path d="M80 296.0H900" stroke="#2f465a"/><text x="65" y="300.0" text-anchor="end" font-size="12">8</text>
+<path d="M80 249.0H900" stroke="#2f465a"/><text x="65" y="253.0" text-anchor="end" font-size="12">12</text>
+<path d="M80 202.0H900" stroke="#2f465a"/><text x="65" y="206.0" text-anchor="end" font-size="12">16</text>
+<path d="M80 155.0H900" stroke="#2f465a"/><text x="65" y="159.0" text-anchor="end" font-size="12">20</text>
+<path d="M80 108.0H900" stroke="#2f465a"/><text x="65" y="112.0" text-anchor="end" font-size="12">24</text>
+<path d="M80.0 108V390" stroke="#26384b"/><text x="80.0" y="411" text-anchor="middle" font-size="12">0s</text>
+<path d="M244.0 108V390" stroke="#26384b"/><text x="244.0" y="411" text-anchor="middle" font-size="12">1s</text>
+<path d="M408.0 108V390" stroke="#26384b"/><text x="408.0" y="411" text-anchor="middle" font-size="12">2s</text>
+<path d="M572.0 108V390" stroke="#26384b"/><text x="572.0" y="411" text-anchor="middle" font-size="12">3s</text>
+<path d="M736.0 108V390" stroke="#26384b"/><text x="736.0" y="411" text-anchor="middle" font-size="12">4s</text>
+<path d="M900.0 108V390" stroke="#26384b"/><text x="900.0" y="411" text-anchor="middle" font-size="12">5s</text>
+<path d="M80.0 390.0 H169.05200000000002 V343.0 H352.732 V296.0 H507.548 V249.0 H604.472 V202.0 H764.6999999999999 V155.0 H850.964 V108.0" stroke="#75e4ed" stroke-width="3" fill="none"/>
+<circle cx="169.05200000000002" cy="343.0" r="4" fill="#75e4ed"/>
+<circle cx="352.732" cy="296.0" r="4" fill="#75e4ed"/>
+<circle cx="507.548" cy="249.0" r="4" fill="#75e4ed"/>
+<circle cx="604.472" cy="202.0" r="4" fill="#75e4ed"/>
+<circle cx="764.6999999999999" cy="155.0" r="4" fill="#75e4ed"/>
+<circle cx="850.964" cy="108.0" r="4" fill="#75e4ed"/>
+<path d="M80.0 390.0 H269.748 V343.0 H354.20799999999997 V296.0 H439.652 V249.0 H598.404 V202.0 H687.456 V155.0 H842.2719999999999 V108.0" stroke="#f3bc78" stroke-width="3" fill="none"/>
+<circle cx="269.748" cy="343.0" r="4" fill="#f3bc78"/>
+<circle cx="354.20799999999997" cy="296.0" r="4" fill="#f3bc78"/>
+<circle cx="439.652" cy="249.0" r="4" fill="#f3bc78"/>
+<circle cx="598.404" cy="202.0" r="4" fill="#f3bc78"/>
+<circle cx="687.456" cy="155.0" r="4" fill="#f3bc78"/>
+<circle cx="842.2719999999999" cy="108.0" r="4" fill="#f3bc78"/>
+<rect x="80" y="438" width="18" height="10" fill="#75e4ed"/><text x="106" y="448" font-size="13">Peer A</text><rect x="220" y="438" width="18" height="10" fill="#f3bc78"/><text x="246" y="448" font-size="13">Peer B</text><text x="470" y="448" font-size="13" fill="#90a8bc">Both reached the same canonical timeline.</text></g></svg>
