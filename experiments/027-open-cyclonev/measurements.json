@@ -1,0 +1,34 @@
+{
+  "blink": {
+    "constraint_mhz": 50,
+    "fmax_mhz": 273.075,
+    "rbf_bytes": 7007204,
+    "rbf_sha256": "69b24f3bb9425b226be66cfa911ddec31097ba0e9907563560eaa2d79663bdc7",
+    "used_cells": {
+      "MISTRAL_BUF": 2,
+      "MISTRAL_CLKENA": 1,
+      "MISTRAL_COMB": 19,
+      "MISTRAL_FF": 16,
+      "MISTRAL_IO": 2,
+      "MISTRAL_M10K": 0,
+      "cyclonev_hps_interface_mpu_general_purpose": 0,
+      "cyclonev_oscillator": 0
+    }
+  },
+  "selftest": {
+    "constraint_mhz": 50,
+    "fmax_mhz": 73.954,
+    "rbf_bytes": 7007204,
+    "rbf_sha256": "d913544e6a2e7ece14b5663e32f16b5faac045a9bccaaae11b6c36d56c152dc2",
+    "used_cells": {
+      "MISTRAL_BUF": 351,
+      "MISTRAL_CLKENA": 1,
+      "MISTRAL_COMB": 1138,
+      "MISTRAL_FF": 663,
+      "MISTRAL_IO": 4,
+      "MISTRAL_M10K": 2,
+      "cyclonev_hps_interface_mpu_general_purpose": 0,
+      "cyclonev_oscillator": 0
+    }
+  }
+}

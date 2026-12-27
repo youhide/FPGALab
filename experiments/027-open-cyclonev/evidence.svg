@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="t">
+<title id="t">Experimental open Cyclone V place and route results</title><rect width="1000" height="420" rx="20" fill="#101820"/>
+<g font-family="system-ui,sans-serif">
+<text x="34" y="48" font-size="26" fill="#edf5fa" font-weight="bold">027 / Open Cyclone V Flow</text>
+<text x="34" y="73" font-size="15" fill="#a5b9c8">Pinned source builds · 5CSEBA6U23I7 · no vendor compiler</text>
+<g fill="#213642" stroke="#416778"><rect x="34" y="100" width="270" height="67" rx="12"/><rect x="365" y="100" width="270" height="67" rx="12"/><rect x="696" y="100" width="270" height="67" rx="12"/></g>
+<g fill="#ecf5fa" text-anchor="middle" font-size="18" font-weight="bold"><text x="169" y="127">Yosys</text><text x="500" y="127">nextpnr / Mistral</text><text x="831" y="127">Local RBF</text></g><g fill="#a5b9c8" text-anchor="middle" font-size="13"><text x="169" y="149">logic synthesis</text><text x="500" y="149">placement and routing</text><text x="831" y="149">7,007,204 bytes each</text></g>
+<g stroke="#62d0ac" stroke-width="3" fill="none"><path d="M312 132H355m-7-6 7 6-7 6"/><path d="M643 132H686m-7-6 7 6-7 6"/></g>
+<text x="34" y="210" fill="#edf5fa" font-size="17" font-weight="bold">Reported post-route clock model (MHz)</text>
+<line x1="205" y1="230" x2="205" y2="338" stroke="#6e8391" stroke-width="1"/>
+<g font-size="15" fill="#d0e2eb"><text x="34" y="260">16-bit counter</text><text x="34" y="310">Rollback self-test</text></g>
+<g fill="#56bfa0"><rect x="205" y="241" width="682" height="26" rx="5"/><rect x="205" y="291" width="185" height="26" rx="5"/></g>
+<line x1="330" x2="330" y1="227" y2="333" stroke="#f0c46d" stroke-dasharray="5 4" stroke-width="2"/>
+<g fill="#edf5fa" font-size="16" font-weight="bold"><text x="895" y="260">273.07</text><text x="399" y="310">73.95</text></g>
+<text x="338" y="230" fill="#f0c46d" font-size="12">50 MHz target</text>
+<rect x="34" y="351" width="932" height="43" rx="8" fill="#3c3021"/>
+<text x="50" y="378" fill="#f7d38a" font-size="15">Experimental model only. No board programmed; full MiSTer framework and electrical behavior unverified.</text>
+</g></svg>
