@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="445" viewBox="0 0 1000 445">
+<rect width="1000" height="445" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="46" fill="#eef5fc" font-size="27" font-weight="bold">057 / Versioned transaction trailer</text>
+<text x="36" y="76" fill="#9cacc2" font-size="15">Explicit operation markers · commit only at valid trailer · fail-closed host</text>
+<rect x="36" y="101" width="290" height="100" rx="12" fill="#164a43"/><text x="181" y="146" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">192</text><text x="181" y="174" fill="#c4e1d4" font-size="15" text-anchor="middle">active-frame resets</text>
+<rect x="355" y="101" width="290" height="100" rx="12" fill="#164a43"/><text x="500" y="146" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">192</text><text x="500" y="174" fill="#c4e1d4" font-size="15" text-anchor="middle">truncated/malformed refused</text>
+<rect x="674" y="101" width="290" height="100" rx="12" fill="#26384f"/><text x="819" y="146" fill="#e2e9f2" font-size="30" font-weight="bold" text-anchor="middle">2,279</text><text x="819" y="174" fill="#a3b4ca" font-size="15" text-anchor="middle">exclusive host sessions</text>
+<text x="36" y="250" fill="#eef5fc" font-weight="bold" font-size="19">V2 write sequence</text>
+<rect x="36" y="272" width="214" height="58" rx="8" fill="#456b9b"/><text x="143" y="306" text-anchor="middle" fill="#fff" font-size="16">F6A1 / marker</text>
+<rect x="264" y="272" width="214" height="58" rx="8" fill="#26384f"/><text x="371" y="306" text-anchor="middle" fill="#e2e9f2" font-size="16">Stage low</text>
+<rect x="492" y="272" width="214" height="58" rx="8" fill="#26384f"/><text x="599" y="306" text-anchor="middle" fill="#e2e9f2" font-size="16">Stage high</text>
+<rect x="720" y="272" width="244" height="58" rx="8" fill="#164a43"/><text x="842" y="306" text-anchor="middle" fill="#91f3c4" font-size="16">5AA5 / commit</text>
+<text x="36" y="381" fill="#f1d58c" font-size="16">10 Rust tests · 113 uncertain receipts recovered · no physical hardware</text>
+</g></svg>
