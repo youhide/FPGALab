@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+<title id="title">Stack and arithmetic integration fit</title>
+<desc id="desc">19 instruction frame, 131072 exact RAM word checks, 32 repaired groups and 64.55 MHz final modeled timing versus 50 MHz.</desc>
+<rect width="1000" height="430" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="34" y="42" font-size="16" fill="#70e1bc">FPGALAB / STUDY 079 / OFFLINE FIT</text>
+<text x="34" y="82" font-size="29" font-weight="bold">Banked calls + arithmetic + rollback</text>
+<text x="34" y="116" font-size="15" fill="#9eb1c9">Original 19-instruction frame • CPU register + live RAM oracle • no board programming</text>
+<g>
+<rect x="34" y="142" width="280" height="102" rx="9" fill="#223448"/>
+<rect x="360" y="142" width="280" height="102" rx="9" fill="#223448"/>
+<rect x="686" y="142" width="280" height="102" rx="9" fill="#223448"/>
+<text x="53" y="171" font-size="15" fill="#9eb1c9">Group repair</text><text x="53" y="214" font-size="30" font-weight="bold">32 / 32</text>
+<text x="379" y="171" font-size="15" fill="#9eb1c9">RAM words checked</text><text x="379" y="214" font-size="30" font-weight="bold">131,072</text>
+<text x="705" y="171" font-size="15" fill="#9eb1c9">Autonomous commands</text><text x="705" y="214" font-size="30" font-weight="bold">73 × 2</text>
+</g>
+<text x="34" y="286" font-size="18">Cyclone V final modeled clock</text>
+<rect x="34" y="306" width="850" height="34" rx="4" fill="#253447"/>
+<rect x="34" y="306" width="686" height="34" rx="4" fill="#36b99d"/>
+<path d="M565 297V353" stroke="#FDDC83" stroke-width="3"/>
+<text x="565" y="373" font-size="15" fill="#FDDC83" text-anchor="middle">50 MHz target</text>
+<text x="735" y="330" font-size="18" fill="#edf3ff">64.55 MHz</text>
+<text x="34" y="405" font-size="14" fill="#9eb1c9">Open-backend model only • 4,172 combinational sites • 17 M10K • physical qualification pending</text>
+</g></svg>
