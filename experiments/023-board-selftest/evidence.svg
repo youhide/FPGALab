@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img">
+<title>Measured autonomous board self-test evidence in simulation</title>
+<rect width="940" height="380" rx="16" fill="#101c2c"/>
+<g font-family="monospace" fill="#e6f0f7">
+<text x="30" y="40" font-size="23" font-weight="bold">SELF-TEST / VERIFIED LINUX RESULT</text>
+<text x="30" y="65" font-size="13" fill="#90a8bc">Actual simulation counts; not a photograph or physical device result</text>
+<rect x="30" y="91" width="260" height="95" rx="12" fill="#152c3d" stroke="#75e4ed"/><text x="48" y="132" font-size="32" fill="#75e4ed">196</text><text x="48" y="158" font-size="14">Completed commands</text>
+<rect x="340" y="91" width="260" height="95" rx="12" fill="#152c3d" stroke="#75e4ed"/><text x="358" y="132" font-size="32" fill="#75e4ed">24</text><text x="358" y="158" font-size="14">Exact restore checks</text>
+<rect x="650" y="91" width="260" height="95" rx="12" fill="#152c3d" stroke="#75e4ed"/><text x="668" y="132" font-size="32" fill="#75e4ed">12</text><text x="668" y="158" font-size="14">Expected rejections</text>
+<rect x="30" y="207" width="880" height="62" rx="10" fill="#21364a"/><text x="48" y="232" font-size="14" fill="#90a8bc">FINAL CHECKPOINT / FRAME 160</text><text x="48" y="254" font-size="20" fill="#e6f0f7">000000000000010314102606000000a0</text>
+<rect x="30" y="293" width="418" height="60" rx="10" fill="#263044" stroke="#f3bc78"/><text x="48" y="320" font-size="15" fill="#f3bc78">Negative control: mismatch</text><text x="48" y="340" font-size="13">Expected failure at command 7</text>
+<rect x="492" y="293" width="418" height="60" rx="10" fill="#263044" stroke="#f3bc78"/><text x="510" y="320" font-size="15" fill="#f3bc78">Negative control: no response</text><text x="510" y="340" font-size="13">Watchdog failed at command 9</text>
+</g></svg>

@@ -1,0 +1,12 @@
+{
+  "rom_sha256": "519ebeeffe5088cb15189010ed5bff1dabd2758424a244046e79a9af67d8e2c4",
+  "command_completions": 196,
+  "forward_frames": 160,
+  "verified_restores": 24,
+  "expected_rejections": 12,
+  "max_replay_depth": 32,
+  "final_checkpoint_hex": "000000000000010314102606000000a0",
+  "finished": true,
+  "passed": true,
+  "failed": false
+}
