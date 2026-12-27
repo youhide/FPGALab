@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450">
+<rect width="1000" height="450" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-size="27" font-weight="bold">032 / HPS general-purpose port</text>
+<text x="36" y="73" fill="#9cacc2" font-size="15">Original protocol pathfinder · Cyclone V hard primitive routed · offline only</text>
+<rect x="36" y="110" width="240" height="98" rx="12" fill="#26384f"/><text x="156" y="147" fill="#e2e9f2" font-size="19" text-anchor="middle">Simulated host</text><text x="156" y="176" fill="#a3b4ca" font-size="14" text-anchor="middle">Stable payload + toggle</text>
+<path d="M276 140h68M344 182h-68" stroke="#a3b4ca" stroke-width="3"/><path d="M344 140l-9 -6v12zM276 182l9 -6v12z" fill="#a3b4ca"/>
+<rect x="348" y="110" width="301" height="98" rx="12" fill="#164a43"/><text x="498" y="147" fill="#91f3c4" font-size="19" text-anchor="middle">32-bit HPS GP primitive</text><text x="498" y="176" fill="#bcd8ce" font-size="14" text-anchor="middle">1 hard block in routing model</text>
+<path d="M649 140h68M717 182h-68" stroke="#a3b4ca" stroke-width="3"/><path d="M717 140l-9 -6v12zM649 182l9 -6v12z" fill="#a3b4ca"/>
+<rect x="721" y="110" width="243" height="98" rx="12" fill="#26384f"/><text x="842" y="147" fill="#e2e9f2" font-size="19" text-anchor="middle">RTL echo</text><text x="842" y="176" fill="#a3b4ca" font-size="14" text-anchor="middle">Synchronize / capture / ACK</text>
+<rect x="36" y="239" width="290" height="100" rx="12" fill="#164a43"/><text x="181" y="286" fill="#91f3c4" font-size="32" font-weight="bold" text-anchor="middle">384</text><text x="181" y="314" fill="#c4e1d4" font-size="15" text-anchor="middle">exact simulated transactions</text>
+<rect x="355" y="239" width="290" height="100" rx="12" fill="#164a43"/><text x="500" y="286" fill="#91f3c4" font-size="32" font-weight="bold" text-anchor="middle">3</text><text x="500" y="314" fill="#c4e1d4" font-size="15" text-anchor="middle">reset-aligned sessions</text>
+<rect x="674" y="239" width="290" height="100" rx="12" fill="#164a43"/><text x="819" y="286" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">ROUTED</text><text x="819" y="314" fill="#c4e1d4" font-size="15" text-anchor="middle">experimental tool · exit 0</text>
+<text x="36" y="388" fill="#f1d58c" font-size="16" font-weight="bold">No actual ARM register access or physical CDC signoff.</text>
+<text x="36" y="418" fill="#9cacc2" font-size="15">Probe only: HPS lifecycle, complete MiSTer wrapper and device safety remain unqualified.</text>
+</g></svg>

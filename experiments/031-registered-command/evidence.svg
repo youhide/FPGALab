@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="485" viewBox="0 0 1000 485">
+<rect width="1000" height="485" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-weight="bold" font-size="27">031 / Registered command boundary</text>
+<text x="36" y="73" fill="#9cacc2" font-size="15">50 exact captures · 20,192 stable ISSUE / WAIT cycles · identical confirmed output</text>
+<rect x="36" y="97" width="250" height="67" rx="10" fill="#26384f"/><text x="161" y="137" fill="#dce8f3" text-anchor="middle" font-size="19">Command decode</text>
+<path d="M286 131h56" stroke="#a3b4ca" stroke-width="3"/>
+<rect x="345" y="97" width="300" height="67" rx="10" fill="#164a43"/><text x="495" y="125" fill="#91f3c4" text-anchor="middle" font-size="19">PREPARE</text><text x="495" y="147" fill="#c4e1d4" text-anchor="middle" font-size="14">Registered command fields</text>
+<path d="M645 131h56" stroke="#a3b4ca" stroke-width="3"/><rect x="704" y="97" width="260" height="67" rx="10" fill="#26384f"/><text x="834" y="137" fill="#dce8f3" text-anchor="middle" font-size="19">ISSUE / WAIT</text>
+<text x="36" y="208" fill="#eef5fc" font-size="20" font-weight="bold">Final reported frequencies (MHz)</text>
+<text x="36" y="254" fill="#dce8f3" font-size="16">Seed 1</text><rect x="173" y="231" width="483.3" height="32" rx="6" fill="#eeb46e"/><text x="703" y="253" fill="#eeb46e" font-size="16">48.33</text>
+<text x="36" y="308" fill="#dce8f3" font-size="16">Seed 2</text><rect x="173" y="285" width="434.4" height="32" rx="6" fill="#ea817e"/><text x="703" y="307" fill="#ea817e" font-size="16">43.44</text>
+<text x="36" y="362" fill="#dce8f3" font-size="16">Seed 3</text><rect x="173" y="339" width="469.7" height="32" rx="6" fill="#ea817e"/><text x="703" y="361" fill="#ea817e" font-size="16">46.97</text>
+<path d="M673 225V382" stroke="#f1d58c" stroke-width="2" stroke-dasharray="5 5"/><text x="673" y="402" text-anchor="middle" fill="#f1d58c" font-size="14">50 MHz target</text>
+<text x="36" y="445" fill="#ea817e" font-size="16" font-weight="bold">All three rejected: 48.33 MHz best final result; no physical qualification.</text>
+</g></svg>
