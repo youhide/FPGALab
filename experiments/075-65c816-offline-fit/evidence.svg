@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-label="75th study timing iterations and autonomous validation">
+<rect width="1000" height="460" rx="20" fill="#101b2c"/>
+<g font-family="system-ui,sans-serif" fill="#e7f0fc">
+<text x="39" y="52" font-size="28" font-weight="700">075 / 65C816 autonomous probe fit</text>
+<text x="39" y="79" font-size="15" fill="#a4b6ce">Exact Cyclone V target · fixed seed · modeled 50 MHz criterion</text>
+<g font-size="15" fill="#a4b6ce"><text x="40" y="134">Range decoder</text><text x="40" y="188">Prefix decoder</text><text x="40" y="242">Registered ROM</text><text x="40" y="296">Registered admission</text></g>
+<g fill="#2a3b52"><rect x="250" y="113" width="640" height="29" rx="5"/><rect x="250" y="167" width="640" height="29" rx="5"/><rect x="250" y="221" width="640" height="29" rx="5"/><rect x="250" y="275" width="640" height="29" rx="5"/></g>
+<g fill="#d38b65"><rect x="250" y="113" width="516.27" height="29" rx="5"/><rect x="250" y="167" width="491.52" height="29" rx="5"/><rect x="250" y="221" width="505.81" height="29" rx="5"/></g>
+<rect x="250" y="275" width="556.37" height="29" rx="5" fill="#54c9ba"/>
+<path d="M783.33 102 V318" stroke="#f5cc7a" stroke-width="2" stroke-dasharray="5 4"/>
+<g font-size="16" font-weight="600"><text x="904" y="134">48.40</text><text x="904" y="188">46.08</text><text x="904" y="242">47.42</text><text x="904" y="296" fill="#91e1d8">52.16</text></g>
+<text x="789" y="101" font-size="13" fill="#f5cc7a">50 MHz</text>
+<rect x="39" y="337" width="922" height="72" rx="11" fill="#143847" stroke="#40aaa6"/>
+<text x="59" y="366" font-size="19" font-weight="700" fill="#91e1d8">73 commands · exact replay · 53,066 clocks</text>
+<text x="59" y="390" font-size="15">Two reset runs · bad oracle rejected · 131,072 RAM comparisons retained</text>
+<text x="40" y="442" font-size="14" fill="#e3b37d">Offline isolated diagnostic — not physical timing or full MiSTer framework qualification.</text>
+</g></svg>

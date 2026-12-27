@@ -1,0 +1,8 @@
+set_location_assignment PIN_V11 -to clock
+set_location_assignment PIN_AH17 -to reset_n
+set_location_assignment PIN_W15 -to pass_led
+set_location_assignment PIN_AA24 -to fail_led
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clock
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to reset_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to pass_led
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to fail_led
