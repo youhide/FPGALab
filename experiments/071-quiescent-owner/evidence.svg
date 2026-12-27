@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-label="Quiescent owner guard and reap-only supervisor results">
+<rect width="1000" height="430" rx="20" fill="#101b2c"/>
+<g font-family="system-ui,sans-serif" fill="#e7f0fc">
+<text x="40" y="52" font-size="28" font-weight="700">071 / Quiescent owner admission</text>
+<text x="40" y="80" font-size="15" fill="#a4b6ce">Legacy selected port → defer guest requests; supervise process independently</text>
+<g fill="#192d45" stroke="#476581" stroke-width="2"><rect x="40" y="117" width="280" height="120" rx="12"/><rect x="360" y="117" width="280" height="120" rx="12"/><rect x="680" y="117" width="280" height="120" rx="12"/></g>
+<g font-weight="700" font-size="22"><text x="60" y="151">15 / 15 refused</text><text x="380" y="151">100 reap-only polls</text><text x="700" y="151">1,000 ms limit</text></g>
+<g font-size="15" fill="#a4b6ce"><text x="60" y="180">All occupied/strobed masks</text><text x="60" y="203">Zero selected transfers</text><text x="380" y="180">No guest requests serviced</text><text x="380" y="203">Two fresh sessions completed</text><text x="700" y="180">999 ms: still deferred</text><text x="700" y="203">1,000 ms: fail closed once</text></g>
+<g stroke="#76d5cf" stroke-width="3" fill="none"><path d="M320 177 H355 M640 177 H675"/><path d="M347 168 L357 177 L347 186 M667 168 L677 177 L667 186"/></g>
+<rect x="40" y="264" width="920" height="72" rx="12" fill="#143848" stroke="#39b3af"/>
+<text x="60" y="294" font-size="20" font-weight="700" fill="#80ded6">Official ARM application cross-link passed</text><text x="60" y="318" font-size="15">Final gate refinement rebuilt · no activation call site · no device access</text>
+<rect x="40" y="358" width="920" height="40" rx="9" fill="#3a2d22" stroke="#bf8d4e"/>
+<text x="60" y="383" font-size="15" fill="#f8c583">Not a full exclusion lock: foreign-thread and cached-GPO hazards remain explicit.</text>
+</g></svg>
