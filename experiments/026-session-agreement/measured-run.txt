@@ -1,0 +1,4 @@
+compatible seed=11 rounds=210 open=Some(3)/Some(6) completed=96/96 dropped=193 duplicate=113 delivered=1217 stale=35 predictions=102 corrections=94 peak=4/1 checkpoint=00000000000001002c40303000000060
+compatible seed=29 rounds=204 open=Some(7)/Some(4) completed=96/96 dropped=197 duplicate=110 delivered=1186 stale=34 predictions=106 corrections=91 peak=4/3 checkpoint=00000000000001002c40303000000060
+compatible seed=71 rounds=203 open=Some(6)/Some(7) completed=96/96 dropped=178 duplicate=122 delivered=1177 stale=36 predictions=106 corrections=95 peak=4/1 checkpoint=00000000000001002c40303000000060
+mismatch seed=17 rounds=101 admitted=0 advanced=0 incompatible=68 stale=16

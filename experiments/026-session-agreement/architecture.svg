@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="420" viewBox="0 0 1024 420" role="img" aria-labelledby="title desc">
+  <title id="title">Session agreement before input admission</title><desc id="desc">Manifest and attempt nonce are exchanged; matching READY opens the session; old or incompatible packets are refused. Three trials converged, mismatch admitted zero.</desc>
+  <rect width="1024" height="420" rx="20" fill="#101820"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="34" y="47" fill="#ecf5fa" font-size="25" font-weight="bold">026 / Session Agreement</text>
+    <text x="34" y="73" fill="#a5b9c8" font-size="14">Compatibility first. Then input-only rollback.</text>
+    <g stroke="#3f6475" stroke-width="2" fill="#18303a"><rect x="34" y="101" width="242" height="188" rx="13"/><rect x="748" y="101" width="242" height="188" rx="13"/></g>
+    <g fill="#edf6fa" font-size="19" font-weight="bold"><text x="54" y="133">Peer A</text><text x="768" y="133">Peer B</text></g>
+    <g font-size="14" fill="#b6d4df"><text x="54" y="160">Manifest + nonce A</text><text x="768" y="160">Manifest + nonce B</text><text x="54" y="203">READY echoes A</text><text x="768" y="203">READY echoes B</text></g>
+    <g fill="#7ee0be" font-size="15" font-weight="bold"><text x="54" y="263">OPEN → input window</text><text x="768" y="263">OPEN → input window</text></g>
+    <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7ee0be"/></marker></defs>
+    <g stroke="#7ee0be" stroke-width="2" marker-end="url(#arrow)"><path d="M290 135H734"/><path d="M734 180H290"/><path d="M290 226H734"/><path d="M734 266H290"/></g>
+    <g font-size="14" fill="#d6e8ed" text-anchor="middle"><text x="512" y="125">HELLO · manifest and nonce A</text><text x="512" y="170">HELLO · manifest and nonce B</text><text x="512" y="216">READY · B echoed</text><text x="512" y="256">READY · A echoed</text></g>
+    <rect x="34" y="311" width="956" height="78" rx="12" fill="#1e2836" stroke="#536478"/>
+    <text x="54" y="339" fill="#f5cf76" font-size="15" font-weight="bold">576 peer-frames · 280 corrections · one identical final checkpoint</text>
+    <text x="54" y="364" fill="#bdc8d7" font-size="14">Incompatible artifact: 0 frames advanced. Old envelopes excluded. Not cryptographic authentication.</text>
+  </g>
+</svg>

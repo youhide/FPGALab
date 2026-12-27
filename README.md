@@ -35,6 +35,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 023 | [Board Self-Test](experiments/023-board-selftest) | Autonomous Rally rollback verification ROM and first-board gate | Linux self-test and Cyclone V mapping passed · [study results](experiments/023-board-selftest/RESULTS.md) |
 | 024 | [Board Status Video](experiments/024-board-status-video) | Self-test verdict, counters and full checkpoint rendered directly in RTL | Exact Linux video and Cyclone V mapping passed · [study results](experiments/024-board-status-video/RESULTS.md) |
 | 025 | [MiSTer Evaluation Adapter](experiments/025-mister-adapter) | Original emu interface, pinned template verification and separate local build staging | Linux interface simulation verified · Quartus and board gate pending · [study results](experiments/025-mister-adapter/RESULTS.md) |
+| 026 | [Session Agreement](experiments/026-session-agreement) | Compatibility handshake and stale input epoch isolation | Three compatible software UDP trials converged; incompatible session refused · [study results](experiments/026-session-agreement/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -195,6 +196,12 @@ The autonomous test can now show its own verdict and exact checkpoint values on 
 
 An original board-facing adapter and preparation script now create a separate evaluation project from 78 verified upstream template files. Both default and optional port configurations passed simulation against the actual pinned header using a stub HPS interface. [Read the evaluation study](experiments/025-mister-adapter/RESULTS.md). Quartus compile, fitting and the first physical test are still pending.
 
+### 026 · Session Agreement
+
+<img src="experiments/026-session-agreement/architecture.svg" width="100%" alt="Session agreement before an input packet reaches the rollback window" />
+
+A compatibility gate compares the exact manifest and binds the two attempt nonces to every input envelope. Three software UDP trials delivered 576 peer-frames and 280 corrections to the same final Rally state; an incompatible core identity opened no session. [Read the session study](experiments/026-session-agreement/RESULTS.md). This is not an authenticated transport.
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -203,7 +210,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, and MiSTer evaluation interface simulation. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, and session agreement/epoch isolation. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
@@ -218,6 +225,7 @@ The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison,
 - Compile and fit the prepared [MiSTer evaluation project](experiments/025-mister-adapter/README.md) in Quartus, inspect timing, then execute the [first-board acceptance gate](experiments/023-board-selftest/FIRST_BOARD.md).
 - Bind the transactional Rust mailbox driver to a real ARM–FPGA transport, using one physical board and a software reference first.
 - Extend instruction and peripheral coverage, verify multi-writer/DMA behavior and build a continuous output path; measure resources and throughput before targeting a full console.
+- Integrate verified artifact identities and fresh nonces with the live RTL host; use an authenticated transport for untrusted networks.
 - Investigate portable core architectures, other FPGA boards, and hybrid browser/software peers separately.
 
 Each experiment owns its README, source, test entry point and results. New experiments live in their own numbered directory.
