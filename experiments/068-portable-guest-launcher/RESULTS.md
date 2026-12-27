@@ -47,7 +47,6 @@ before the next guest, which executes the exact sequence-zero STEP.
 This removes a recent GNU libc spawn-extension dependency from the
 source path, not every possible embedded runtime constraint. It requires
 Linux procfs, standard POSIX spawn/file operations and a trusted installed
-launcher and guest executable. Target ARM C toolchain/linking and actual
-MiSTer runtime compatibility remain unverified. Full framework fitting,
+launcher and guest executable. The separate [069 study](../069-arm-platform-owner/RESULTS.md) verifies the exact GCC 10.2.1 ARM cross-build and QEMU path. Actual MiSTer runtime compatibility remains unverified. Full framework fitting,
 real bus owner integration and on-device acceptance remain separate
 gates. No hardware or external repository was accessed or modified.
