@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
+<rect width="1000" height="480" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="38" y="45" fill="#eef5fc" font-weight="bold" font-size="27">030 / Multi-stage instruction core</text>
+<text x="38" y="75" fill="#9cacc2" font-size="15">Unchanged architectural snapshots · separate fetch, decode, execute, commit</text>
+<rect x="38" y="97" width="208" height="62" rx="10" fill="#25384f"/><text x="142" y="133" fill="#e2e9f2" text-anchor="middle" font-size="18">Fetch ROM</text>
+<path d="M246 128h30" stroke="#a3b4ca" stroke-width="3"/><rect x="277" y="97" width="208" height="62" rx="10" fill="#25384f"/><text x="381" y="133" fill="#e2e9f2" text-anchor="middle" font-size="18">Decode operands</text>
+<path d="M485 128h30" stroke="#a3b4ca" stroke-width="3"/><rect x="516" y="97" width="208" height="62" rx="10" fill="#25384f"/><text x="620" y="133" fill="#e2e9f2" text-anchor="middle" font-size="18">Execute</text>
+<path d="M724 128h30" stroke="#a3b4ca" stroke-width="3"/><rect x="755" y="97" width="207" height="62" rx="10" fill="#164a43"/><text x="858" y="133" fill="#91f3c4" text-anchor="middle" font-size="18">Commit</text>
+<text x="38" y="205" fill="#eef5fc" font-size="20" font-weight="bold">Final model frequency / 50 MHz target</text>
+<text x="38" y="257" fill="#d7e2f0" font-size="16">Direct CPU</text><rect x="220" y="234" width="410.6" height="34" rx="6" fill="#ea817e"/><text x="755" y="257" fill="#ea817e" font-size="17">41.06 MHz</text>
+<text x="38" y="318" fill="#d7e2f0" font-size="16">Multi-stage</text><rect x="220" y="295" width="452.3" height="34" rx="6" fill="#f0b46b"/><text x="755" y="318" fill="#f0b46b" font-size="17">45.23 MHz</text>
+<path d="M720 218V343" stroke="#f1d58c" stroke-width="2" stroke-dasharray="5 5"/><text x="720" y="365" text-anchor="middle" fill="#f1d58c" font-size="14">50 target</text>
+<text x="38" y="410" fill="#91f3c4" font-size="17" font-weight="bold">Linux CPU, memory, audio/video and UDP peers: PASS</text>
+<text x="38" y="441" fill="#ea817e" font-size="15">Offline timing improved 10.2%, but both candidates were rejected. No hardware test.</text>
+</g></svg>

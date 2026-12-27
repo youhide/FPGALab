@@ -39,6 +39,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 027 | [Open Cyclone V Flow](experiments/027-open-cyclonev) | Source-built nextpnr/Mistral, routing and RBF generation for the exact target | Two offline probes routed, timing model passed; no physical test · [study results](experiments/027-open-cyclonev/RESULTS.md) |
 | 028 | [Open Raster Probe](experiments/028-open-raster-probe) | Registered telemetry boundary, full raster logic and timing acceptance | Registered placement passed; three direct placements rejected · [study results](experiments/028-open-raster-probe/RESULTS.md) |
 | 029 | [Autonomous Console Self-Test](experiments/029-console-selftest) | Integrated CPU, rollback, RAM and confirmed output without host | Exact Linux checks passed; open-flow 50 MHz attempt rejected · [study results](experiments/029-console-selftest/RESULTS.md) |
+| 030 | [Multi-stage Instruction Core](experiments/030-pipelined-cpu) | Transactional fetch, decode, execution and register commit | Linux CPU/console/netplay verified; improved but rejected timing · [study results](experiments/030-pipelined-cpu/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -223,6 +224,12 @@ A one-clock telemetry boundary preserved the raster observation behavior and pas
 
 The integrated CPU console executes 25 commands autonomously, confirms its final frame and checks its output digests. Two Linux runs matched every reference RAM word, pixel and PCM sample; injected failure and timeout were detected. The first open-flow placement failed the 50 MHz target, establishing a concrete CPU timing bottleneck. [Read the console study](experiments/029-console-selftest/RESULTS.md).
 
+### 030 · Multi-stage Instruction Core
+
+<img src="experiments/030-pipelined-cpu/evidence.svg" width="100%" alt="Multi-stage CPU and improved but rejected timing model" />
+
+Independent CPU, integrated console and live UDP comparisons retain identical architectural state and confirmed output. The final open-flow timing model improves from 41.06 to 45.23 MHz, still below the 50 MHz target. [Read the CPU study](experiments/030-pipelined-cpu/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -231,7 +238,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, and autonomous console verification. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027–029 have optional separate source-built open place-and-route entry points; they do not program hardware. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, and multi-stage CPU integration. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027–030 have optional separate source-built open place-and-route entry points; they do not program hardware. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
