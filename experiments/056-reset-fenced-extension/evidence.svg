@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<rect width="1000" height="420" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="46" fill="#eef5fc" font-size="27" font-weight="bold">056 / Reset-fenced MiSTer extension</text>
+<text x="36" y="76" fill="#9cacc2" font-size="15">Host select held across core reset · direct bridge and actual hps_io</text>
+<rect x="36" y="104" width="290" height="102" rx="12" fill="#512a33"/><text x="181" y="149" fill="#f5b0ac" font-size="23" font-weight="bold" text-anchor="middle">Legacy: FAIL</text><text x="181" y="177" fill="#f5b0ac" font-size="15" text-anchor="middle">stale prefix claimed</text>
+<rect x="355" y="104" width="290" height="102" rx="12" fill="#164a43"/><text x="500" y="149" fill="#91f3c4" font-size="29" font-weight="bold" text-anchor="middle">768</text><text x="500" y="177" fill="#c4e1d4" font-size="15" text-anchor="middle">stale words ignored</text>
+<rect x="674" y="104" width="290" height="102" rx="12" fill="#164a43"/><text x="819" y="149" fill="#91f3c4" font-size="29" font-weight="bold" text-anchor="middle">96</text><text x="819" y="177" fill="#c4e1d4" font-size="15" text-anchor="middle">fresh commands acknowledged</text>
+<text x="36" y="248" fill="#eef5fc" font-size="18" font-weight="bold">Reset fence lifecycle</text>
+<rect x="36" y="270" width="240" height="60" rx="8" fill="#512a33"/><text x="156" y="305" fill="#f5b0ac" font-size="16" text-anchor="middle">Reset / reject old frame</text>
+<path d="M280 300h38" stroke="#9cacc2" stroke-width="4"/><rect x="325" y="270" width="320" height="60" rx="8" fill="#26384f"/><text x="485" y="305" fill="#e2e9f2" font-size="16" text-anchor="middle">Warmup + observed bus idle</text>
+<path d="M649 300h38" stroke="#9cacc2" stroke-width="4"/><rect x="694" y="270" width="270" height="60" rx="8" fill="#164a43"/><text x="829" y="305" fill="#91f3c4" font-size="16" text-anchor="middle">New frame permitted</text>
+<text x="36" y="377" fill="#f1d58c" font-size="16">96 active-frame resets · 256 idempotent retry cases retained · offline only</text>
+</g></svg>

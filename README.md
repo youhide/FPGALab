@@ -65,6 +65,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 053 | [Session Bootstrap](experiments/053-session-bootstrap) | OS random material, bounded retries and readiness | 5 tests; loss recovery and wrong-key timeout · [study results](experiments/053-session-bootstrap/RESULTS.md) |
 | 054 | [Bootstrap and Authenticated Console](experiments/054-bootstrap-console) | Lossy session startup and authenticated live RTL netplay on x86/ARM | 55 exact checkpoints; native and ARM runs passed · [study results](experiments/054-bootstrap-console/RESULTS.md) |
 | 055 | [Progress-based Session Liveness](experiments/055-progress-liveness) | Authentic current-epoch replay cannot substitute for new progress | Legacy failure reproduced; 28 exact checkpoints with correction · [study results](experiments/055-progress-liveness/RESULTS.md) |
+| 056 | [Reset-fenced MiSTer Extension](experiments/056-reset-fenced-extension) | Suppress interrupted host frames across reset | 96 active-frame resets; 768 stale words ignored · [study results](experiments/056-reset-fenced-extension/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -416,6 +417,14 @@ progress policy requires a newly admitted input or an advancing
 acknowledgment. Recovery and bounded terminal abort work despite replay.
 [Read the study](experiments/055-progress-liveness/RESULTS.md).
 
+### 056 · Reset-fenced MiSTer Extension
+
+<img src="experiments/056-reset-fenced-extension/evidence.svg" width="100%" alt="Reset fence and active-frame reset results" />
+
+The previous decoder could claim a stale command prefix while host
+select remained asserted across reset. The revised bridge waits for
+startup and an observed idle boundary. [Read the study](experiments/056-reset-fenced-extension/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -424,7 +433,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, two-host raw-GP netplay, complete GP netplay outage recovery, shared-clock scaled video, core extension framing, fractional PCM pacing, real core-facing extension simulation, Rust host framing, paced status polling, serialized sessions, evidence auditing authenticated input admission and authenticated live-console fault scenarios session bootstrap live-console bootstrap integration and progress-based liveness. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027–034, 036, 041 and 042 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiments 039, 040, 049 and 054 have optional ARM cross-target/QEMU execution entry points. Study 050 offers an optional pinned-framework/backend coverage audit. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required for execution; studies 051–055 initially download their locked cryptographic and system-random dependencies.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, two-host raw-GP netplay, complete GP netplay outage recovery, shared-clock scaled video, core extension framing, fractional PCM pacing, real core-facing extension simulation, Rust host framing, paced status polling, serialized sessions, evidence auditing authenticated input admission and authenticated live-console fault scenarios session bootstrap live-console bootstrap integration progress-based liveness and reset-fenced extension checks. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027–034, 036, 041 and 042 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiments 039, 040, 049 and 054 have optional ARM cross-target/QEMU execution entry points. Study 050 offers an optional pinned-framework/backend coverage audit. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required for execution; studies 051–055 initially download their locked cryptographic and system-random dependencies.
 
 ## Lab principles
 
@@ -441,7 +450,7 @@ core-extension framing, Rust host codec and ARM emulation have verified
 offline evidence. See the [qualification audit](experiments/050-offline-qualification/RESULTS.md).
 The complete official MiSTer wrapper still requires a qualified build path:
 the current open backend does not expose all required HPS/PLL identifiers
-and has incomplete I/O standard configuration. The [prepared core project](experiments/045-mister-core-adapter/README.md)
+and has incomplete I/O standard configuration. The [reset-fenced prepared core project](experiments/056-reset-fenced-extension/README.md)
 is not a deployable bitstream. No physical programming is authorized by
 any of the offline results.
 
