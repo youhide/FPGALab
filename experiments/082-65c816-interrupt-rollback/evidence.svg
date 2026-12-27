@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="t d">
+<title id="t">Checkpointed interrupt events and rollback</title>
+<desc id="d">32 divergent groups repaired, 128 corrections and 320 historical frames; 131072 RAM words compared with no mismatch.</desc>
+<rect width="1000" height="460" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="32" y="43" font-size="16" fill="#79e0bd">FPGALAB / STUDY 082 / INTERRUPT ROLLBACK</text>
+<text x="32" y="83" font-size="30" font-weight="bold">Rewind CPU, RAM and pending events</text>
+<text x="32" y="116" font-size="15" fill="#9eb2cb">System checkpoint • pooled undo • real IRQ/NMI stack transactions</text>
+<rect x="32" y="142" width="270" height="92" rx="10" fill="#223548"/>
+<rect x="365" y="142" width="270" height="92" rx="10" fill="#223548"/>
+<rect x="698" y="142" width="270" height="92" rx="10" fill="#223548"/>
+<path d="M305 188h55m-8-7 8 7-8 7M638 188h55m-8-7 8 7-8 7" fill="none" stroke="#79e0bd" stroke-width="2"/>
+<text x="49" y="170" font-size="14" fill="#9eb2cb">1 / Restore checkpoint</text>
+<text x="49" y="207" font-size="21">CPU + IRQ/NMI</text>
+<text x="382" y="170" font-size="14" fill="#9eb2cb">2 / Apply page undo</text>
+<text x="382" y="207" font-size="21">Stack + RAM</text>
+<text x="715" y="170" font-size="14" fill="#9eb2cb">3 / Replay and compare</text>
+<text x="715" y="207" font-size="21" fill="#79e0bd">Exact state</text>
+<g font-size="14" fill="#9eb2cb">
+<text x="34" y="276">Late corrections</text><text x="338" y="276">Historical frames</text><text x="650" y="276">RAM words compared</text>
+</g>
+<g font-size="32" font-weight="bold">
+<text x="34" y="318">128</text><text x="338" y="318">320</text><text x="650" y="318">131,072</text>
+</g>
+<rect x="32" y="346" width="936" height="57" rx="8" fill="#223548"/>
+<text x="50" y="381" font-size="17" fill="#79e0bd">32 divergent groups repaired</text>
+<text x="570" y="381" font-size="17" fill="#79e0bd">0 mismatches</text>
+<text x="34" y="436" font-size="14" fill="#9eb2cb">3,848 ALUTs • 1,816 FFs • 17 M10K • structural mapping only</text>
+</g></svg>
