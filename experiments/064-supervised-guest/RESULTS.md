@@ -46,7 +46,7 @@ clock intervals while deselected.
 The closefrom spawn action is a GNU libc extension verified on the
 Linux test environment. Its availability and appropriate equivalent on
 the actual MiSTer runtime must be verified before integration; there is
-intentionally no unsafe fork fallback. This is a private process
+intentionally no unsafe fork fallback. The [068 study](../068-portable-guest-launcher/RESULTS.md) provides a standard POSIX spawn plus trusted C99 launcher variant. This is a private process
 boundary, not an externally reachable service, authorization framework,
 or sandbox for untrusted executables. The owner must report lifecycle
 generation changes, use the deadline-aware word callback, and choose

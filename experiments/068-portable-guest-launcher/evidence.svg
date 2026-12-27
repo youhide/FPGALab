@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="425" viewBox="0 0 1000 425">
+<rect width="1000" height="425" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="46" fill="#eef5fc" font-size="27" font-weight="bold">068 / Portable trusted guest launcher</text>
+<text x="36" y="76" fill="#9cacc2" font-size="15">Standard POSIX spawn + C99 descriptor sanitizer · inherited private endpoint</text>
+<rect x="36" y="105" width="290" height="90" rx="10" fill="#456b9b"/><text x="181" y="140" text-anchor="middle" fill="#fff" font-size="17">C++ owner</text><text x="181" y="167" text-anchor="middle" fill="#dce7f5" font-size="14">POSIX spawn actions</text>
+<rect x="355" y="105" width="290" height="90" rx="10" fill="#26384f"/><text x="500" y="140" text-anchor="middle" fill="#eef5fc" font-size="17">Trusted C99 launcher</text><text x="500" y="167" text-anchor="middle" fill="#a3b4ca" font-size="14">close + verify FD inventory</text>
+<rect x="674" y="105" width="290" height="90" rx="10" fill="#164a43"/><text x="819" y="140" text-anchor="middle" fill="#91f3c4" font-size="17">Rust guest</text><text x="819" y="167" text-anchor="middle" fill="#c4e1d4" font-size="14">private connected FD 3</text>
+<rect x="36" y="235" width="450" height="94" rx="11" fill="#164a43"/><text x="261" y="279" text-anchor="middle" fill="#91f3c4" font-size="28" font-weight="bold">100</text><text x="261" y="307" text-anchor="middle" fill="#c4e1d4" font-size="15">actual RTL sessions released</text>
+<rect x="514" y="235" width="450" height="94" rx="11" fill="#512a33"/><text x="739" y="279" text-anchor="middle" fill="#f5b0ac" font-size="24" font-weight="bold">Fail closed</text><text x="739" y="307" text-anchor="middle" fill="#f5b0ac" font-size="15">bad FD, path or inventory</text>
+<text x="36" y="382" fill="#f1d58c" font-size="15">Native Linux and pinned hps_io simulation only. Actual embedded runtime remains unqualified.</text>
+</g></svg>
