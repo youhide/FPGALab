@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<rect width="1000" height="420" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="46" fill="#eef5fc" font-size="27" font-weight="bold">058 / Owner-observed reset epoch</text>
+<text x="36" y="76" fill="#9cacc2" font-size="15">Generation guard · mandatory cleanup · explicit fresh session</text>
+<rect x="36" y="103" width="290" height="100" rx="12" fill="#512a33"/><text x="181" y="147" fill="#f5b0ac" font-size="30" font-weight="bold" text-anchor="middle">8</text><text x="181" y="177" fill="#f5b0ac" font-size="15" text-anchor="middle">interrupted ports poisoned</text>
+<rect x="355" y="103" width="290" height="100" rx="12" fill="#164a43"/><text x="500" y="147" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">8</text><text x="500" y="177" fill="#c4e1d4" font-size="15" text-anchor="middle">fresh sequence-zero steps</text>
+<rect x="674" y="103" width="290" height="100" rx="12" fill="#164a43"/><text x="819" y="147" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">1,280</text><text x="819" y="177" fill="#c4e1d4" font-size="15" text-anchor="middle">exclusive sessions released</text>
+<text x="36" y="250" fill="#eef5fc" font-size="19" font-weight="bold">Lifecycle</text>
+<rect x="36" y="270" width="290" height="58" rx="8" fill="#26384f"/><text x="181" y="304" text-anchor="middle" fill="#e2e9f2" font-size="16">Generation N / selected</text>
+<rect x="355" y="270" width="290" height="58" rx="8" fill="#512a33"/><text x="500" y="304" text-anchor="middle" fill="#f5b0ac" font-size="16">Reset / reject + release</text>
+<rect x="674" y="270" width="290" height="58" rx="8" fill="#164a43"/><text x="819" y="304" text-anchor="middle" fill="#91f3c4" font-size="16">Generation N+1 / fresh</text>
+<text x="36" y="375" fill="#f1d58c" font-size="15">Native x86 and ARM emulation. Physical reset detection remains a platform-owner responsibility.</text>
+</g></svg>
