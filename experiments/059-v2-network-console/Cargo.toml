@@ -1,0 +1,19 @@
+[package]
+name = "v2-network-console"
+version = "0.1.0"
+edition = "2021"
+publish = false
+[features]
+unpaced = []
+
+[dependencies]
+rust-netplay = { path = "../019-rust-netplay" }
+rust-mailbox-driver = { path = "../018-rust-mailbox-driver" }
+rust-gp-driver = { path = "../037-rust-gp-driver" }
+session-agreement = { path = "../026-session-agreement" }
+authenticated-session = { path = "../051-authenticated-session" }
+session-bootstrap = { path = "../053-session-bootstrap" }
+sha2 = "=0.10.9"
+transaction-trailer = { path = "../057-transaction-trailer" }
+owner-epoch = { path = "../058-owner-epoch" }
+paced-mailbox = { path = "../047-paced-mailbox" }
