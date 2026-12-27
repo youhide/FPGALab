@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-label="Nested banked subroutine calls and stack evidence">
+<rect width="1000" height="480" rx="20" fill="#101b2c"/>
+<g font-family="system-ui,sans-serif" fill="#e7f0fc">
+<text x="40" y="53" font-size="28" font-weight="700">076 / Stack and banked subroutines</text>
+<text x="40" y="80" font-size="15" fill="#a4b6ce">42 instruction encoding paths · original HDL · unchanged checkpoint</text>
+<g fill="#192c43" stroke="#4d6786" stroke-width="2">
+<rect x="40" y="112" width="285" height="104" rx="12"/><rect x="358" y="112" width="285" height="104" rx="12"/><rect x="676" y="112" width="284" height="104" rx="12"/>
+</g>
+<g font-size="19" font-weight="700"><text x="60" y="143">Bank 00 / JSR</text><text x="378" y="143">Bank 00 / save</text><text x="696" y="143">Bank 01 / JSL</text></g>
+<g font-size="15" fill="#a4b6ce"><text x="60" y="173">Return 800F</text><text x="60" y="194">Stack pointer 01FD</text><text x="378" y="173">A, X, Y, P</text><text x="378" y="194">Stack pointer 01F6</text><text x="696" y="173">Return 00:8107</text><text x="696" y="194">Stack pointer 01F3</text></g>
+<path d="M325 165 H352 M643 165 H670" stroke="#76d5cf" stroke-width="3" fill="none"/>
+<rect x="40" y="236" width="920" height="45" rx="10" fill="#23374d"/>
+<text x="57" y="265" font-size="17" font-family="monospace" fill="#9ce5df">80 0F 12 34 00 AB 45 67 05 00 81 07</text>
+<text x="574" y="265" font-size="15" fill="#a4b6ce">12 exact bank-zero stack bytes</text>
+<rect x="40" y="305" width="920" height="78" rx="12" fill="#143847" stroke="#40aaa6"/>
+<text x="60" y="335" font-size="21" font-weight="700" fill="#91e1d8">44,000 executions · zero divergences</text>
+<text x="60" y="360" font-size="15">102,642 byte transactions · 205,314 stalled restore attempts refused</text>
+<rect x="40" y="401" width="920" height="48" rx="10" fill="#332b24" stroke="#b38a58"/>
+<text x="60" y="430" font-size="15" fill="#f8c583">Nested return and replay exact · partial ISA · no physical or commercial-game claim</text>
+</g></svg>

@@ -20,13 +20,15 @@ and expected architectural state; it never imports RTL or ROM data.
 | Explicit traps per vector pass | 1,058 |
 | Verified read transactions | 52,640 |
 | Verified write transactions | 2,048 |
-| Busy restore attempts rejected | 109,330 |
-| Total observed bus cycles | 164,018 |
+| Busy restore attempts rejected | 109,378 |
+| Total observed bus cycles | 164,066 |
 | State or byte-bus divergences | 0 |
 
 The fixture also checks the actual reset vector fetch addresses,
 canonical mode/status invariants, zero side effects on an invalid
 restore, and the high accumulator byte surviving an 8-bit load.
+
+The repeated-vector stall offset was corrected during study 076 so the two passes use genuinely different wait schedules. The updated counts above reflect the rerun against the unchanged 073 CPU.
 
 ## Real simulated program memory
 

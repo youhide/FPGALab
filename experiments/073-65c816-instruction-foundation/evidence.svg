@@ -9,7 +9,7 @@
 <path d="M310 168 H360 M635 168 H685" stroke="#76d5cf" stroke-width="3" fill="none"/>
 <rect x="40" y="250" width="920" height="75" rx="12" fill="#143847" stroke="#41a7a4"/>
 <text x="61" y="280" font-size="21" font-weight="700" fill="#91e1d8">25,600 instruction executions · zero divergences</text>
-<text x="61" y="305" font-size="15">54,688 byte transactions · 109,330 stalled restore attempts rejected</text>
+<text x="61" y="305" font-size="15">54,688 byte transactions · 109,378 stalled restore attempts rejected</text>
 <rect x="40" y="347" width="446" height="75" rx="10" fill="#192c43" stroke="#4d6786"/>
 <rect x="514" y="347" width="446" height="75" rx="10" fill="#192c43" stroke="#4d6786"/>
 <text x="60" y="376" font-size="18" font-weight="700">Program replay</text><text x="60" y="401" font-size="15">RAM 0x1237 · bank-2 byte 0x80</text>

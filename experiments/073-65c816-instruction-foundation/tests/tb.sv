@@ -54,7 +54,7 @@ module tb;
                 step=1;@(negedge clk);step=0;
                 for(j=0;j<count;j=j+1)begin
                     check_bus(j);
-                    hold_cycles=(i+j*3+pass*5)%5;
+                    hold_cycles=(i+j*3+pass*2)%5;
                     bus_ready=0;bus_rdata=data[j];
                     for(k=0;k<hold_cycles;k=k+1)begin
                         restore_valid=1;restore_state=~start_state;
