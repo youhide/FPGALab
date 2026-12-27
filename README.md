@@ -43,6 +43,8 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 031 | [Registered Command Boundary](experiments/031-registered-command) | Captured command fields and stable transaction handshakes | Linux checks passed; best 48.33 MHz, three rejected placements · [study results](experiments/031-registered-command/RESULTS.md) |
 | 032 | [HPS GP Probe](experiments/032-hps-gp-probe) | Isolated 32-bit HPS primitive, toggle/ack protocol | 384 simulated transactions; open-flow routed · no physical test · [study results](experiments/032-hps-gp-probe/RESULTS.md) |
 | 033 | [Staged Restore Validation](experiments/033-staged-restore) | Private response capture, wordwise validation and fail-closed publication | Exact Linux checks passed; timing regressed to 38.29 MHz · [study results](experiments/033-staged-restore/RESULTS.md) |
+| 034 | [Timing-driven Routing](experiments/034-timing-driven-route) | Controlled timing-driven router settings on the exact 031 netlist | Two offline placements passed 50 MHz; best 55.56 MHz · [study results](experiments/034-timing-driven-route/RESULTS.md) |
+| 035 | [GP Mailbox Transport](experiments/035-gp-mailbox) | 32-bit split transactions and real RTL mailbox over GP segments | Unit and two-host UDP verification passed · [study results](experiments/035-gp-mailbox/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -251,6 +253,18 @@ The experimental open flow routed the isolated Cyclone V HPS general-purpose pri
 
 The private response and per-word validation pipeline retained exact CPU/memory/netplay results and rejected every malformed restore word. Unfortunately the measured 50 MHz placement regressed to 38.29 MHz. [Read the staged restore study](experiments/033-staged-restore/RESULTS.md). The 031 architecture remains the best measured integrated timing candidate.
 
+### 034 · Timing-driven Routing
+
+<img src="experiments/034-timing-driven-route/evidence.svg" width="100%" alt="Five routing settings and seed comparisons with two passing candidates" />
+
+With the original integrated 031 design unchanged, timing-driven rip-up yielded two accepted 50 MHz offline routing results. The best final model is 55.56 MHz. [Read the timing study](experiments/034-timing-driven-route/RESULTS.md). Neither file is a physically qualified bitstream.
+
+### 035 · GP Mailbox Transport
+
+<img src="experiments/035-gp-mailbox/evidence.svg" width="100%" alt="GP segmentation and exact real mailbox exchange in simulated console netplay" />
+
+The segmented GP transport carries full 32-bit reads/writes to the real RTL mailbox. Two existing Rust UDP hosts drove the simulated console through more than ten thousand acknowledged segments and verified exact state, memory, audio and video. [Read the transport study](experiments/035-gp-mailbox/RESULTS.md). Real HPS access and physical CDC remain unqualified.
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -259,7 +273,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, and staged checkpoint response validation. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027–033 have optional separate source-built open place-and-route entry points; they do not program hardware. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, and GP-segmented mailbox netplay. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027–034 have optional separate source-built open place-and-route entry points; they do not program hardware. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 

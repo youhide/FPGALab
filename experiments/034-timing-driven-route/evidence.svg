@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="505" viewBox="0 0 1000 505">
+<rect width="1000" height="505" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-size="27" font-weight="bold">034 / Timing-driven routing</text>
+<text x="36" y="73" fill="#9cacc2" font-size="15">Same integrated-console netlist · 50 MHz constraint · five settings/seed attempts</text>
+<text x="36" y="112" fill="#eef5fc" font-size="20" font-weight="bold">Final reported frequencies (MHz)</text>
+<text x="36" y="156" fill="#dce8f3" font-size="16">Default / seed 1</text><rect x="270" y="133" width="386.64" height="32" rx="6" fill="#ea817e"/><text x="760" y="155" fill="#ea817e" font-size="16">48.33 · reject</text>
+<text x="36" y="208" fill="#dce8f3" font-size="16">Weight 20</text><rect x="270" y="185" width="371.84" height="32" rx="6" fill="#ea817e"/><text x="760" y="207" fill="#ea817e" font-size="16">46.48 · reject</text>
+<text x="36" y="260" fill="#dce8f3" font-size="16">Rip-up / seed 1</text><rect x="270" y="237" width="401.52" height="32" rx="6" fill="#45ce99"/><text x="760" y="259" fill="#91f3c4" font-size="16">50.19 · pass</text>
+<text x="36" y="312" fill="#dce8f3" font-size="16">Rip-up + weight 20</text><rect x="270" y="289" width="393.12" height="32" rx="6" fill="#ea817e"/><text x="760" y="311" fill="#ea817e" font-size="16">49.14 · reject</text>
+<text x="36" y="364" fill="#dce8f3" font-size="16" font-weight="bold">Rip-up / seed 3</text><rect x="270" y="341" width="444.48" height="32" rx="6" fill="#45ce99"/><text x="760" y="363" fill="#91f3c4" font-size="17" font-weight="bold">55.56 · pass</text>
+<path d="M670 125V384" stroke="#f1d58c" stroke-width="2" stroke-dasharray="5 5"/><text x="670" y="405" text-anchor="middle" fill="#f1d58c" font-size="14">50 MHz target</text>
+<text x="36" y="447" fill="#91f3c4" font-size="20" font-weight="bold">11.1% best modeled timing margin, with no failure waiver.</text>
+<text x="36" y="475" fill="#f1d58c" font-size="15">No physical FPGA programming or electrical qualification.</text>
+</g></svg>

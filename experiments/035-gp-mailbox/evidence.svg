@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="455" viewBox="0 0 1000 455">
+<rect width="1000" height="455" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-size="27" font-weight="bold">035 / GP mailbox transport</text>
+<text x="36" y="73" fill="#9cacc2" font-size="15">Full 32-bit bus operations over acknowledged 31-bit GP payloads</text>
+<rect x="36" y="100" width="255" height="76" rx="10" fill="#26384f"/><text x="163" y="130" fill="#e2e9f2" text-anchor="middle" font-size="18">Rust UDP peer</text><text x="163" y="153" fill="#a3b4ca" text-anchor="middle" font-size="14">Existing mailbox driver</text>
+<path d="M291 138h50" stroke="#a3b4ca" stroke-width="3"/><rect x="345" y="100" width="310" height="76" rx="10" fill="#164a43"/><text x="500" y="130" fill="#91f3c4" text-anchor="middle" font-size="18">GP segment transport</text><text x="500" y="153" fill="#c4e1d4" text-anchor="middle" font-size="14">Stage / commit / cache / ACK</text>
+<path d="M655 138h50" stroke="#a3b4ca" stroke-width="3"/><rect x="709" y="100" width="255" height="76" rx="10" fill="#26384f"/><text x="836" y="130" fill="#e2e9f2" text-anchor="middle" font-size="18">RTL console</text><text x="836" y="153" fill="#a3b4ca" text-anchor="middle" font-size="14">One bus operation</text>
+<text x="36" y="219" fill="#eef5fc" font-size="20" font-weight="bold">Two live simulated consoles / measured trial</text>
+<rect x="36" y="239" width="290" height="100" rx="12" fill="#164a43"/><text x="181" y="285" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">10,892</text><text x="181" y="315" fill="#c4e1d4" font-size="15" text-anchor="middle">acknowledged GP segments</text>
+<rect x="355" y="239" width="290" height="100" rx="12" fill="#164a43"/><text x="500" y="285" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">5,446</text><text x="500" y="315" fill="#c4e1d4" font-size="15" text-anchor="middle">exact logical bus operations</text>
+<rect x="674" y="239" width="290" height="100" rx="12" fill="#164a43"/><text x="819" y="285" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">12</text><text x="819" y="315" fill="#c4e1d4" font-size="15" text-anchor="middle">identical checkpoints</text>
+<text x="36" y="388" fill="#91f3c4" font-size="16">49,152 RAM words · 230,400 pixels · 7,168 PCM samples matched.</text>
+<text x="36" y="420" fill="#f1d58c" font-size="15">RTL simulation only: no real HPS registers, physical CDC or device programming.</text>
+</g></svg>
