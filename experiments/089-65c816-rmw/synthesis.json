@@ -1,0 +1,17 @@
+{
+  "aluts": 2759,
+  "ffs": 333,
+  "mapped_cells": {
+    "MISTRAL_ALUT2": 215,
+    "MISTRAL_ALUT3": 285,
+    "MISTRAL_ALUT4": 576,
+    "MISTRAL_ALUT5": 776,
+    "MISTRAL_ALUT6": 226,
+    "MISTRAL_ALUT_ARITH": 681,
+    "MISTRAL_CLKBUF": 1,
+    "MISTRAL_FF": 333,
+    "MISTRAL_IB": 143,
+    "MISTRAL_NOT": 30,
+    "MISTRAL_OB": 168
+  }
+}
