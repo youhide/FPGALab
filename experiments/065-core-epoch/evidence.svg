@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="435" viewBox="0 0 1000 435">
+<rect width="1000" height="435" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="46" fill="#eef5fc" font-size="27" font-weight="bold">065 / Core-local reset epoch</text>
+<text x="36" y="76" fill="#9cacc2" font-size="15">V3 attachment authorization · no per-transaction generation overhead</text>
+<rect x="36" y="105" width="290" height="99" rx="12" fill="#512a33"/><text x="181" y="150" fill="#f5b0ac" font-size="30" font-weight="bold" text-anchor="middle">64</text><text x="181" y="178" fill="#f5b0ac" font-size="15" text-anchor="middle">old-generation arms refused</text>
+<rect x="355" y="105" width="290" height="99" rx="12" fill="#164a43"/><text x="500" y="150" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">65</text><text x="500" y="178" fill="#c4e1d4" font-size="15" text-anchor="middle">fresh authorized writes</text>
+<rect x="674" y="105" width="290" height="99" rx="12" fill="#164a43"/><text x="819" y="150" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">166</text><text x="819" y="178" fill="#c4e1d4" font-size="15" text-anchor="middle">actual hps_io sessions released</text>
+<rect x="36" y="248" width="290" height="62" rx="8" fill="#26384f"/><text x="181" y="285" text-anchor="middle" fill="#eef5fc" font-size="16">Query / arm epoch 1</text>
+<rect x="355" y="248" width="290" height="62" rx="8" fill="#512a33"/><text x="500" y="274" text-anchor="middle" fill="#f5b0ac" font-size="16">Soft reset unseen by host</text><text x="500" y="297" text-anchor="middle" fill="#f5b0ac" font-size="14">old write and arm rejected</text>
+<rect x="674" y="248" width="290" height="62" rx="8" fill="#164a43"/><text x="819" y="274" text-anchor="middle" fill="#91f3c4" font-size="16">New guest arms epoch 2</text><text x="819" y="297" text-anchor="middle" fill="#c4e1d4" font-size="14">fresh sequence-zero STEP</text>
+<text x="36" y="366" fill="#f1d58c" font-size="16">Counter saturates instead of wrapping. Physical reconfiguration is still an owner lifecycle event.</text>
+</g></svg>
