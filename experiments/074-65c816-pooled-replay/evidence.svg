@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="465" viewBox="0 0 1000 465" role="img" aria-label="65C816 register checkpoint and bounded page rollback">
+<rect width="1000" height="465" rx="20" fill="#101b2c"/>
+<g font-family="system-ui,sans-serif" fill="#e7f0fc">
+<text x="40" y="51" font-size="28" font-weight="700">074 / 65C816 pooled replay</text>
+<text x="40" y="79" font-size="15" fill="#a4b6ce">Original partial CPU · existing register coordinator and page history</text>
+<g fill="#192c43" stroke="#4d6786" stroke-width="2"><rect x="40" y="110" width="270" height="102" rx="12"/><rect x="365" y="110" width="270" height="102" rx="12"/><rect x="690" y="110" width="270" height="102" rx="12"/></g>
+<g font-size="19" font-weight="700"><text x="61" y="144">CPU checkpoint</text><text x="386" y="144">Byte → word RMW</text><text x="711" y="144">Pooled history</text></g>
+<g font-size="14" fill="#a4b6ce"><text x="61" y="172">128 bits + frame tag</text><text x="61" y="192">Instruction-boundary rewind</text><text x="386" y="172">Acknowledged writes only</text><text x="386" y="192">Other bytes preserved</text><text x="711" y="172">8 pages configured</text><text x="711" y="192">4-page peak observed</text></g>
+<path d="M310 160 H360 M635 160 H685" stroke="#76d5cf" stroke-width="3" fill="none"/>
+<rect x="40" y="236" width="920" height="72" rx="12" fill="#143847" stroke="#40aaa6"/>
+<text x="61" y="266" font-size="20" font-weight="700" fill="#91e1d8">128 corrections · 320 historical frames replayed</text>
+<text x="61" y="290" font-size="15">131,072 exact RAM comparisons · zero state divergence</text>
+<rect x="40" y="330" width="446" height="75" rx="10" fill="#192c43" stroke="#4d6786"/>
+<rect x="514" y="330" width="446" height="75" rx="10" fill="#192c43" stroke="#4d6786"/>
+<text x="60" y="359" font-size="18" font-weight="700">512 B peak before-images</text><text x="60" y="384" font-size="15">Versus 64 KiB full-snapshot capacity</text>
+<text x="534" y="359" font-size="18" font-weight="700">Faulted publication frozen</text><text x="534" y="384" font-size="15">Partial write quarantined; reset validated</text>
+<text x="40" y="439" font-size="14" fill="#e3b37d">Synthetic program and input interface · offline Cyclone V mapping only.</text>
+</g></svg>
