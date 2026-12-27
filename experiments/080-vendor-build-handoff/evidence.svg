@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" role="img" aria-labelledby="title desc">
+<title id="title">Vendor build handoff: prepared only</title>
+<desc id="desc">Two identical manifests, 96 hashed files, six contract tests. Official full compile, report review and physical programming remain blocked.</desc>
+<rect width="1000" height="350" rx="16" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="30" y="40" font-size="16" fill="#76d9bc">FPGALAB / STUDY 080</text>
+<text x="30" y="79" font-size="30" font-weight="bold">Pinned vendor build handoff</text>
+<g>
+<rect x="30" y="110" width="295" height="105" rx="10" fill="#203448"/>
+<rect x="352" y="110" width="295" height="105" rx="10" fill="#203448"/>
+<rect x="674" y="110" width="295" height="105" rx="10" fill="#203448"/>
+<text x="49" y="141" font-size="15" fill="#a5bacf">Prepared input hashes</text><text x="49" y="183" font-size="32" font-weight="bold">96 × 2</text>
+<text x="371" y="141" font-size="15" fill="#a5bacf">Manifest differences</text><text x="371" y="183" font-size="32" font-weight="bold" fill="#76d9bc">0</text>
+<text x="693" y="141" font-size="15" fill="#a5bacf">Contract tests</text><text x="693" y="183" font-size="32" font-weight="bold">6 / 6</text>
+<rect x="30" y="238" width="295" height="59" rx="7" fill="#275748"/>
+<rect x="352" y="238" width="295" height="59" rx="7" fill="#493e32"/>
+<rect x="674" y="238" width="295" height="59" rx="7" fill="#493e32"/>
+<text x="47" y="273" font-size="14">✓ source preparation</text>
+<text x="370" y="273" font-size="14" fill="#f3d59b">vendor compile pending</text>
+<text x="692" y="273" font-size="14" fill="#f3d59b">physical gate CLOSED</text>
+<path d="M327 267h23 M649 267h23" stroke="#7389ae" stroke-width="2"/>
+<text x="30" y="330" font-size="14" fill="#a5bacf">Multicorner QSF • exact device • hardware_qualified = false • no board access</text>
+</g></g></svg>
