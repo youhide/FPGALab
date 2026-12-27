@@ -1,0 +1,64 @@
+[
+  {
+    "accepted": true,
+    "exit_code": 0,
+    "rbf_sha256": "1820410ebcf9831845606e545c8eac703ec53b96d743ce3c49234f2cb6216cb7",
+    "seed": 3,
+    "timing_samples": [
+      {
+        "met_target": true,
+        "mhz": 71.28
+      },
+      {
+        "met_target": true,
+        "mhz": 56.15
+      },
+      {
+        "met_target": true,
+        "mhz": 52.37
+      }
+    ],
+    "utilization": {
+      "MISTRAL_BUF": 1976,
+      "MISTRAL_CLKENA": 1,
+      "MISTRAL_COMB": 5380,
+      "MISTRAL_FF": 3062,
+      "MISTRAL_IO": 14,
+      "MISTRAL_M10K": 57,
+      "cyclonev_hps_interface_mpu_general_purpose": 1,
+      "cyclonev_oscillator": 0
+    },
+    "variant": "ripup"
+  },
+  {
+    "accepted": false,
+    "exit_code": 1,
+    "rbf_sha256": null,
+    "seed": 1,
+    "timing_samples": [
+      {
+        "met_target": true,
+        "mhz": 65.31
+      },
+      {
+        "met_target": true,
+        "mhz": 50.27
+      },
+      {
+        "met_target": false,
+        "mhz": 48.12
+      }
+    ],
+    "utilization": {
+      "MISTRAL_BUF": 1857,
+      "MISTRAL_CLKENA": 1,
+      "MISTRAL_COMB": 5380,
+      "MISTRAL_FF": 3062,
+      "MISTRAL_IO": 14,
+      "MISTRAL_M10K": 57,
+      "cyclonev_hps_interface_mpu_general_purpose": 1,
+      "cyclonev_oscillator": 0
+    },
+    "variant": "ripup"
+  }
+]
