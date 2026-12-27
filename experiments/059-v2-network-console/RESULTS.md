@@ -72,6 +72,29 @@ The final permanent-outage test aborts based on last progress, not the
 blackout start. Do not interpret Linux simulator wall time or the
 expanded test watchdog as a proposed device latency/timeout.
 
+### Regression: blocked diagnostic observation
+
+A later broad regression completed all normal and recovery checkpoints
+but failed the old requirement that both peers record a stall tick during
+a fixed wall-clock outage. A host blocked inside an RTL command or
+capture cannot record a loop stall. The fixture now logs the actual
+blocking intervals and requires those observations to account for the
+missing stall interval, rather than silently disabling the assertion.
+
+The normal recovery and permanent-abort checks passed again. The
+additional deterministic `FORCE_DIAGNOSTIC_OVERLAP=1` recovery fixture
+inserts a 2.2-second host-side diagnostic pause after peer 0's first
+input and starts the 1.5-second blackout while that pause is active.
+In the observed run, peer 0 recorded **zero** stall ticks but 1,300 ms
+of blocked time covering the post-200-ms outage observation interval;
+peer 1 recorded 75 stall ticks. Both finished frame 24 with 12 exact
+checkpoints, 49,152 RAM words, 230,400 source pixels and 7,168 PCM samples.
+The relay dropped 627 genuine datagrams during blackout and injected
+126 authentic old-input replays. Neither peer stepped after the first
+second of the outage. The four-frame cap and terminal-abort constraints
+remain unchanged. This is deliberately injected host-observation delay,
+not a physical network latency measurement.
+
 The supplied lifecycle guard's generation is constant during each
 gameplay trial; actual explicit reset cases remain the separately
 verified 058 experiment. The complete board framework fitting, platform

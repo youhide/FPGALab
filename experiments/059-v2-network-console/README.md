@@ -10,6 +10,7 @@ liveness run unchanged at the network boundary.
 MISTER_TEMPLATE_DIR=/path/to/pinned/template bash test.sh normal
 MISTER_TEMPLATE_DIR=/path/to/pinned/template bash test.sh recovery abort
 UNPACED=1 MISTER_TEMPLATE_DIR=/path/to/pinned/template bash test.sh normal
+FORCE_DIAGNOSTIC_OVERLAP=1 MISTER_TEMPLATE_DIR=/path/to/pinned/template bash test.sh recovery
 ```
 
 Without the pinned template, the script uses the documented behavioral
@@ -17,6 +18,6 @@ interface fixture. The optional unpaced run reproduces the tight-polling
 baseline. All simulations are deliberately offline; the raster diagnostic
 reads only the complete source framebuffer after publication, and the
 output fixture uses a longer watchdog because RTL diagnostic capture
-can take many seconds of host wall-clock time.
+can take many seconds of host wall-clock time. The forced-overlap regression deliberately pauses one peer’s host observation loop so wall-clock outage accounting is tested without treating a missing stall tick as a gameplay failure.
 
 [Study results](RESULTS.md)
