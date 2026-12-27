@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="t d">
+<title id="t">Complete opcode-decoder matrix and scheduler state</title>
+<desc id="d">256 decoder values, 757696 instruction-boundary checks and zero mismatches, with retained wait/stop state and interruptible block transfers; not complete ISA conformance.</desc>
+<rect width="1000" height="460" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="32" y="43" font-size="16" fill="#79e0bd">FPGALAB / STUDY 093 / SCHEDULER BOUNDARIES</text>
+<text x="32" y="83" font-size="29" font-weight="bold">Complete byte-value decoder matrix</text>
+<text x="32" y="116" font-size="15" fill="#9eb2cb">Restricted ISA semantics • checkpointed wait/stop • one-byte move</text>
+<rect x="32" y="142" width="276" height="94" rx="10" fill="#223548"/>
+<rect x="362" y="142" width="276" height="94" rx="10" fill="#223548"/>
+<rect x="692" y="142" width="276" height="94" rx="10" fill="#223548"/>
+<path d="M310 189h49m-8-7 8 7-8 7M640 189h49m-8-7 8 7-8 7" fill="none" stroke="#79e0bd" stroke-width="2"/>
+<text x="50" y="170" font-size="14" fill="#9eb2cb">Block transfer</text><text x="50" y="205" font-size="21">Read + write</text>
+<text x="380" y="170" font-size="14" fill="#9eb2cb">Byte boundary</text><text x="380" y="205" font-size="21">CPU + PC</text>
+<text x="710" y="170" font-size="14" fill="#9eb2cb">Wait / stop</text><text x="710" y="205" font-size="21">Checkpoint</text>
+<g font-size="14" fill="#9eb2cb"><text x="34" y="275">Decoder values</text><text x="365" y="275">Executions</text><text x="755" y="275">Mismatch</text></g>
+<g font-size="32" font-weight="bold"><text x="34" y="316">256/256</text><text x="365" y="316">757,696</text><text x="755" y="316" fill="#79e0bd">0</text></g>
+<rect x="32" y="346" width="936" height="57" rx="8" fill="#223548"/>
+<text x="50" y="381" font-size="16" fill="#79e0bd">12 actual move writes • 2,560 zero-bus held steps</text>
+<text x="34" y="436" font-size="14" fill="#9eb2cb">3,250 ALUTs • 310 FFs • no physical qualification</text>
+</g></svg>
