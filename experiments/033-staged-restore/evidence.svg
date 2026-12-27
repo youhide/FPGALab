@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="455" viewBox="0 0 1000 455">
+<rect width="1000" height="455" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-size="27" font-weight="bold">033 / Staged restore validation</text>
+<text x="36" y="73" fill="#9cacc2" font-size="15">Private response capture · wordwise checks · commit only after validation</text>
+<rect x="36" y="100" width="260" height="66" rx="10" fill="#26384f"/><text x="166" y="126" fill="#e2e9f2" text-anchor="middle" font-size="18">Capture response</text><text x="166" y="148" fill="#a3b4ca" text-anchor="middle" font-size="14">Private working state</text>
+<path d="M296 133h55" stroke="#a3b4ca" stroke-width="3"/><rect x="354" y="100" width="292" height="66" rx="10" fill="#164a43"/><text x="500" y="126" fill="#91f3c4" text-anchor="middle" font-size="18">Validate 32-bit words</text><text x="500" y="148" fill="#c4e1d4" text-anchor="middle" font-size="14">8 corrupt words + error rejected</text>
+<path d="M646 133h55" stroke="#a3b4ca" stroke-width="3"/><rect x="704" y="100" width="260" height="66" rx="10" fill="#26384f"/><text x="834" y="126" fill="#e2e9f2" text-anchor="middle" font-size="18">Replay / commit</text><text x="834" y="148" fill="#a3b4ca" text-anchor="middle" font-size="14">Publish only on success</text>
+<text x="36" y="212" fill="#eef5fc" font-size="20" font-weight="bold">Final modeled frequency (MHz)</text>
+<text x="36" y="257" fill="#d8e4f2" font-size="16">031 reference</text><rect x="215" y="234" width="483.3" height="32" rx="6" fill="#f0b46b"/><text x="750" y="257" fill="#f0b46b" font-size="16">48.33</text>
+<text x="36" y="317" fill="#d8e4f2" font-size="16">033 staged</text><rect x="215" y="294" width="382.9" height="32" rx="6" fill="#ea817e"/><text x="750" y="316" fill="#ea817e" font-size="16">38.29</text>
+<path d="M715 225V340" stroke="#f1d58c" stroke-width="2" stroke-dasharray="5 5"/><text x="715" y="360" text-anchor="middle" fill="#f1d58c" font-size="14">50 MHz target</text>
+<text x="36" y="400" fill="#91f3c4" font-size="16">Functional checks passed; all malformed restore responses quarantined.</text>
+<text x="36" y="430" fill="#ea817e" font-size="16" font-weight="bold">Timing regression: retain 031 as the best measured timing architecture.</text>
+</g></svg>
