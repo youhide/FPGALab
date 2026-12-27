@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" role="img">
+<title>Separate pinned MiSTer framework evaluation project</title>
+<defs><marker id="a" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="6" refY="4"><path d="M0 0L8 4L0 8Z" fill="#75e4ed"/></marker></defs>
+<rect width="1000" height="390" rx="16" fill="#101c2c"/>
+<g font-family="monospace" fill="#e6f0f7">
+<text x="30" y="42" font-size="22" font-weight="bold">025 / MISTER EVALUATION ADAPTER</text><text x="30" y="67" font-size="13" fill="#90a8bc">Separate original lab source and pinned external framework</text>
+<rect x="30" y="100" width="296" height="145" rx="12" fill="#263044" stroke="#f3bc78"/>
+<text x="178" y="132" text-anchor="middle" font-size="17" fill="#f3bc78">OFFICIAL TEMPLATE</text><text x="178" y="159" text-anchor="middle" font-size="13">Pinned revision d6324f2</text><text x="178" y="182" text-anchor="middle" font-size="13">78 verified file hashes</text><text x="178" y="205" text-anchor="middle" font-size="13">External sources + notices</text>
+<rect x="674" y="100" width="296" height="145" rx="12" fill="#152c3d" stroke="#75e4ed"/>
+<text x="822" y="132" text-anchor="middle" font-size="17">FPGALAB ORIGINALS</text><text x="822" y="159" text-anchor="middle" font-size="13">emu adapter + Rally + rollback</text><text x="822" y="182" text-anchor="middle" font-size="13">Self-test ROM + status raster</text><text x="822" y="205" text-anchor="middle" font-size="13">No framework source copied here</text>
+<rect x="360" y="100" width="280" height="145" rx="12" fill="#152c3d" stroke="#75e4ed"/>
+<text x="500" y="132" text-anchor="middle" font-size="17">LOCAL PREPARATION</text><text x="500" y="159" text-anchor="middle" font-size="13">Verify manifest before copy</text><text x="500" y="182" text-anchor="middle" font-size="13">Create fresh evaluation project</text><text x="500" y="205" text-anchor="middle" font-size="13">Template.qpf + local sources</text>
+<path d="M336 172H350 M664 172H650" stroke="#75e4ed" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="360" y="279" width="280" height="76" rx="12" fill="#263044" stroke="#f3bc78" stroke-dasharray="6 4"/><text x="500" y="310" text-anchor="middle" font-size="17" fill="#f3bc78">QUARTUS GATE / PENDING</text><text x="500" y="333" text-anchor="middle" font-size="13">Compile · fit · timing · board test</text>
+<path d="M500 255V269" stroke="#75e4ed" stroke-width="2.5" marker-end="url(#a)"/>
+</g></svg>

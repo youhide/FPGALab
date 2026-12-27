@@ -1,0 +1,9 @@
+Prepared 78 verified external files and 6 lab files; no Quartus build performed.
+PASS: external template copy and all six original lab source hashes
+PASS: 40 named HPS ports exist in pinned upstream declaration; overwrite and modified template refused
+Adapter interface: default
+PASS: 7800 adapter interface checks, two exact self-tests, menu reset with continuous video, inactive unused buses
+tests/adapter_tb.sv:49: $finish called at 156140000 (1ps)
+Adapter interface: optional
+PASS: 7800 adapter interface checks, two exact self-tests, menu reset with continuous video, inactive unused buses
+tests/adapter_tb.sv:49: $finish called at 156140000 (1ps)
