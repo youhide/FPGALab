@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="t d">
+<title id="t">65C816 addressing and register transfer verification</title>
+<desc id="d">100 implemented opcode paths, 438208 executions and zero mismatches. Direct bank-zero page wrapping, indexed 24-bit bank carry, and width-specific register loads and stores.</desc>
+<rect width="1000" height="460" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="32" y="43" font-size="16" fill="#79e0bd">FPGALAB / STUDY 084 / ADDRESSING</text>
+<text x="32" y="83" font-size="29" font-weight="bold">Register widths and address formation</text>
+<text x="32" y="116" font-size="15" fill="#9eb2cb">43 new opcode paths • native + emulation • differential traces</text>
+<rect x="32" y="142" width="450" height="104" rx="10" fill="#223548"/>
+<rect x="518" y="142" width="450" height="104" rx="10" fill="#223548"/>
+<text x="50" y="171" font-size="15" fill="#9eb2cb">Aligned direct page / E mode</text>
+<text x="50" y="205" font-size="22">12FF + 01 → 1200</text>
+<text x="536" y="171" font-size="15" fill="#9eb2cb">Absolute indexed / 24-bit</text>
+<text x="536" y="205" font-size="22">01FFFF + 01 → 020000</text>
+<g font-size="14" fill="#9eb2cb"><text x="34" y="285">Opcode paths</text><text x="345" y="285">Executions</text><text x="755" y="285">Mismatch</text></g>
+<g font-size="32" font-weight="bold"><text x="34" y="326">100</text><text x="345" y="326">438,208</text><text x="755" y="326" fill="#79e0bd">0</text></g>
+<rect x="32" y="350" width="936" height="54" rx="8" fill="#223548"/>
+<text x="50" y="384" font-size="15" fill="#79e0bd">14 actual RAM-byte writes • interrupt rollback regression passed</text>
+<text x="34" y="436" font-size="14" fill="#9eb2cb">1,888 ALUTs • 312 FFs • structural mapping only</text>
+</g></svg>
