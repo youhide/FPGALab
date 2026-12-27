@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="445" viewBox="0 0 1000 445">
+<rect width="1000" height="445" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="46" fill="#eef5fc" font-size="27" font-weight="bold">062 / Local bus-owner IPC</text>
+<text x="36" y="76" fill="#9cacc2" font-size="15">Rust guest · bounded Unix stream · single C++ owner · actual simulated hps_io</text>
+<rect x="36" y="110" width="260" height="82" rx="10" fill="#26384f"/><text x="166" y="143" text-anchor="middle" fill="#eef5fc" font-size="17">Rust guest</text><text x="166" y="169" text-anchor="middle" fill="#a3b4ca" font-size="14">v2 transaction request</text>
+<path d="M302 151h51" stroke="#9cacc2" stroke-width="4"/><rect x="360" y="110" width="280" height="82" rx="10" fill="#456b9b"/><text x="500" y="143" text-anchor="middle" fill="#fff" font-size="17">C++ single owner</text><text x="500" y="169" text-anchor="middle" fill="#d1def0" font-size="14">generation + always release</text>
+<path d="M646 151h51" stroke="#9cacc2" stroke-width="4"/><rect x="704" y="110" width="260" height="82" rx="10" fill="#164a43"/><text x="834" y="143" text-anchor="middle" fill="#91f3c4" font-size="17">actual hps_io RTL</text><text x="834" y="169" text-anchor="middle" fill="#c4e1d4" font-size="14">confirmed sequence-zero STEP</text>
+<rect x="36" y="234" width="290" height="100" rx="12" fill="#164a43"/><text x="181" y="278" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">94</text><text x="181" y="306" fill="#c4e1d4" font-size="15" text-anchor="middle">RTL sessions released</text>
+<rect x="355" y="234" width="290" height="100" rx="12" fill="#26384f"/><text x="500" y="278" fill="#e2e9f2" font-size="30" font-weight="bold" text-anchor="middle">374</text><text x="500" y="306" fill="#a3b4ca" font-size="15" text-anchor="middle">RTL word calls</text>
+<rect x="674" y="234" width="290" height="100" rx="12" fill="#512a33"/><text x="819" y="278" fill="#f5b0ac" font-size="24" font-weight="bold" text-anchor="middle">Reset invalidates</text><text x="819" y="306" fill="#f5b0ac" font-size="15" text-anchor="middle">even queued success</text>
+<text x="36" y="389" fill="#f1d58c" font-size="15">Pinned Main headers compile; full platform owner integration and hardware remain unqualified.</text>
+</g></svg>
