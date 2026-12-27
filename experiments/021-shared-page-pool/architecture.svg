@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img">
+<title>Fixed undo history banks versus pooled before-images</title>
+<rect width="1000" height="400" rx="16" fill="#101c2c"/>
+<g font-family="monospace" fill="#e6f0f7">
+<text x="30" y="40" font-size="22" font-weight="bold">021 / SHARED PAGE POOL</text><text x="30" y="65" font-size="13" fill="#90a8bc">Same live RAM · different history reservation · bounded capacity</text>
+<text x="32" y="105" font-size="17" font-weight="bold">FIXED BANKS / 80 KiB</text>
+<rect x="32" y="125" width="175" height="70" rx="8" fill="#152c3d" stroke="#75e4ed"/><text x="120" y="155" text-anchor="middle" font-size="15">LIVE</text><text x="120" y="177" text-anchor="middle" font-size="13">16 KiB</text>
+<g fill="#263044" stroke="#f3bc78"><rect x="221" y="125" width="175" height="70" rx="8"/><rect x="410" y="125" width="175" height="70" rx="8"/><rect x="599" y="125" width="175" height="70" rx="8"/><rect x="788" y="125" width="175" height="70" rx="8"/></g>
+<g font-size="13" text-anchor="middle"><text x="308" y="155">FRAME 0</text><text x="308" y="177">16 KiB</text><text x="497" y="155">FRAME 1</text><text x="497" y="177">16 KiB</text><text x="686" y="155">FRAME 2</text><text x="686" y="177">16 KiB</text><text x="875" y="155">FRAME 3</text><text x="875" y="177">16 KiB</text></g>
+<text x="32" y="240" font-size="17" font-weight="bold">SHARED POOL / 20 KiB</text>
+<rect x="32" y="260" width="175" height="70" rx="8" fill="#152c3d" stroke="#75e4ed"/><text x="120" y="290" text-anchor="middle" font-size="15">LIVE</text><text x="120" y="312" text-anchor="middle" font-size="13">16 KiB</text>
+<rect x="221" y="260" width="44" height="70" rx="7" fill="#f3bc78"/><text x="243" y="301" font-size="12" text-anchor="middle" fill="#101c2c">4K</text><path d="M275 295H330" stroke="#f3bc78" stroke-width="2"/><rect x="337" y="253" width="624" height="88" rx="10" fill="#263044" stroke="#f3bc78"/><text x="355" y="278" font-size="15" fill="#f3bc78">32 SHARED PAGE BEFORE-IMAGES</text><text x="355" y="302" font-size="13">Tag each entry by frame + logical page</text><text x="355" y="324" font-size="13">New page at full capacity → reject before live write</text>
+<text x="32" y="375" font-size="14" fill="#90a8bc">Tradeoff: smaller reserved storage, bounded sparse history and explicit capacity admission.</text>
+</g></svg>

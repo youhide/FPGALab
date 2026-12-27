@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 390" role="img">
+<title>Reserved word RAM and Cyclone V mapped memory cells</title>
+<rect width="940" height="390" rx="16" fill="#101c2c"/>
+<g font-family="monospace" fill="#e6f0f7">
+<text x="28" y="39" font-size="22" font-weight="bold">RESERVED RAM / MAPPED M10K</text>
+<text x="28" y="65" font-size="13" fill="#90a8bc">Logical geometry and Yosys resource counts (not device fitting)</text>
+<text x="28" y="113" font-size="16">Reserved word RAM</text>
+<rect x="260" y="95" width="560" height="24" rx="4" fill="#75e4ed"/><text x="831" y="113" font-size="15">80 KiB</text>
+<rect x="260" y="130" width="140" height="24" rx="4" fill="#f3bc78"/><text x="411" y="148" font-size="15">20 KiB</text>
+<text x="28" y="212" font-size="16">Mapped M10K cells</text>
+<rect x="260" y="194" width="560" height="24" rx="4" fill="#75e4ed"/><text x="831" y="212" font-size="15">80</text>
+<rect x="260" y="229" width="147" height="24" rx="4" fill="#f3bc78"/><text x="418" y="247" font-size="15">21</text>
+<rect x="28" y="290" width="20" height="15" fill="#75e4ed"/><text x="58" y="303" font-size="14">Fixed reservation</text>
+<rect x="260" y="290" width="20" height="15" fill="#f3bc78"/><text x="290" y="303" font-size="14">Shared pool</text>
+<text x="28" y="348" font-size="15" fill="#f3bc78">75% less reserved word RAM · 73.75% fewer mapped M10K primitives</text>
+<text x="28" y="373" font-size="12" fill="#90a8bc">New pool sacrifices guaranteed dense-history capacity; metadata also uses one M10K.</text>
+</g></svg>
