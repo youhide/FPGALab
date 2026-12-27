@@ -1,0 +1,80 @@
+[
+  {
+    "max_checkpoint_skew_ms": 52.9,
+    "network": {
+      "attempted": 564,
+      "delivered": 562,
+      "dropped": 98,
+      "duplicated": 100,
+      "reordered": 370
+    },
+    "peers": [
+      {
+        "corrections": 21,
+        "duplicate": 228,
+        "invalid": 1,
+        "peak_pages": 6,
+        "peak_window": 3,
+        "predicted": 27,
+        "ram_words": 32768,
+        "received": 32,
+        "replayed": 37,
+        "sent": 305,
+        "stalls": 119
+      },
+      {
+        "corrections": 20,
+        "duplicate": 258,
+        "invalid": 1,
+        "peak_pages": 7,
+        "peak_window": 4,
+        "predicted": 25,
+        "ram_words": 32768,
+        "received": 32,
+        "replayed": 34,
+        "sent": 260,
+        "stalls": 9
+      }
+    ],
+    "seed": 90
+  },
+  {
+    "max_checkpoint_skew_ms": 66.1,
+    "network": {
+      "attempted": 579,
+      "delivered": 571,
+      "dropped": 97,
+      "duplicated": 93,
+      "reordered": 389
+    },
+    "peers": [
+      {
+        "corrections": 20,
+        "duplicate": 211,
+        "invalid": 1,
+        "peak_pages": 6,
+        "peak_window": 4,
+        "predicted": 25,
+        "ram_words": 32768,
+        "received": 32,
+        "replayed": 33,
+        "sent": 333,
+        "stalls": 139
+      },
+      {
+        "corrections": 20,
+        "duplicate": 282,
+        "invalid": 1,
+        "peak_pages": 6,
+        "peak_window": 3,
+        "predicted": 25,
+        "ram_words": 32768,
+        "received": 32,
+        "replayed": 36,
+        "sent": 247,
+        "stalls": 6
+      }
+    ],
+    "seed": 190
+  }
+]

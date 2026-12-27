@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="t d">
+<title id="t">Independent 65C816 consoles over impaired UDP</title>
+<desc id="d">81 corrections, 140 historical frames, 131072 RAM words checked across two UDP runs. Both peers converge with a four-frame bound.</desc>
+<rect width="1000" height="460" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="32" y="43" font-size="16" fill="#79e0bd">FPGALAB / STUDY 090 / MEMORY ALU NETPLAY</text>
+<text x="32" y="83" font-size="29" font-weight="bold">Real CPU memory operations over UDP</text>
+<text x="32" y="116" font-size="15" fill="#9eb2cb">Two independent RTL processes • delayed inputs • bounded replay</text>
+<rect x="32" y="142" width="276" height="96" rx="10" fill="#223548"/>
+<rect x="362" y="142" width="276" height="96" rx="10" fill="#223548"/>
+<rect x="692" y="142" width="276" height="96" rx="10" fill="#223548"/>
+<path d="M310 178h49m-8-7 8 7-8 7M359 204h-49m8-7-8 7 8 7M640 178h49m-8-7 8 7-8 7M689 204h-49m8-7-8 7 8 7" fill="none" stroke="#79e0bd" stroke-width="2"/>
+<text x="50" y="171" font-size="14" fill="#9eb2cb">RTL console A</text><text x="50" y="208" font-size="21">CPU + RAM</text>
+<text x="380" y="171" font-size="14" fill="#9eb2cb">Loopback UDP</text><text x="380" y="208" font-size="21">Input + ACK</text>
+<text x="710" y="171" font-size="14" fill="#9eb2cb">RTL console B</text><text x="710" y="208" font-size="21">CPU + RAM</text>
+<g font-size="14" fill="#9eb2cb"><text x="34" y="278">Late corrections</text><text x="350" y="278">RAM words compared</text><text x="755" y="278">Mismatch</text></g>
+<g font-size="32" font-weight="bold"><text x="34" y="320">81</text><text x="350" y="320">131,072</text><text x="755" y="320" fill="#79e0bd">0</text></g>
+<rect x="32" y="347" width="936" height="57" rx="8" fill="#223548"/>
+<text x="50" y="381" font-size="16" fill="#79e0bd">195 dropped • 193 duplicated • 759 reordered • max 4 frames</text>
+<text x="34" y="436" font-size="14" fill="#9eb2cb">Two measured UDP sessions • loopback only • physical validation pending</text>
+</g></svg>
