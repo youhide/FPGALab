@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470">
+<rect width="1000" height="470" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="46" fill="#eef5fc" font-size="27" font-weight="bold">052 / Authenticated console netplay</text>
+<text x="36" y="76" fill="#9cacc2" font-size="15">Live RTL peers · real UDP · forged tags and stale epochs</text>
+<text x="36" y="125" fill="#eef5fc" font-size="17">Normal</text><rect x="255" y="103" width="275" height="35" rx="5" fill="#aa4356"/><text x="540" y="126" fill="#f5b0ac" font-size="16">567 rejected</text><text x="960" y="126" text-anchor="end" fill="#91f3c4" font-size="16">12 exact checkpoints</text>
+<text x="36" y="191" fill="#eef5fc" font-size="17">Recovery</text><rect x="255" y="169" width="386" height="35" rx="5" fill="#aa4356"/><text x="650" y="192" fill="#f5b0ac" font-size="16">796 rejected</text><text x="960" y="192" text-anchor="end" fill="#91f3c4" font-size="16">12 exact checkpoints</text>
+<text x="36" y="257" fill="#eef5fc" font-size="17">Permanent outage</text><rect x="255" y="235" width="616" height="35" rx="5" fill="#aa4356"/><text x="861" y="258" text-anchor="end" fill="#ffffff" font-size="16">1,272 rejected</text>
+<rect x="36" y="293" width="928" height="84" rx="10" fill="#26384f"/>
+<text x="55" y="324" fill="#eef5fc" font-size="18" font-weight="bold">Permanent loss: authenticated liveness expires</text>
+<text x="55" y="353" fill="#f1d58c" font-size="16">1,100 forged/stale datagrams injected during blackout · abort after ~3 seconds</text>
+<text x="36" y="429" fill="#91f3c4" font-size="16" font-weight="bold">28 exact checkpoints · 537,600 pixels · 17,152 PCM samples · bounded 4-frame window</text>
+</g></svg>
