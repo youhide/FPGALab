@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="t d">
+<title id="t">Autonomous interrupt diagnostic and modeled timing</title>
+<desc id="d">Two reset runs, 73 commands per run, 31 IRQ and 32 NMI acceptances including replay; 56.21 MHz final model against 50 MHz target.</desc>
+<rect width="1000" height="460" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="32" y="43" font-size="16" fill="#79e0bd">FPGALAB / STUDY 083 / INTERRUPT FIT</text>
+<text x="32" y="83" font-size="29" font-weight="bold">Autonomous interrupt rollback</text>
+<text x="32" y="116" font-size="15" fill="#9eb2cb">Cyclone V • real stack writes • independent oracle</text>
+<rect x="32" y="142" width="936" height="100" rx="10" fill="#223548"/>
+<text x="50" y="173" font-size="14" fill="#9eb2cb">Final modeled frequency / 50 MHz target (scale: 0–90 MHz)</text>
+<rect x="50" y="190" width="882" height="25" rx="5" fill="#182734"/>
+<rect x="50" y="190" width="550.86" height="25" rx="5" fill="#79e0bd"/>
+<path d="M540 182v42" stroke="#f2bc82" stroke-width="3"/>
+<text x="619" y="209" font-size="19" fill="#79e0bd">56.21 MHz</text>
+<g font-size="14" fill="#9eb2cb">
+<text x="34" y="278">Commands per run</text><text x="360" y="278">IRQ / NMI accepted</text><text x="720" y="278">Reset runs</text></g>
+<g font-size="32" font-weight="bold">
+<text x="34" y="318">73</text><text x="360" y="318">31 / 32</text><text x="720" y="318">2</text></g>
+<rect x="32" y="346" width="936" height="57" rx="8" fill="#223548"/>
+<text x="50" y="381" font-size="16" fill="#79e0bd">65 committed • 8 refused • bad oracle rejected</text>
+<text x="34" y="436" font-size="14" fill="#9eb2cb">4,352 COMB • 1,855 FF • 17 M10K • no physical qualification</text>
+</g></svg>
