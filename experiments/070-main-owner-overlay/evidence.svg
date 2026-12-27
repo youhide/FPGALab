@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-label="Pinned Main MiSTer source overlay validation">
+ <rect width="1000" height="440" rx="22" fill="#101b2c"/>
+ <g font-family="system-ui, sans-serif" fill="#e7f0fc">
+ <text x="42" y="54" font-size="28" font-weight="700">070 / Pinned application source overlay</text>
+ <text x="42" y="82" font-size="15" fill="#9baec8">Official ARM GCC 10.2.1 · Linux cross-link evidence</text>
+ <g stroke="#405674" stroke-width="2" fill="#192b42">
+ <rect x="42" y="119" width="260" height="106" rx="12"/>
+ <rect x="370" y="119" width="260" height="106" rx="12"/>
+ <rect x="698" y="119" width="260" height="106" rx="12"/>
+ </g>
+ <g font-size="20" font-weight="600">
+ <text x="62" y="151">7 pinned anchors</text>
+ <text x="390" y="151">188 objects</text>
+ <text x="718" y="151">ARM EABI5</text>
+ </g>
+ <g font-size="15" fill="#a4b6ce">
+ <text x="62" y="182">Original source unchanged</text><text x="62" y="203">Existing output refused</text>
+ <text x="390" y="182">Opt-in application linked</text><text x="390" y="203">Separate launcher linked</text>
+ <text x="718" y="182">Default + opt-in builds</text><text x="718" y="203">No installation or execution</text>
+ </g>
+ <path d="M302 172 H365 M630 172 H693" stroke="#55c5c8" stroke-width="3" stroke-linecap="round"/>
+ <path d="M355 163 L367 172 L355 181 M683 163 L695 172 L683 181" fill="none" stroke="#55c5c8" stroke-width="3"/>
+ <rect x="42" y="254" width="916" height="80" rx="12" fill="#143544" stroke="#37a6a6"/>
+ <text x="62" y="284" font-size="20" font-weight="600" fill="#80ded6">1,000 inactive polls · zero platform calls</text>
+ <text x="62" y="310" font-size="15">Foreign-thread activation rejected · stale writes fenced · stalled ACK bounded to 256 reads</text>
+ <rect x="42" y="360" width="916" height="48" rx="10" fill="#332b24" stroke="#c08b4e"/>
+ <text x="62" y="390" font-size="16" fill="#f8c583">Offline only — actual serialized ownership, activation policy and hardware qualification are open.</text>
+ </g>
+</svg>
