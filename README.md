@@ -60,6 +60,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 048 | [Serialized UIO Session](experiments/048-serialized-uio) | Exclusive begin/word/end with fail-closed cleanup | 2,236 sessions released, exact state · [study results](experiments/048-serialized-uio/RESULTS.md) |
 | 049 | [ARMv7 MiSTer Host](experiments/049-arm-mister-host) | Cross-built paced and serialized host under Cortex-A9 | 13 ARM tests and two actual hps_io integrations passed · [study results](experiments/049-arm-mister-host/RESULTS.md) |
 | 050 | [Offline Qualification Gate](experiments/050-offline-qualification) | Evidence consistency and pinned framework coverage audit | 13 vendor identifiers not exposed; hardware unqualified · [study results](experiments/050-offline-qualification/RESULTS.md) |
+| 051 | [Authenticated Session](experiments/051-authenticated-session) | HMAC-SHA256 input admission and epoch binding | 8 tests, 480 loopback UDP datagrams · [study results](experiments/051-authenticated-session/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -370,6 +371,14 @@ Both the paced and serialized host implementations execute as ARMv7 machine code
 
 The pinned framework and open backend coverage audit distinguishes offline modeled results from physical readiness. Thirteen vendor identifiers and electrical settings remain unqualified; programming is not authorized. [Read the study](experiments/050-offline-qualification/RESULTS.md).
 
+### 051 · Authenticated Session
+
+<img src="experiments/051-authenticated-session/evidence.svg" width="100%" alt="Authenticated input admission measured evidence" />
+
+The Rust network boundary rejects corrupted, reflected or stale-epoch
+envelopes before input admission. The loopback fixture confirmed 96 frames
+and rejected 288 malformed datagrams. [Read the study](experiments/051-authenticated-session/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -378,7 +387,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, two-host raw-GP netplay, complete GP netplay outage recovery, shared-clock scaled video, core extension framing, fractional PCM pacing, real core-facing extension simulation, Rust host framing, paced status polling, serialized sessions, and evidence auditing. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027–034, 036, 041 and 042 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiments 039, 040 and 049 have optional ARM cross-target/QEMU execution entry points. Study 050 offers an optional pinned-framework/backend coverage audit. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, two-host raw-GP netplay, complete GP netplay outage recovery, shared-clock scaled video, core extension framing, fractional PCM pacing, real core-facing extension simulation, Rust host framing, paced status polling, serialized sessions, evidence auditing and authenticated input admission. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027–034, 036, 041 and 042 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiments 039, 040 and 049 have optional ARM cross-target/QEMU execution entry points. Study 050 offers an optional pinned-framework/backend coverage audit. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required for execution; study 051 initially downloads its locked cryptographic dependencies.
 
 ## Lab principles
 
@@ -403,7 +412,7 @@ any of the offline results.
 
 - Establish a full qualified board-framework build with official vendor tooling or a verified complete open-flow implementation.
 - Implement the actual platform bus-owner integration with exclusive session boundaries, coordinated reset and physical CDC/clock constraints.
-- Integrate authenticated input transport and explicit peer/session identity for untrusted networks.
+- Integrate the authenticated input envelope into the two-console network path and secure session-key provisioning.
 - Extend portable instruction and peripheral coverage; verify multi-writer/DMA behavior before targeting a complete commercial console.
 
 Each experiment owns its README, source, result evidence and applicable

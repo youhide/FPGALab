@@ -1,0 +1,10 @@
+[package]
+name = "authenticated-session"
+version = "0.1.0"
+edition = "2021"
+publish = false
+[dependencies]
+rust-netplay = { path = "../019-rust-netplay" }
+session-agreement = { path = "../026-session-agreement" }
+hmac = "=0.12.1"
+sha2 = "=0.10.9"
