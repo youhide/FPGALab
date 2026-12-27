@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460">
+<rect width="1000" height="460" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-size="27" font-weight="bold">041 / Shared-clock scanout</text>
+<text x="36" y="73" fill="#9cacc2" font-size="15">Single 50 MHz domain · nominal 25 MHz pixel enable · 4× integer scaling</text>
+<rect x="36" y="100" width="260" height="75" rx="10" fill="#26384f"/><text x="166" y="129" fill="#e2e9f2" text-anchor="middle" font-size="18">160×120 source</text><text x="166" y="153" fill="#a3b4ca" text-anchor="middle" font-size="14">Confirmed double buffer</text>
+<path d="M296 137h55" stroke="#a3b4ca" stroke-width="3"/><rect x="354" y="100" width="292" height="75" rx="10" fill="#164a43"/><text x="500" y="129" fill="#91f3c4" text-anchor="middle" font-size="18">Registered RAM read</text><text x="500" y="153" fill="#c4e1d4" text-anchor="middle" font-size="14">40 M10K / no MLAB</text>
+<path d="M646 137h55" stroke="#a3b4ca" stroke-width="3"/><rect x="704" y="100" width="260" height="75" rx="10" fill="#26384f"/><text x="834" y="129" fill="#e2e9f2" text-anchor="middle" font-size="18">640×480 output</text><text x="834" y="153" fill="#a3b4ca" text-anchor="middle" font-size="14">Aligned H/V sync</text>
+<rect x="36" y="220" width="290" height="100" rx="12" fill="#164a43"/><text x="181" y="266" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">614,400</text><text x="181" y="296" fill="#c4e1d4" font-size="15" text-anchor="middle">exact active pixels</text>
+<rect x="355" y="220" width="290" height="100" rx="12" fill="#164a43"/><text x="500" y="266" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">40 M10K</text><text x="500" y="296" fill="#c4e1d4" font-size="15" text-anchor="middle">instead of 9,600 MLABs</text>
+<rect x="674" y="220" width="290" height="100" rx="12" fill="#164a43"/><text x="819" y="266" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">86.28 MHz</text><text x="819" y="296" fill="#c4e1d4" font-size="15" text-anchor="middle">final model / exit 0</text>
+<text x="36" y="369" fill="#e2e9f2" font-size="16">Two complete rasters verified; 777 aborted pixels never displayed.</text>
+<text x="36" y="403" fill="#f1d58c" font-size="15">Standalone model only: no physical clock, transmitter or I/O qualification.</text>
+</g></svg>

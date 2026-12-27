@@ -1,0 +1,28 @@
+set_location_assignment PIN_V11 -to clock
+set_location_assignment PIN_AH17 -to reset_n
+set_location_assignment PIN_Y24 -to select[0]
+set_location_assignment PIN_W24 -to select[1]
+set_location_assignment PIN_W21 -to select[2]
+set_location_assignment PIN_W20 -to select[3]
+set_location_assignment PIN_W15 -to led[0]
+set_location_assignment PIN_AA24 -to led[1]
+set_location_assignment PIN_V16 -to led[2]
+set_location_assignment PIN_V15 -to led[3]
+set_location_assignment PIN_AF26 -to led[4]
+set_location_assignment PIN_AE26 -to led[5]
+set_location_assignment PIN_Y16 -to led[6]
+set_location_assignment PIN_AA23 -to led[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clock
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to reset_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to select[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to select[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to select[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to select[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[7]

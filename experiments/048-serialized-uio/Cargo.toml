@@ -1,0 +1,10 @@
+[package]
+name = "serialized-uio"
+version = "0.1.0"
+edition = "2021"
+publish = false
+[dependencies]
+rust-mailbox-driver = { path = "../018-rust-mailbox-driver" }
+rust-gp-driver = { path = "../037-rust-gp-driver" }
+rust-mister-port = { path = "../046-rust-mister-port" }
+paced-mailbox = { path = "../047-paced-mailbox" }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="385" viewBox="0 0 1000 385">
+<rect width="1000" height="385" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-size="27" font-weight="bold">043 / MiSTer core extension framing</text>
+<text x="36" y="74" fill="#9cacc2" font-size="15">Original protocol on the pinned public EXT_BUS interface</text>
+<rect x="36" y="100" width="280" height="72" rx="10" fill="#26384f"/><text x="176" y="129" fill="#e2e9f2" text-anchor="middle" font-size="18">16-bit extension words</text><text x="176" y="152" fill="#a3b4ca" text-anchor="middle" font-size="14">Recognized prefix only</text>
+<path d="M316 136h38" stroke="#a3b4ca" stroke-width="3"/><rect x="358" y="100" width="284" height="72" rx="10" fill="#164a43"/><text x="500" y="129" fill="#91f3c4" text-anchor="middle" font-size="18">Frame / stage / claim</text><text x="500" y="152" fill="#c4e1d4" text-anchor="middle" font-size="14">Partial writes discarded</text>
+<path d="M642 136h38" stroke="#a3b4ca" stroke-width="3"/><rect x="684" y="100" width="280" height="72" rx="10" fill="#26384f"/><text x="824" y="129" fill="#e2e9f2" text-anchor="middle" font-size="18">32-bit GP transport</text><text x="824" y="152" fill="#a3b4ca" text-anchor="middle" font-size="14">Data before toggle</text>
+<rect x="36" y="210" width="450" height="95" rx="12" fill="#164a43"/><text x="261" y="255" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">256</text><text x="261" y="283" fill="#c4e1d4" font-size="15" text-anchor="middle">exact GP publications</text>
+<rect x="514" y="210" width="450" height="95" rx="12" fill="#164a43"/><text x="739" y="255" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">256</text><text x="739" y="283" fill="#c4e1d4" font-size="15" text-anchor="middle">duplicate publications suppressed</text>
+<text x="36" y="347" fill="#f1d58c" font-size="15">Ordinary and file transactions remain unclaimed. No hardware touched.</text>
+</g></svg>

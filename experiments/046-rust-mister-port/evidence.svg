@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440">
+<rect width="1000" height="440" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-size="27" font-weight="bold">046 / Rust MiSTer extension port</text>
+<text x="36" y="73" fill="#9cacc2" font-size="15">Original Rust codec · real upstream hps_io simulated · exact corrected state</text>
+<rect x="36" y="100" width="255" height="76" rx="10" fill="#26384f"/><text x="163" y="130" fill="#e2e9f2" text-anchor="middle" font-size="18">Rust GP driver</text><text x="163" y="153" fill="#a3b4ca" text-anchor="middle" font-size="14">Existing mailbox sequence</text>
+<path d="M291 138h50" stroke="#a3b4ca" stroke-width="3"/><rect x="345" y="100" width="310" height="76" rx="10" fill="#164a43"/><text x="500" y="130" fill="#91f3c4" text-anchor="middle" font-size="18">16-bit extension codec</text><text x="500" y="153" fill="#c4e1d4" text-anchor="middle" font-size="14">Identity / publish / observe</text>
+<path d="M655 138h50" stroke="#a3b4ca" stroke-width="3"/><rect x="709" y="100" width="255" height="76" rx="10" fill="#26384f"/><text x="836" y="130" fill="#e2e9f2" text-anchor="middle" font-size="18">Actual hps_io RTL</text><text x="836" y="153" fill="#a3b4ca" text-anchor="middle" font-size="14">Simulated core interface</text>
+<rect x="36" y="215" width="290" height="100" rx="12" fill="#164a43"/><text x="181" y="261" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">12</text><text x="181" y="291" fill="#c4e1d4" font-size="15" text-anchor="middle">real mailbox commands</text>
+<rect x="355" y="215" width="290" height="100" rx="12" fill="#164a43"/><text x="500" y="261" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">3,241</text><text x="500" y="291" fill="#c4e1d4" font-size="15" text-anchor="middle">uncertain receipts recovered</text>
+<rect x="674" y="215" width="290" height="100" rx="12" fill="#26384f"/><text x="819" y="261" fill="#f1d58c" font-size="30" font-weight="bold" text-anchor="middle">55,113</text><text x="819" y="291" fill="#dce8f3" font-size="15" text-anchor="middle">UIO frames (baseline)</text>
+<text x="36" y="363" fill="#91f3c4" font-size="16">Exact corrected checkpoint; five Rust unit tests passed.</text>
+<text x="36" y="398" fill="#f1d58c" font-size="15">Excess status polling identified; physical UIO implementation remains unopened.</text>
+</g></svg>

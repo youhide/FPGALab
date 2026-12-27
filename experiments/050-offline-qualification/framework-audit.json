@@ -1,0 +1,42 @@
+{
+  "backend_revision": "62e659ed6748e9f60b2a4aa25dd4fe79a9605881",
+  "checked_template_files": 78,
+  "framework_vendor_identifiers": [
+    "altera_pll",
+    "altera_pll_reconfig",
+    "cyclonev_hps_interface_boot_from_fpga",
+    "cyclonev_hps_interface_clocks_resets",
+    "cyclonev_hps_interface_dbg_apb",
+    "cyclonev_hps_interface_fpga2hps",
+    "cyclonev_hps_interface_fpga2sdram",
+    "cyclonev_hps_interface_hps2fpga",
+    "cyclonev_hps_interface_interrupts",
+    "cyclonev_hps_interface_mpu_general_purpose",
+    "cyclonev_hps_interface_peripheral_i2c",
+    "cyclonev_hps_interface_peripheral_spi_master",
+    "cyclonev_hps_interface_peripheral_uart",
+    "cyclonev_hps_interface_tpiu_trace"
+  ],
+  "full_framework_qualified": false,
+  "identifiers_exposed_by_backend": [
+    "cyclonev_hps_interface_mpu_general_purpose"
+  ],
+  "identifiers_not_exposed_by_backend": [
+    "altera_pll",
+    "altera_pll_reconfig",
+    "cyclonev_hps_interface_boot_from_fpga",
+    "cyclonev_hps_interface_clocks_resets",
+    "cyclonev_hps_interface_dbg_apb",
+    "cyclonev_hps_interface_fpga2hps",
+    "cyclonev_hps_interface_fpga2sdram",
+    "cyclonev_hps_interface_hps2fpga",
+    "cyclonev_hps_interface_interrupts",
+    "cyclonev_hps_interface_peripheral_i2c",
+    "cyclonev_hps_interface_peripheral_spi_master",
+    "cyclonev_hps_interface_peripheral_uart",
+    "cyclonev_hps_interface_tpiu_trace"
+  ],
+  "io_standard_configuration_incomplete": true,
+  "programming_allowed": false,
+  "template_revision": "d6324f239f43d3b357ddcd82326e10533e32af6e"
+}

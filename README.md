@@ -50,6 +50,16 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 038 | [Rust GP Netplay](experiments/038-rust-gp-netplay) | Two Rust-owned GP codecs over live UDP and simulated consoles | 12 exact checkpoints under three fault surfaces · [study results](experiments/038-rust-gp-netplay/RESULTS.md) |
 | 039 | [ARMv7 Linux Execution](experiments/039-armv7-linux) | Official ARM cross-target build and QEMU Cortex-A9 execution | Seven ARM tests plus single/dual RTL host verification passed · [study results](experiments/039-armv7-linux/RESULTS.md) |
 | 040 | [GP Outage Recovery](experiments/040-gp-outage-recovery) | Complete blackouts through native and ARM GP netplay stacks | Temporary recovery and bounded permanent-loss abort verified · [study results](experiments/040-gp-outage-recovery/RESULTS.md) |
+| 041 | [Shared-clock Scanout](experiments/041-shared-clock-scanout) | 4× registered block-RAM scanout | 614,400 exact pixels; 86.28 MHz offline route · [study results](experiments/041-shared-clock-scanout/RESULTS.md) |
+| 042 | [HPS Scaled Console](experiments/042-hps-scaled-console) | Integrated HPS mailbox and single-clock scanout | 54.26 MHz model, byte-identical repeat · [study results](experiments/042-hps-scaled-console/RESULTS.md) |
+| 043 | [MiSTer Extension Framing](experiments/043-mister-extension) | Core-specific framed EXT_BUS commands | 256 publications and duplicate suppression verified · [study results](experiments/043-mister-extension/RESULTS.md) |
+| 044 | [Fractional PCM Pacing](experiments/044-audio-pacer) | Single-clock 48 kHz nominal sample enable | 1,000,000 exact clock checks · [study results](experiments/044-audio-pacer/RESULTS.md) |
+| 045 | [MiSTer Core-facing Adapter](experiments/045-mister-core-adapter) | Pinned emu header and actual hps_io, video and paced audio | Four wrapper simulations passed; full framework fitting pending · [study results](experiments/045-mister-core-adapter/RESULTS.md) |
+| 046 | [Rust MiSTer Extension Port](experiments/046-rust-mister-port) | Host codec implementing exact 16-bit extension frames | Five Rust checks and actual hps_io command path passed · [study results](experiments/046-rust-mister-port/RESULTS.md) |
+| 047 | [Adaptive Mailbox Polling](experiments/047-paced-mailbox) | Bounded busy-status waiting | 95.8% fewer UIO frames; exact state · [study results](experiments/047-paced-mailbox/RESULTS.md) |
+| 048 | [Serialized UIO Session](experiments/048-serialized-uio) | Exclusive begin/word/end with fail-closed cleanup | 2,236 sessions released, exact state · [study results](experiments/048-serialized-uio/RESULTS.md) |
+| 049 | [ARMv7 MiSTer Host](experiments/049-arm-mister-host) | Cross-built paced and serialized host under Cortex-A9 | 13 ARM tests and two actual hps_io integrations passed · [study results](experiments/049-arm-mister-host/RESULTS.md) |
+| 050 | [Offline Qualification Gate](experiments/050-offline-qualification) | Evidence consistency and pinned framework coverage audit | 13 vendor identifiers not exposed; hardware unqualified · [study results](experiments/050-offline-qualification/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -300,6 +310,66 @@ Official Rust ARMv7 targets compiled the codec and network harness, and static A
 
 Native Linux and emulated Cortex-A9 Rust GP peers recovered after complete temporary network loss and terminated on persistent loss without advancing beyond the configured speculation bounds. [Read the outage study](experiments/040-gp-outage-recovery/RESULTS.md).
 
+### 041 · Shared-clock Scanout
+
+<img src="experiments/041-shared-clock-scanout/evidence.svg" width="100%" alt="Shared-clock Scanout measured evidence" />
+
+The registered-read scanout reduces the mapped memory from 9,600 MLABs to 40 M10K blocks and produces a nominal 640×480 raster in a single clock. Exact scaling and sync passed; the standalone timing model reached 86.28 MHz. [Read the study](experiments/041-shared-clock-scanout/RESULTS.md).
+
+### 042 · HPS Scaled Console
+
+<img src="experiments/042-hps-scaled-console/confirmed.svg" width="100%" alt="HPS Scaled Console measured evidence" />
+
+The real HPS mailbox console uses the shared-clock scanout with the same 57 M10K blocks. Its 54.26 MHz accepted placement reproduced byte-for-byte. [Read the study](experiments/042-hps-scaled-console/RESULTS.md).
+
+### 043 · MiSTer Extension Framing
+
+<img src="experiments/043-mister-extension/evidence.svg" width="100%" alt="MiSTer Extension Framing measured evidence" />
+
+The original core-specific 16-bit extension protocol claims only its own prefix, stages GP publications and rejects partial/conflicting sequences. Standard and file transactions remain unclaimed. [Read the study](experiments/043-mister-extension/RESULTS.md).
+
+### 044 · Fractional PCM Pacing
+
+<img src="experiments/044-audio-pacer/evidence.svg" width="100%" alt="Fractional PCM Pacing measured evidence" />
+
+An exact fractional sample enable produces nominal 48 kHz from 50 MHz without a generated clock, consuming confirmed PCM or explicit silence. [Read the study](experiments/044-audio-pacer/RESULTS.md).
+
+### 045 · MiSTer Core-facing Adapter
+
+<img src="experiments/045-mister-core-adapter/evidence.svg" width="100%" alt="MiSTer Core-facing Adapter measured evidence" />
+
+The original console is prepared against the pinned official MiSTer template and verifies the real upstream hps_io RTL in default and optional configurations. Complete vendor fitting remains pending. [Read the study](experiments/045-mister-core-adapter/RESULTS.md).
+
+### 046 · Rust MiSTer Extension Port
+
+<img src="experiments/046-rust-mister-port/evidence.svg" width="100%" alt="Rust MiSTer Extension Port measured evidence" />
+
+The Rust codec drives the actual pinned hps_io extension through raw 16-bit words and recovers uncertain receipts, preserving the existing mailbox driver. [Read the study](experiments/046-rust-mister-port/RESULTS.md).
+
+### 047 · Adaptive Mailbox Polling
+
+<img src="experiments/047-paced-mailbox/evidence.svg" width="100%" alt="Adaptive Mailbox Polling measured evidence" />
+
+Growing busy-status waits from 2 to 128 µs reduced the measured UIO traffic from 55,113 to 2,296 frames without changing writes or corrected state. [Read the study](experiments/047-paced-mailbox/RESULTS.md).
+
+### 048 · Serialized UIO Session
+
+<img src="experiments/048-serialized-uio/evidence.svg" width="100%" alt="Serialized UIO Session measured evidence" />
+
+Every acquired extension session is released even on transfer error; a failed release or ambiguous ownership poisons the transport. [Read the study](experiments/048-serialized-uio/RESULTS.md).
+
+### 049 · ARMv7 MiSTer Host
+
+<img src="experiments/049-arm-mister-host/evidence.svg" width="100%" alt="ARMv7 MiSTer Host measured evidence" />
+
+Both the paced and serialized host implementations execute as ARMv7 machine code under Cortex-A9 emulation and reproduce native command results. [Read the study](experiments/049-arm-mister-host/RESULTS.md).
+
+### 050 · Offline Qualification Gate
+
+<img src="experiments/050-offline-qualification/evidence.svg" width="100%" alt="Offline Qualification Gate measured evidence" />
+
+The pinned framework and open backend coverage audit distinguishes offline modeled results from physical readiness. Thirteen vendor identifiers and electrical settings remain unqualified; programming is not authorized. [Read the study](experiments/050-offline-qualification/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -308,7 +378,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, two-host raw-GP netplay, and complete GP netplay outage recovery. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027–034 and 036 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiments 039 and 040 have optional ARM cross-target/QEMU execution entry points. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, two-host raw-GP netplay, complete GP netplay outage recovery, shared-clock scaled video, core extension framing, fractional PCM pacing, real core-facing extension simulation, Rust host framing, paced status polling, serialized sessions, and evidence auditing. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027–034, 036, 041 and 042 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiments 039, 040 and 049 have optional ARM cross-target/QEMU execution entry points. Study 050 offers an optional pinned-framework/backend coverage audit. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
@@ -318,13 +388,23 @@ The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison,
 - Keep credentials, ROMs, personal data, and machine-specific files out of the repository.
 - Never advertise a device, timing target or feature as verified until it has actually been tested.
 
+## Before physical hardware
+
+The original console, HPS probe, shared-clock scanout, paced audio, public
+core-extension framing, Rust host codec and ARM emulation have verified
+offline evidence. See the [qualification audit](experiments/050-offline-qualification/RESULTS.md).
+The complete official MiSTer wrapper still requires a qualified build path:
+the current open backend does not expose all required HPS/PLL identifiers
+and has incomplete I/O standard configuration. The [prepared core project](experiments/045-mister-core-adapter/README.md)
+is not a deployable bitstream. No physical programming is authorized by
+any of the offline results.
+
 ## Next experiments
 
-- Assess the experimental open-flow coverage of MiSTer framework PLLs, HPS and electrical constraints before any first-board test.
-- Compile and fit the prepared [MiSTer evaluation project](experiments/025-mister-adapter/README.md) in Quartus, inspect timing, then execute the [first-board acceptance gate](experiments/023-board-selftest/FIRST_BOARD.md).
-- Bind the transactional Rust mailbox driver to a real ARM–FPGA transport, using one physical board and a software reference first.
-- Extend instruction and peripheral coverage, verify multi-writer/DMA behavior and build a continuous output path; measure resources and throughput before targeting a full console.
-- Integrate verified artifact identities and fresh nonces with the live RTL host; use an authenticated transport for untrusted networks.
-- Investigate portable core architectures, other FPGA boards, and hybrid browser/software peers separately.
+- Establish a full qualified board-framework build with official vendor tooling or a verified complete open-flow implementation.
+- Implement the actual platform bus-owner integration with exclusive session boundaries, coordinated reset and physical CDC/clock constraints.
+- Integrate authenticated input transport and explicit peer/session identity for untrusted networks.
+- Extend portable instruction and peripheral coverage; verify multi-writer/DMA behavior before targeting a complete commercial console.
 
-Each experiment owns its README, source, test entry point and results. New experiments live in their own numbered directory.
+Each experiment owns its README, source, result evidence and applicable
+reproduction commands. New experiments live in their own numbered directory.

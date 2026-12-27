@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390">
+<rect width="1000" height="390" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-size="27" font-weight="bold">044 / Fractional PCM pacing</text>
+<text x="36" y="73" fill="#9cacc2" font-size="15">50 MHz single domain → nominal 48 kHz signed PCM sample enable</text>
+<rect x="36" y="104" width="260" height="72" rx="10" fill="#26384f"/><text x="166" y="133" fill="#e2e9f2" text-anchor="middle" font-size="18">50 MHz source</text><text x="166" y="156" fill="#a3b4ca" text-anchor="middle" font-size="14">No generated clock</text>
+<path d="M296 140h55" stroke="#a3b4ca" stroke-width="3"/><rect x="354" y="104" width="292" height="72" rx="10" fill="#164a43"/><text x="500" y="133" fill="#91f3c4" text-anchor="middle" font-size="18">Fractional accumulator</text><text x="500" y="156" fill="#c4e1d4" text-anchor="middle" font-size="14">1,041 / 1,042 cycles</text>
+<path d="M646 140h55" stroke="#a3b4ca" stroke-width="3"/><rect x="704" y="104" width="260" height="72" rx="10" fill="#26384f"/><text x="834" y="133" fill="#e2e9f2" text-anchor="middle" font-size="18">PCM sample / silence</text><text x="834" y="156" fill="#a3b4ca" text-anchor="middle" font-size="14">Held until next enable</text>
+<rect x="36" y="220" width="290" height="100" rx="12" fill="#164a43"/><text x="181" y="265" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">1,000,000</text><text x="181" y="295" fill="#c4e1d4" font-size="15" text-anchor="middle">exact source-clock checks</text>
+<rect x="355" y="220" width="290" height="100" rx="12" fill="#164a43"/><text x="500" y="265" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">960</text><text x="500" y="295" fill="#c4e1d4" font-size="15" text-anchor="middle">sample enables</text>
+<rect x="674" y="220" width="290" height="100" rx="12" fill="#164a43"/><text x="819" y="265" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">411</text><text x="819" y="295" fill="#c4e1d4" font-size="15" text-anchor="middle">explicit silence ticks</text>
+<text x="36" y="363" fill="#f1d58c" font-size="15">No physical DAC or speaker qualification.</text>
+</g></svg>

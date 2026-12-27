@@ -1,0 +1,9 @@
+[package]
+name = "rust-mister-port"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+rust-gp-driver = { path = "../037-rust-gp-driver" }
+rust-mailbox-driver = { path = "../018-rust-mailbox-driver" }

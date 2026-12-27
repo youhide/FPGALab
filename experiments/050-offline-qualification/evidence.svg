@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470">
+<rect width="1000" height="470" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-size="27" font-weight="bold">050 / Offline qualification gate</text>
+<text x="36" y="73" fill="#9cacc2" font-size="15">Verified source inventory · explicit distinction between modeled and physical readiness</text>
+<rect x="36" y="100" width="290" height="98" rx="12" fill="#164a43"/><text x="181" y="145" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">78</text><text x="181" y="175" fill="#c4e1d4" font-size="15" text-anchor="middle">pinned framework files</text>
+<rect x="355" y="100" width="290" height="98" rx="12" fill="#26384f"/><text x="500" y="145" fill="#e2e9f2" font-size="30" font-weight="bold" text-anchor="middle">14</text><text x="500" y="175" fill="#a3b4ca" font-size="15" text-anchor="middle">framework vendor identifiers</text>
+<rect x="674" y="100" width="290" height="98" rx="12" fill="#512a33"/><text x="819" y="145" fill="#f5b0ac" font-size="30" font-weight="bold" text-anchor="middle">13</text><text x="819" y="175" fill="#f5b0ac" font-size="15" text-anchor="middle">not exposed by backend list</text>
+<text x="36" y="242" fill="#eef5fc" font-size="20" font-weight="bold">Readiness</text>
+<rect x="36" y="264" width="450" height="52" rx="8" fill="#164a43"/><text x="261" y="297" text-anchor="middle" fill="#91f3c4" font-size="16">Linux / ARM / actual HPS RTL evidence</text>
+<rect x="514" y="264" width="450" height="52" rx="8" fill="#493c34"/><text x="739" y="297" text-anchor="middle" fill="#f1d58c" font-size="16">Open synchronous timing model only</text>
+<rect x="36" y="330" width="450" height="52" rx="8" fill="#512a33"/><text x="261" y="363" text-anchor="middle" fill="#f5b0ac" font-size="16">Full framework fit / I/O unresolved</text>
+<rect x="514" y="330" width="450" height="52" rx="8" fill="#512a33"/><text x="739" y="363" text-anchor="middle" fill="#f5b0ac" font-size="16">Hardware programming not authorized</text>
+<text x="36" y="430" fill="#f1d58c" font-weight="bold" font-size="16">Offline tests cannot substitute for electrical or physical-device signoff.</text>
+</g></svg>

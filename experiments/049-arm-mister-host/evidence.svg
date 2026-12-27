@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440">
+<rect width="1000" height="440" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-size="27" font-weight="bold">049 / ARMv7 MiSTer host execution</text>
+<text x="36" y="73" fill="#9cacc2" font-size="15">Static ARM ELF32 · Cortex-A9 emulation · actual pinned hps_io RTL</text>
+<rect x="36" y="102" width="260" height="72" rx="10" fill="#26384f"/><text x="166" y="132" fill="#e2e9f2" text-anchor="middle" font-size="18">Rust ARM host</text><text x="166" y="154" fill="#a3b4ca" text-anchor="middle" font-size="14">Cross-linked static executable</text>
+<path d="M296 138h55" stroke="#a3b4ca" stroke-width="3"/><rect x="354" y="102" width="292" height="72" rx="10" fill="#164a43"/><text x="500" y="132" fill="#91f3c4" text-anchor="middle" font-size="18">QEMU Cortex-A9</text><text x="500" y="154" fill="#c4e1d4" text-anchor="middle" font-size="14">Real ARM machine code</text>
+<path d="M646 138h55" stroke="#a3b4ca" stroke-width="3"/><rect x="704" y="102" width="260" height="72" rx="10" fill="#26384f"/><text x="834" y="132" fill="#e2e9f2" text-anchor="middle" font-size="18">hps_io + RTL</text><text x="834" y="154" fill="#a3b4ca" text-anchor="middle" font-size="14">Native simulation</text>
+<rect x="36" y="216" width="290" height="100" rx="12" fill="#164a43"/><text x="181" y="262" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">13 / 13</text><text x="181" y="292" fill="#c4e1d4" font-size="15" text-anchor="middle">ARM unit tests</text>
+<rect x="355" y="216" width="290" height="100" rx="12" fill="#164a43"/><text x="500" y="262" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">2,296</text><text x="500" y="292" fill="#c4e1d4" font-size="15" text-anchor="middle">paced UIO frames</text>
+<rect x="674" y="216" width="290" height="100" rx="12" fill="#164a43"/><text x="819" y="262" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">2,236</text><text x="819" y="292" fill="#c4e1d4" font-size="15" text-anchor="middle">serialized sessions</text>
+<text x="36" y="367" fill="#91f3c4" font-size="17">Both paths matched the same corrected state and native counts.</text>
+<text x="36" y="400" fill="#f1d58c" font-size="15">Emulated userspace, not physical ARM/MMIO qualification.</text>
+</g></svg>

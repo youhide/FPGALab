@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430">
+<rect width="1000" height="430" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-size="27" font-weight="bold">048 / Serialized UIO session</text>
+<text x="36" y="73" fill="#9cacc2" font-size="15">Actual pinned hps_io RTL · raw begin / word / end · no physical register access</text>
+<rect x="36" y="106" width="260" height="70" rx="10" fill="#26384f"/><text x="166" y="135" fill="#e2e9f2" text-anchor="middle" font-size="18">Acquire</text><text x="166" y="156" fill="#a3b4ca" text-anchor="middle" font-size="14">Validate frame up front</text>
+<path d="M296 141h55" stroke="#a3b4ca" stroke-width="3"/><rect x="354" y="106" width="292" height="70" rx="10" fill="#164a43"/><text x="500" y="135" fill="#91f3c4" text-anchor="middle" font-size="18">Exchange words</text><text x="500" y="156" fill="#c4e1d4" text-anchor="middle" font-size="14">Bounded transaction scope</text>
+<path d="M646 141h55" stroke="#a3b4ca" stroke-width="3"/><rect x="704" y="106" width="260" height="70" rx="10" fill="#26384f"/><text x="834" y="135" fill="#e2e9f2" text-anchor="middle" font-size="18">Release</text><text x="834" y="156" fill="#a3b4ca" text-anchor="middle" font-size="14">Even on transfer error</text>
+<rect x="36" y="218" width="290" height="100" rx="12" fill="#164a43"/><text x="181" y="264" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">2,236</text><text x="181" y="294" fill="#c4e1d4" font-size="15" text-anchor="middle">sessions fully released</text>
+<rect x="355" y="218" width="290" height="100" rx="12" fill="#164a43"/><text x="500" y="264" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">82</text><text x="500" y="294" fill="#c4e1d4" font-size="15" text-anchor="middle">uncertain word receipts</text>
+<rect x="674" y="218" width="290" height="100" rx="12" fill="#164a43"/><text x="819" y="264" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">5 / 5</text><text x="819" y="294" fill="#c4e1d4" font-size="15" text-anchor="middle">Rust unit tests</text>
+<text x="36" y="366" fill="#91f3c4" font-size="16">Exact corrected state after 12 commands. Failed cleanup poisons the session.</text>
+<text x="36" y="398" fill="#f1d58c" font-size="15">Real system bus ownership is a future platform integration requirement.</text>
+</g></svg>
