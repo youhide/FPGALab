@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 370" role="img">
+<title>Measured full-console memory mapping reduction</title>
+<rect width="940" height="370" rx="16" fill="#101c2c"/>
+<g font-family="monospace" fill="#e6f0f7">
+<text x="28" y="40" font-size="22" font-weight="bold">FULL CONSOLE / MEMORY MAPPING</text>
+<text x="28" y="65" font-size="13" fill="#90a8bc">One-store-per-frame CPU only · shared-clock Cyclone V mapping</text>
+<text x="28" y="110" font-size="15">Fixed console</text>
+<rect x="245" y="92" width="600" height="31" rx="5" fill="#75e4ed"/><text x="859" y="113" font-size="16">120</text>
+<text x="28" y="168" font-size="15">Pooled console</text>
+<rect x="245" y="150" width="285" height="31" rx="5" fill="#f3bc78"/><text x="544" y="171" font-size="16">57</text>
+<text x="28" y="227" font-size="15">Fixed mailbox console</text>
+<rect x="245" y="209" width="600" height="31" rx="5" fill="#75e4ed"/><text x="859" y="230" font-size="16">120</text>
+<text x="28" y="285" font-size="15">Pooled mailbox console</text>
+<rect x="245" y="267" width="285" height="31" rx="5" fill="#f3bc78"/><text x="544" y="288" font-size="16">57</text>
+<text x="28" y="340" font-size="15" fill="#f3bc78">52.5% fewer mapped M10K primitives · 512 bytes allocated history</text>
+<text x="28" y="359" font-size="12" fill="#90a8bc">Synthesis only, not physical placement, resource occupancy or timing.</text>
+</g></svg>

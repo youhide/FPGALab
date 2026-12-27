@@ -1,4 +1,7 @@
 `timescale 1ns/1ps
+`ifndef CONSOLE_MODULE
+`define CONSOLE_MODULE mailbox_console
+`endif
 module mmio_bridge;
     reg clk=0,reset=1,bus_valid=0,bus_write=0,bus_rsp_ready=0,play_ready=0;
     reg[5:0] bus_addr=0;
@@ -11,7 +14,7 @@ module mmio_bridge;
     wire[6:0] sample_index;
     wire[15:0] pixel_x,pixel_y;
     wire[7:0] display_pixel;
-    mailbox_console dut(.clk(clk),.display_clk(clk),.reset(reset),
+    `CONSOLE_MODULE dut(.clk(clk),.display_clk(clk),.reset(reset),
         .bus_valid(bus_valid),.bus_write(bus_write),.bus_addr(bus_addr),.bus_wdata(bus_wdata),
         .bus_ready(bus_ready),.bus_rsp_valid(bus_rsp_valid),.bus_rsp_error(bus_rsp_error),.bus_rdata(bus_rdata),.bus_rsp_ready(bus_rsp_ready),
         .play_ready(play_ready),.sample_valid(sample_valid),.sample_kind(sample_kind),.sample(sample),.sample_frame(sample_frame),.sample_index(sample_index),
@@ -28,6 +31,15 @@ module mmio_bridge;
     reg capture_active=0,capture_started=0;
     reg[8*8-1:0] command;
     localparam STDIN=32'h80000000;
+`ifdef CHECK_POOLED
+    integer peak_pages=0, retirements=0;
+    reg[31:0] old_floor=0;
+    always @(posedge clk)if(!reset&&dut.console.boot_ready)begin
+        if(dut.console.allocated_pages>4||dut.console.fault)$fatal(1,"pooled console fault or capacity overflow");
+        if(dut.console.allocated_pages>peak_pages)peak_pages=dut.console.allocated_pages;
+        if(dut.console.retained_floor!=old_floor)begin old_floor=dut.console.retained_floor;retirements=retirements+1;end
+    end
+`endif
     always @(negedge clk)begin cycles=cycles+1;play_ready=cycles%4!=0;end
     always @(posedge clk)if(!reset&&sample_valid&&play_ready)begin
         if(samples>=32768)$fatal(1,"PCM overflow");
@@ -97,7 +109,13 @@ module mmio_bridge;
                     for(i=sent_samples;i<samples;i=i+1)$write(" %0d,%0d,%0d,%0d",frames[i],kinds[i],indexes[i],sample_log[i]);
                     $display("");sent_samples=samples;
                 end
-                "Q":begin $display("BYE %0d %0d %0d",reads,writes,errors);$fflush();$finish;end
+                "Q":begin
+`ifdef CHECK_POOLED
+                    if(peak_pages<1||peak_pages>4||retirements<5||old_floor<20||old_floor>24)$fatal(1,"missing pooled retirement across six windows");
+                    $fdisplay(32'h80000002,"POOLED RTL: peak %0d pages, %0d confirmed retirements, floor %0d",peak_pages,retirements,old_floor);
+`endif
+                    $display("BYE %0d %0d %0d",reads,writes,errors);$fflush();$finish;
+                end
                 default:$fatal(1,"unknown command");
             endcase
             $fflush();

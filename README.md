@@ -31,6 +31,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 019 | [Rust Netplay](experiments/019-rust-netplay) | Independent Rust UDP hosts driving two live RTL mailboxes | Simultaneous network and bus faults converged · [study results](experiments/019-rust-netplay/RESULTS.md) |
 | 020 | [Outage Recovery](experiments/020-outage-recovery) | In-flight blackout, bounded stall, recovery and permanent-outage abort | Both Linux scenarios verified · [study results](experiments/020-outage-recovery/RESULTS.md) |
 | 021 | [Shared Page Pool](experiments/021-shared-page-pool) | Dynamically allocated RAM before-images, bounded exhaustion and selective retirement | Linux memory soak and Cyclone V mapping verified · [study results](experiments/021-shared-page-pool/RESULTS.md) |
+| 022 | [Bounded Console Pool](experiments/022-bounded-console-pool) | Full CPU console with workload-bounded history pool and confirmed retirement | Linux netplay and Cyclone V mappings passed · [study results](experiments/022-bounded-console-pool/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -167,6 +168,12 @@ The end-to-end Rust/RTL stack now survives a complete in-flight network blackout
 
 A shared 32-page undo pool reduces reserved history from 64 KiB to 4 KiB in the tested configuration. Capacity pressure is explicit: unlogged writes are refused before mutation, an open frame can be aborted, and confirmed history can be selectively released. The separate memory study verified 876,544 exact words and mapped 21 versus 80 M10K primitives in standalone controller/RAM configurations. [Read the memory pool study](experiments/021-shared-page-pool/RESULTS.md).
 
+### 022 · Bounded Console Pool
+
+<img src="experiments/022-bounded-console-pool/resources.svg" width="100%" alt="Measured full-console M10K primitive reduction with a bounded page pool" />
+
+For the original one-store-per-frame CPU, an enforced write bound and confirmed-floor retirement reduce reserved undo history from 64 KiB to 512 bytes. Both the integrated reference and live Rust netplay passed; the console and mailbox mappings use 57 M10K primitives instead of 120. [Read the bounded-console study](experiments/022-bounded-console-pool/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -175,7 +182,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, and shared-page pool memory tests. Experiments 016, 017 and 021 also have optional Yosys synthesis entry points. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, and bounded-pool console netplay. Experiments 016, 017, 021 and 022 also have optional Yosys synthesis entry points. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 

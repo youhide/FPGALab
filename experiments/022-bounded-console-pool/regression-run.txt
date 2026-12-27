@@ -1,0 +1,12 @@
+PASS: extra-write contract violation and impossible confirmed floor quarantined before forwarding
+PASS: 4096 boot-initialized words, no testbench memory writes
+PASS: 15 host commands (2 rejected), 2 confirmation rejects, 2 registers, 8192 RAM words
+OUTPUT: 5 rasters, 96000 exact pixels, 13 confirmed events, 1664 PCM samples; no speculative outputs
+POOL: peak 4 pages, 1 confirmed-floor retirements; 512-byte history bound
+POOLED RTL: peak 4 pages, 16 confirmed retirements, floor 22POOLED RTL: peak 4 pages, 15 confirmed retirements, floor 23
+PASS: 12 exact checkpoints, 49152 RAM words, 230400 pixels, 7168 PCM samples
+RELAY: 840 ingress, 192 dropped, 100 duplicate deliveries scheduled, 741 delivered, 7 pending
+PEER 0: 24 inputs, 24 predictions, 18 corrections, 32 replayed frames, 246 stalls, 4 peak speculation, 4 peak unacked, 72 commands, 226 MMIO retries (48 after acceptance, 24 skipped doorbells), 6133 bus reads, 361 writes
+TRACE 0: [(596, 4), (1865, 8), (2496, 12), (3041, 16), (3756, 20), (4304, 24)]
+PEER 1: 24 inputs, 20 predictions, 13 corrections, 24 replayed frames, 30 stalls, 4 peak speculation, 4 peak unacked, 67 commands, 213 MMIO retries (45 after acceptance, 22 skipped doorbells), 5382 bus reads, 343 writes
+TRACE 1: [(1263, 4), (1892, 8), (2487, 12), (3037, 16), (3758, 20), (4302, 24)]
