@@ -33,6 +33,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 021 | [Shared Page Pool](experiments/021-shared-page-pool) | Dynamically allocated RAM before-images, bounded exhaustion and selective retirement | Linux memory soak and Cyclone V mapping verified · [study results](experiments/021-shared-page-pool/RESULTS.md) |
 | 022 | [Bounded Console Pool](experiments/022-bounded-console-pool) | Full CPU console with workload-bounded history pool and confirmed retirement | Linux netplay and Cyclone V mappings passed · [study results](experiments/022-bounded-console-pool/RESULTS.md) |
 | 023 | [Board Self-Test](experiments/023-board-selftest) | Autonomous Rally rollback verification ROM and first-board gate | Linux self-test and Cyclone V mapping passed · [study results](experiments/023-board-selftest/RESULTS.md) |
+| 024 | [Board Status Video](experiments/024-board-status-video) | Self-test verdict, counters and full checkpoint rendered directly in RTL | Exact Linux video and Cyclone V mapping passed · [study results](experiments/024-board-status-video/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -181,6 +182,12 @@ For the original one-store-per-frame CPU, an enforced write bound and confirmed-
 
 A synthesizable autonomous test now issues 196 Rally rollback commands from an independent Rust oracle ROM, including 24 exact checkpoint restores and 12 expected rejections. Sticky verdicts, a watchdog and reset/re-run passed in simulation. [Read the study and first-board gate](experiments/023-board-selftest/RESULTS.md).
 
+### 024 · Board Status Video
+
+<img src="experiments/024-board-status-video/pass.png" width="480" alt="Actual passing diagnostic display rendered by the simulated RTL" />
+
+The autonomous test can now show its own verdict and exact checkpoint values on a board-neutral 640×480 raster. Both passing and deliberately failed outputs were captured from RTL and verified through independent character decoding. [View the two actual captures](experiments/024-board-status-video/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -189,7 +196,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, and an autonomous rollback self-test. Experiments 016, 017, 021, 022 and 023 also have optional Yosys synthesis entry points. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, and diagnostic video verification. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
