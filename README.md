@@ -37,6 +37,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 025 | [MiSTer Evaluation Adapter](experiments/025-mister-adapter) | Original emu interface, pinned template verification and separate local build staging | Linux interface simulation verified · Quartus and board gate pending · [study results](experiments/025-mister-adapter/RESULTS.md) |
 | 026 | [Session Agreement](experiments/026-session-agreement) | Compatibility handshake and stale input epoch isolation | Three compatible software UDP trials converged; incompatible session refused · [study results](experiments/026-session-agreement/RESULTS.md) |
 | 027 | [Open Cyclone V Flow](experiments/027-open-cyclonev) | Source-built nextpnr/Mistral, routing and RBF generation for the exact target | Two offline probes routed, timing model passed; no physical test · [study results](experiments/027-open-cyclonev/RESULTS.md) |
+| 028 | [Open Raster Probe](experiments/028-open-raster-probe) | Registered telemetry boundary, full raster logic and timing acceptance | Registered placement passed; three direct placements rejected · [study results](experiments/028-open-raster-probe/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -209,6 +210,12 @@ A compatibility gate compares the exact manifest and binds the two attempt nonce
 
 The Linux source-built experimental nextpnr/Mistral backend routed a 16-bit counter and the original autonomous rollback tester for the exact MiSTer Cyclone V device. Both output RBFs were byte-identical across two invocations at seed 1, and the timing model passed 50 MHz. [Read the open flow study](experiments/027-open-cyclonev/RESULTS.md). Neither file has been loaded onto hardware; the full MiSTer framework is not verified by this study.
 
+### 028 · Open Raster Probe
+
+<img src="experiments/028-open-raster-probe/evidence.svg" width="100%" alt="Registered diagnostic telemetry and four experimental timing results" />
+
+A one-clock telemetry boundary preserved the raster observation behavior and passed the experimental 50 MHz target after three direct variants were rejected. The registered placement reported 53.76 MHz. [Read the raster routing study](experiments/028-open-raster-probe/RESULTS.md). This remains an offline probe, not a qualified display or MiSTer bitstream.
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -217,7 +224,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, and the open-flow probe wrapper simulation. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiment 027 has an optional separate source-built open place-and-route entry point; it does not program hardware. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, and raster observation with registered telemetry. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027 and 028 have optional separate source-built open place-and-route entry points; they do not program hardware. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 
