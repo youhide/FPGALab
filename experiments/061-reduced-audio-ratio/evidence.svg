@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460">
+<rect width="1000" height="460" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="46" fill="#eef5fc" font-size="27" font-weight="bold">061 / Reduced PCM rate ratio</text>
+<text x="36" y="76" fill="#9cacc2" font-size="15">Exact rational reduction · 50,000,000 : 48,000 → 3,125 : 3</text>
+<rect x="36" y="99" width="450" height="89" rx="12" fill="#164a43"/><text x="261" y="138" fill="#91f3c4" font-size="28" font-weight="bold" text-anchor="middle">5,000,015</text><text x="261" y="165" fill="#c4e1d4" font-size="15" text-anchor="middle">exact cycle comparisons</text>
+<rect x="514" y="99" width="450" height="89" rx="12" fill="#26384f"/><text x="739" y="138" fill="#e2e9f2" font-size="28" font-weight="bold" text-anchor="middle">26 → 12 bits</text><text x="739" y="165" fill="#a3b4ca" font-size="15" text-anchor="middle">phase accumulator width</text>
+<text x="36" y="230" fill="#eef5fc" font-size="18" font-weight="bold">Mapped ALUTs</text>
+<rect x="225" y="208" width="690" height="33" rx="5" fill="#456b9b"/><text x="902" y="230" text-anchor="end" fill="#fff" font-size="16">90 original</text>
+<rect x="225" y="250" width="414" height="33" rx="5" fill="#29966a"/><text x="626" y="272" text-anchor="end" fill="#fff" font-size="16">54 reduced</text>
+<text x="36" y="331" fill="#eef5fc" font-size="18" font-weight="bold">Mapped FFs</text>
+<rect x="225" y="309" width="690" height="33" rx="5" fill="#456b9b"/><text x="902" y="331" text-anchor="end" fill="#fff" font-size="16">42 original</text>
+<rect x="225" y="351" width="460" height="33" rx="5" fill="#29966a"/><text x="672" y="373" text-anchor="end" fill="#fff" font-size="16">28 reduced</text>
+<text x="36" y="429" fill="#f1d58c" font-size="15">Same PCM epochs and samples. Isolated Yosys map, not hardware timing signoff.</text>
+</g></svg>

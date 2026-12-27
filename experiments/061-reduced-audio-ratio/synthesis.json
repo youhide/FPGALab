@@ -1,0 +1,32 @@
+{
+  "legacy": {
+    "aluts": 90,
+    "ffs": 42,
+    "mapped_cells": {
+      "MISTRAL_ALUT2": 16,
+      "MISTRAL_ALUT3": 3,
+      "MISTRAL_ALUT4": 1,
+      "MISTRAL_ALUT5": 17,
+      "MISTRAL_ALUT_ARITH": 53,
+      "MISTRAL_CLKBUF": 1,
+      "MISTRAL_FF": 42,
+      "MISTRAL_IB": 19,
+      "MISTRAL_OB": 17
+    }
+  },
+  "reduced": {
+    "aluts": 54,
+    "ffs": 28,
+    "mapped_cells": {
+      "MISTRAL_ALUT2": 16,
+      "MISTRAL_ALUT3": 2,
+      "MISTRAL_ALUT4": 3,
+      "MISTRAL_ALUT5": 9,
+      "MISTRAL_ALUT_ARITH": 24,
+      "MISTRAL_CLKBUF": 1,
+      "MISTRAL_FF": 28,
+      "MISTRAL_IB": 19,
+      "MISTRAL_OB": 17
+    }
+  }
+}

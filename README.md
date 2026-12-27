@@ -69,6 +69,8 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 057 | [Versioned Transaction Trailer](experiments/057-transaction-trailer) | Explicit markers and staged commit at trailer | 192 resets, 10 host tests, exact command checkpoint · [study results](experiments/057-transaction-trailer/RESULTS.md) |
 | 058 | [Owner-observed Reset Epoch](experiments/058-owner-epoch) | Invalidate receipts across owner-observed reset events | 8 interrupted ports poisoned, 1,280 releases · [study results](experiments/058-owner-epoch/RESULTS.md) |
 | 059 | [Version 2 Network Console](experiments/059-v2-network-console) | Authenticated live netplay through actual hps_io and paced v2 owner | 28 exact checkpoints, 94.9% fewer UIO sessions in representative normal run · [study results](experiments/059-v2-network-console/RESULTS.md) |
+| 060 | [Version 2 Fit Probe](experiments/060-v2-fit-probe) | Diagnostic raw HPS and v2 console in open flow | 50.95 MHz final offline model; 12,903 staged ACKs · [study results](experiments/060-v2-fit-probe/RESULTS.md) |
+| 061 | [Reduced Audio Rate Ratio](experiments/061-reduced-audio-ratio) | GCD-reduced fractional PCM phase | 5,000,015 checks, 40% fewer isolated mapped ALUTs · [study results](experiments/061-reduced-audio-ratio/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -455,6 +457,22 @@ Adaptive polling lowered observed UIO traffic by 94.9% in a normal
 representative run; recovery and bounded terminal abort also passed.
 [Read the study](experiments/059-v2-network-console/RESULTS.md).
 
+### 060 · Version 2 Fit Probe
+
+<img src="experiments/060-v2-fit-probe/evidence.svg" width="100%" alt="Offline fit and functional probe for the version 2 console" />
+
+A diagnostic raw HPS topology with the v2 console passed all modeled
+50 MHz stages; final margin was only 1.9%. This is not a fitted official
+MiSTer framework. [Read the study](experiments/060-v2-fit-probe/RESULTS.md).
+
+### 061 · Reduced Audio Rate Ratio
+
+<img src="experiments/061-reduced-audio-ratio/evidence.svg" width="100%" alt="Exact rational PCM pacing and mapped resource reduction" />
+
+The reduced ratio preserves every tested sample decision while
+shrinking the phase accumulator from 26 to 12 bits and mapped ALUTs
+from 90 to 54. [Read the study](experiments/061-reduced-audio-ratio/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -463,7 +481,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, two-host raw-GP netplay, complete GP netplay outage recovery, shared-clock scaled video, core extension framing, fractional PCM pacing, real core-facing extension simulation, Rust host framing, paced status polling, serialized sessions, evidence auditing authenticated input admission and authenticated live-console fault scenarios session bootstrap live-console bootstrap integration progress-based liveness reset-fenced extension checks versioned transaction trailers owner-observed reset epochs and integrated v2 network console. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027–034, 036, 041 and 042 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiments 039, 040, 049, 054 and 058 have optional ARM cross-target/QEMU execution entry points. Study 050 offers an optional pinned-framework/backend coverage audit. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required for execution; studies 051–055 initially download their locked cryptographic and system-random dependencies.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, two-host raw-GP netplay, complete GP netplay outage recovery, shared-clock scaled video, core extension framing, fractional PCM pacing, real core-facing extension simulation, Rust host framing, paced status polling, serialized sessions, evidence auditing authenticated input admission and authenticated live-console fault scenarios session bootstrap live-console bootstrap integration progress-based liveness reset-fenced extension checks versioned transaction trailers owner-observed reset epochs integrated v2 network console, diagnostic fit probe and reduced PCM ratio checks. Experiments 016, 017, 021–024 and 061 also have optional Yosys synthesis entry points. Experiments 027–034, 036, 041, 042 and 060 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiments 039, 040, 049, 054 and 058 have optional ARM cross-target/QEMU execution entry points. Study 050 offers an optional pinned-framework/backend coverage audit. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required for execution; studies 051–055 initially download their locked cryptographic and system-random dependencies.
 
 ## Lab principles
 
@@ -480,7 +498,7 @@ core-extension framing, Rust host codec and ARM emulation have verified
 offline evidence. See the [qualification audit](experiments/050-offline-qualification/RESULTS.md).
 The complete official MiSTer wrapper still requires a qualified build path:
 the current open backend does not expose all required HPS/PLL identifiers
-and has incomplete I/O standard configuration. The [v2 prepared core project](experiments/057-transaction-trailer/README.md)
+and has incomplete I/O standard configuration. The [v2 prepared core project with reduced PCM ratio](experiments/061-reduced-audio-ratio/README.md)
 is not a deployable bitstream. No physical programming is authorized by
 any of the offline results.
 
