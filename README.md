@@ -49,6 +49,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 037 | [Rust GP Port Driver](experiments/037-rust-gp-driver) | Board-neutral raw GP codec and fail-closed session recovery | Seven Rust unit tests and actual RTL mailbox verified · [study results](experiments/037-rust-gp-driver/RESULTS.md) |
 | 038 | [Rust GP Netplay](experiments/038-rust-gp-netplay) | Two Rust-owned GP codecs over live UDP and simulated consoles | 12 exact checkpoints under three fault surfaces · [study results](experiments/038-rust-gp-netplay/RESULTS.md) |
 | 039 | [ARMv7 Linux Execution](experiments/039-armv7-linux) | Official ARM cross-target build and QEMU Cortex-A9 execution | Seven ARM tests plus single/dual RTL host verification passed · [study results](experiments/039-armv7-linux/RESULTS.md) |
+| 040 | [GP Outage Recovery](experiments/040-gp-outage-recovery) | Complete blackouts through native and ARM GP netplay stacks | Temporary recovery and bounded permanent-loss abort verified · [study results](experiments/040-gp-outage-recovery/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -293,6 +294,12 @@ Two independent Rust-owned GP codecs drove live RTL consoles over the existing U
 
 Official Rust ARMv7 targets compiled the codec and network harness, and static ARM executables ran in QEMU Cortex-A9 user-mode emulation. Seven ARM tests, a single-console driver and a complete two-peer scenario passed. [Read the ARM study](experiments/039-armv7-linux/RESULTS.md). Native host RTL simulation remains separate from physical ARM/HPS access.
 
+### 040 · GP Outage Recovery
+
+<img src="experiments/040-gp-outage-recovery/evidence.svg" width="100%" alt="Complete network blackout recovery and bounded termination" />
+
+Native Linux and emulated Cortex-A9 Rust GP peers recovered after complete temporary network loss and terminated on persistent loss without advancing beyond the configured speculation bounds. [Read the outage study](experiments/040-gp-outage-recovery/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -301,7 +308,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, and two-host raw-GP netplay. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027–034 and 036 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiment 039 has an optional ARM cross-target/QEMU execution entry point. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, two-host raw-GP netplay, and complete GP netplay outage recovery. Experiments 016, 017, 021–024 also have optional Yosys synthesis entry points. Experiments 027–034 and 036 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiments 039 and 040 have optional ARM cross-target/QEMU execution entry points. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required.
 
 ## Lab principles
 

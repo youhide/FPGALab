@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
+mode="${1:-normal}"; [[ "$mode" == normal || "$mode" == outage ]] || { echo "usage: bash test-arm.sh [normal|outage]" >&2; exit 2; }
 src="$PWD"; drv="$(realpath ../037-rust-gp-driver)"; net="$(realpath ../038-rust-gp-netplay)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
@@ -37,4 +38,8 @@ done
 "${IVERILOG:-iverilog}" ${IVERILOG_FLAGS:-} -g2012 -s gp_port_bridge -o "$tmp/bridge" "${sources[@]}" ../035-gp-mailbox/rtl/gp_mailbox.sv "$drv/tests/gp_port_bridge.sv"
 file "$CARGO_TARGET_DIR/$musl/release/rust-gp-driver" "$CARGO_TARGET_DIR/$musl/release/rust-gp-netplay"
 timeout --kill-after=2s 60s "$qemu" -cpu cortex-a9 "$CARGO_TARGET_DIR/$musl/release/rust-gp-driver" "$tmp/bridge"
-timeout --kill-after=2s 120s "$qemu" -cpu cortex-a9 "$CARGO_TARGET_DIR/$musl/release/rust-gp-netplay" "$tmp/bridge"
+scenarios=(normal)
+if [[ "$mode" == outage ]]; then scenarios=(recovery abort); fi
+for scenario in "${scenarios[@]}"; do
+    timeout --kill-after=2s 120s "$qemu" -cpu cortex-a9 "$CARGO_TARGET_DIR/$musl/release/rust-gp-netplay" "$tmp/bridge" "$scenario"
+done

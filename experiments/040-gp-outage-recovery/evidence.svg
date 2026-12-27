@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="465" viewBox="0 0 1000 465">
+<rect width="1000" height="465" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-size="27" font-weight="bold">040 / GP outage recovery</text>
+<text x="36" y="73" fill="#9cacc2" font-size="15">Raw Rust GP codecs · native Linux and QEMU Cortex-A9 · real RTL consoles</text>
+<text x="36" y="121" fill="#eef5fc" font-size="19" font-weight="bold">Temporary loss: 1.5 s complete blackout</text>
+<rect x="36" y="143" width="275" height="54" rx="8" fill="#26384f"/><text x="174" y="176" fill="#e2e9f2" font-size="15" text-anchor="middle">Playing / confirmed</text>
+<rect x="311" y="143" width="310" height="54" rx="8" fill="#493c34"/><text x="466" y="176" fill="#f1d58c" font-size="15" text-anchor="middle">All packets dropped · bounded stall</text>
+<rect x="621" y="143" width="343" height="54" rx="8" fill="#164a43"/><text x="792" y="176" fill="#91f3c4" font-size="15" text-anchor="middle">Reconnected → frame 24</text>
+<text x="36" y="242" fill="#eef5fc" font-size="19" font-weight="bold">Permanent loss: timeout abort</text>
+<rect x="36" y="264" width="275" height="54" rx="8" fill="#26384f"/><text x="174" y="297" fill="#e2e9f2" font-size="15" text-anchor="middle">Playing / confirmed</text>
+<rect x="311" y="264" width="310" height="54" rx="8" fill="#493c34"/><text x="466" y="297" fill="#f1d58c" font-size="15" text-anchor="middle">Idle timeout · no new input</text>
+<rect x="621" y="264" width="343" height="54" rx="8" fill="#512a33"/><text x="792" y="297" fill="#f5b0ac" font-size="15" text-anchor="middle">Abort / preserve confirmed state</text>
+<text x="36" y="368" fill="#91f3c4" font-size="17" font-weight="bold">Native + ARM: 32 exact checkpoints across four trials.</text>
+<text x="36" y="399" fill="#dce8f3" font-size="15">No progress after abort; four-frame speculation bound retained.</text>
+<text x="36" y="430" fill="#f1d58c" font-size="15">All workloads ran on Linux. No physical-device programming.</text>
+</g></svg>
