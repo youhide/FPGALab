@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-label="Original 65C816 instruction subset and checkpoint validation">
+<rect width="1000" height="480" rx="20" fill="#101b2c"/>
+<g font-family="system-ui,sans-serif" fill="#e7f0fc">
+<text x="40" y="52" font-size="28" font-weight="700">073 / 65C816 instruction foundation</text>
+<text x="40" y="79" font-size="15" fill="#a4b6ce">Original RTL · independent Rust model · instruction-boundary checkpoint</text>
+<g fill="#192c43" stroke="#4d6786" stroke-width="2"><rect x="40" y="111" width="270" height="112" rx="12"/><rect x="365" y="111" width="270" height="112" rx="12"/><rect x="690" y="111" width="270" height="112" rx="12"/></g>
+<g font-size="19" font-weight="700"><text x="61" y="143">Rust reference</text><text x="386" y="143">Original CPU RTL</text><text x="711" y="143">24-bit byte bus</text></g>
+<g font-size="14" fill="#a4b6ce"><text x="61" y="172">12,800 independent vectors</text><text x="61" y="194">Expected state and byte trace</text><text x="386" y="172">Native / emulation modes</text><text x="386" y="194">128-bit checkpoint at retire</text><text x="711" y="172">Wait-state backpressure</text><text x="711" y="194">Absolute and long access</text></g>
+<path d="M310 168 H360 M635 168 H685" stroke="#76d5cf" stroke-width="3" fill="none"/>
+<rect x="40" y="250" width="920" height="75" rx="12" fill="#143847" stroke="#41a7a4"/>
+<text x="61" y="280" font-size="21" font-weight="700" fill="#91e1d8">25,600 instruction executions · zero divergences</text>
+<text x="61" y="305" font-size="15">54,688 byte transactions · 109,330 stalled restore attempts rejected</text>
+<rect x="40" y="347" width="446" height="75" rx="10" fill="#192c43" stroke="#4d6786"/>
+<rect x="514" y="347" width="446" height="75" rx="10" fill="#192c43" stroke="#4d6786"/>
+<text x="60" y="376" font-size="18" font-weight="700">Program replay</text><text x="60" y="401" font-size="15">RAM 0x1237 · bank-2 byte 0x80</text>
+<text x="534" y="376" font-size="18" font-weight="700">Cyclone V mapping</text><text x="534" y="401" font-size="15">768 ALUT cells · 207 flip-flops</text>
+<text x="40" y="454" font-size="14" fill="#e3b37d">Partial instruction-level CPU, not an SNES core or cycle-accurate processor.</text>
+</g></svg>

@@ -12,7 +12,7 @@ output path, and preserves the original tree and its notices.
 
 ```sh
 export MAIN_MISTER_DIR=/path/to/pinned/Main_MiSTer
-bash test.sh
+bash test-overlay.sh
 # Put official Arm GNU-A 10.2-2020.11 binaries on PATH first.
 bash build.sh /path/to/new/local-overlay
 ```
