@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-label="Input-dependent call stack and RAM rollback agreement">
+<rect width="1000" height="460" rx="20" fill="#101b2c"/>
+<g font-family="system-ui,sans-serif" fill="#e7f0fc">
+<text x="40" y="53" font-size="28" font-weight="700">077 / Nested call stack rollback</text>
+<text x="40" y="80" font-size="15" fill="#a4b6ce">16 instructions per frame · 13 acknowledged stores · bounded two-page workload</text>
+<g fill="#192c43" stroke="#4d6786" stroke-width="2">
+<rect x="40" y="112" width="280" height="108" rx="12"/><rect x="360" y="112" width="280" height="108" rx="12"/><rect x="680" y="112" width="280" height="108" rx="12"/>
+</g>
+<g font-size="19" font-weight="700"><text x="60" y="144">Nested calls</text><text x="380" y="144">Stack + data page</text><text x="700" y="144">Rollback</text></g>
+<g font-size="14" fill="#a4b6ce"><text x="60" y="173">JSR → JSL → RTL → RTS</text><text x="60" y="194">A/X saved, input pushed</text><text x="380" y="173">Actual byte writes intercepted</text><text x="380" y="194">8 × 128 B peak history</text><text x="700" y="173">32 divergent groups repaired</text><text x="700" y="194">CPU and RAM identical</text></g>
+<path d="M320 165 H354 M640 165 H674" stroke="#76d5cf" stroke-width="3" fill="none"/>
+<rect x="40" y="249" width="920" height="76" rx="12" fill="#143847" stroke="#40aaa6"/>
+<text x="60" y="279" font-size="20" font-weight="700" fill="#91e1d8">7,488 journal writes · 320 historical frames replayed</text>
+<text x="60" y="304" font-size="15">131,072 RAM-word comparisons · zero confirmed divergence</text>
+<rect x="40" y="349" width="445" height="68" rx="10" fill="#192c43" stroke="#4d6786"/>
+<rect x="515" y="349" width="445" height="68" rx="10" fill="#192c43" stroke="#4d6786"/>
+<text x="60" y="377" font-size="17" font-weight="700">1 KiB peak history payload</text><text x="60" y="400" font-size="14">64 KiB full-snapshot capacity</text>
+<text x="535" y="377" font-size="17" font-weight="700">Partial stack write quarantined</text><text x="535" y="400" font-size="14">Last publication frozen; reset verified</text>
+<text x="40" y="444" font-size="14" fill="#e3b37d">Original fixed program; offline mapping only. No real console compatibility claim.</text>
+</g></svg>
