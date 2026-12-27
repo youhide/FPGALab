@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="t d">
+<title id="t">Rollback of mutable indirect store targets</title>
+<desc id="d">32 divergent groups repaired, 128 corrections, 131072 words compared. Late remote input changes the pointer and the target. Invalid pointer write quarantined.</desc>
+<rect width="1000" height="460" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="32" y="43" font-size="16" fill="#79e0bd">FPGALAB / STUDY 086 / MUTABLE POINTER ROLLBACK</text>
+<text x="32" y="83" font-size="29" font-weight="bold">Late input changes the write address</text>
+<text x="32" y="116" font-size="15" fill="#9eb2cb">Actual LDA (dp) / STA (dp) • journaled CPU memory</text>
+<rect x="32" y="142" width="450" height="104" rx="10" fill="#223548"/>
+<rect x="518" y="142" width="450" height="104" rx="10" fill="#223548"/>
+<text x="50" y="171" font-size="15" fill="#9eb2cb">Predicted remote input</text>
+<text x="50" y="208" font-size="22">RAM[2004] → 2008</text>
+<text x="536" y="171" font-size="15" fill="#9eb2cb">Corrected remote input</text>
+<text x="536" y="208" font-size="22" fill="#79e0bd">RAM[2004] → 200C</text>
+<g font-size="14" fill="#9eb2cb"><text x="34" y="285">Groups repaired</text><text x="345" y="285">Corrections</text><text x="650" y="285">RAM words compared</text></g>
+<g font-size="32" font-weight="bold"><text x="34" y="326">32</text><text x="345" y="326">128</text><text x="650" y="326">131,072</text></g>
+<rect x="32" y="350" width="936" height="54" rx="8" fill="#223548"/>
+<text x="50" y="384" font-size="16" fill="#79e0bd">0 mismatches • unauthorized indirect write quarantined</text>
+<text x="34" y="436" font-size="14" fill="#9eb2cb">4,601 ALUTs • 1,835 FFs • 17 M10K • no hardware</text>
+</g></svg>
