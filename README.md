@@ -75,6 +75,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 063 | [Bounded Owner-word Handshake](experiments/063-bounded-owner-word) | Deadline-bounded ACK callback and fail-closed IPC | Two upstream unbounded loops found; stuck ACK isolated in 8 reads · [study results](experiments/063-bounded-owner-word/RESULTS.md) |
 | 064 | [Supervised Private Guest](experiments/064-supervised-guest) | Explicit owner-spawned worker and private inherited socketpair | 4 lifecycle guests reaped; 94 actual RTL sessions released · [study results](experiments/064-supervised-guest/RESULTS.md) |
 | 065 | [Core-local Reset Epoch](experiments/065-core-epoch) | V3 explicit arming; soft reset revokes old guest | 64 resets, 166 actual hps_io releases · [study results](experiments/065-core-epoch/RESULTS.md) |
+| 066 | [Version 3 Private Owner](experiments/066-v3-private-owner) | Supervised v3 guest, unreported soft reset and explicit restart | 200 sessions released, two fresh exact STEPs · [study results](experiments/066-v3-private-owner/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -512,6 +513,15 @@ previous guest is not notified. A new host explicitly arms the fresh
 generation; the normal four-word data exchange remains unchanged.
 [Read the study](experiments/065-core-epoch/RESULTS.md).
 
+### 066 · Version 3 Private Owner
+
+<img src="experiments/066-v3-private-owner/evidence.svg" width="100%" alt="Version 3 private owner and reset recovery evidence" />
+
+The supervised private v3 guest is rejected when a core reset goes
+unreported to the owner. Only explicit advancement of the owner
+generation permits a fresh launch; both behavioral and actual hps_io
+tests passed. [Read the study](experiments/066-v3-private-owner/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -520,7 +530,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, two-host raw-GP netplay, complete GP netplay outage recovery, shared-clock scaled video, core extension framing, fractional PCM pacing, real core-facing extension simulation, Rust host framing, paced status polling, serialized sessions, evidence auditing authenticated input admission and authenticated live-console fault scenarios session bootstrap live-console bootstrap integration progress-based liveness reset-fenced extension checks versioned transaction trailers owner-observed reset epochs integrated v2 network console, diagnostic fit probe reduced PCM ratio checks local C++ owner IPC bounded owner-word checks supervised private guests and core-local reset epoch checks. Experiments 016, 017, 021–024 and 061 also have optional Yosys synthesis entry points. Experiments 027–034, 036, 041, 042 and 060 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiments 039, 040, 049, 054 and 058 have optional ARM cross-target/QEMU execution entry points. Study 050 offers an optional pinned-framework/backend coverage audit. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required for execution; studies 051–055 initially download their locked cryptographic and system-random dependencies.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, two-host raw-GP netplay, complete GP netplay outage recovery, shared-clock scaled video, core extension framing, fractional PCM pacing, real core-facing extension simulation, Rust host framing, paced status polling, serialized sessions, evidence auditing authenticated input admission and authenticated live-console fault scenarios session bootstrap live-console bootstrap integration progress-based liveness reset-fenced extension checks versioned transaction trailers owner-observed reset epochs integrated v2 network console, diagnostic fit probe reduced PCM ratio checks local C++ owner IPC bounded owner-word checks supervised private guests core-local reset epoch checks and supervised v3 integration. Experiments 016, 017, 021–024 and 061 also have optional Yosys synthesis entry points. Experiments 027–034, 036, 041, 042 and 060 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiments 039, 040, 049, 054 and 058 have optional ARM cross-target/QEMU execution entry points. Study 050 offers an optional pinned-framework/backend coverage audit. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required for execution; studies 051–055 initially download their locked cryptographic and system-random dependencies.
 
 ## Lab principles
 
@@ -537,13 +547,13 @@ core-extension framing, Rust host codec and ARM emulation have verified
 offline evidence. See the [qualification audit](experiments/050-offline-qualification/RESULTS.md).
 The complete official MiSTer wrapper still requires a qualified build path:
 the current open backend does not expose all required HPS/PLL identifiers
-and has incomplete I/O standard configuration. The [v2 prepared core project with reduced PCM ratio](experiments/061-reduced-audio-ratio/README.md) and the [experimental v3 core-epoch project](experiments/065-core-epoch/README.md) are not deployable bitstreams. The v3 IPC/owner integration is not yet complete. No physical programming is authorized by
+and has incomplete I/O standard configuration. The [v2 prepared core project with reduced PCM ratio](experiments/061-reduced-audio-ratio/README.md) and the [experimental v3 core-epoch project](experiments/065-core-epoch/README.md) are not deployable bitstreams. The v3 private owner is verified in simulation; actual platform owner deployment remains unqualified. No physical programming is authorized by
 any of the offline results.
 
 ## Next experiments
 
 - Establish a full qualified board-framework build with official vendor tooling or a verified complete open-flow implementation.
-- Extend the private bus-owner IPC to v3 identity and integrate the deadline-aware word callback into the actual Main_MiSTer scheduling paths with lifecycle generation reporting, explicitly supervised private guest compatibility and physical CDC/clock constraints.
+- Integrate the deadline-aware word callback and v3 private owner into the actual Main_MiSTer scheduling paths with lifecycle generation reporting, explicitly supervised private guest compatibility and physical CDC/clock constraints.
 - Integrate the bounded bootstrap into an independent production network owner with secure out-of-band session-key provisioning and actual initial-state identity.
 - Extend portable instruction and peripheral coverage; verify multi-writer/DMA behavior before targeting a complete commercial console.
 

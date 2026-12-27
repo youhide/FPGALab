@@ -64,8 +64,6 @@ The local counter assumes FPGA configuration initializes its retained
 state. It survives simulated soft core resets, not full physical
 reconfiguration, power loss or an unobservably short reset pulse.
 Those require the existing platform owner lifecycle and qualified
-hardware behavior. This is not nonvolatile identity. V3 has not yet
-replaced the v2 private IPC owner's whitelist, and the earlier v2
-end-to-end network results are not evidence of v3 integration. Full
+hardware behavior. This is not nonvolatile identity. The separate [066 study](../066-v3-private-owner/RESULTS.md) integrates the v3 private IPC owner. The earlier v2 end-to-end network results are not evidence of v3 network integration. Full
 framework fitting, physical CDC/I/O and device acceptance remain
 unqualified. No board has been accessed.

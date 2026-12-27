@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<rect width="1000" height="420" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="46" fill="#eef5fc" font-size="27" font-weight="bold">066 / Version 3 private owner</text>
+<text x="36" y="76" fill="#9cacc2" font-size="15">Core authorization and supervisor generation are independent safety boundaries</text>
+<rect x="36" y="105" width="290" height="100" rx="11" fill="#512a33"/><text x="181" y="150" text-anchor="middle" fill="#f5b0ac" font-size="30" font-weight="bold">2</text><text x="181" y="177" text-anchor="middle" fill="#f5b0ac" font-size="15">old guests rejected</text>
+<rect x="355" y="105" width="290" height="100" rx="11" fill="#164a43"/><text x="500" y="150" text-anchor="middle" fill="#91f3c4" font-size="30" font-weight="bold">2</text><text x="500" y="177" text-anchor="middle" fill="#c4e1d4" font-size="15">fresh sequence-zero steps</text>
+<rect x="674" y="105" width="290" height="100" rx="11" fill="#164a43"/><text x="819" y="150" text-anchor="middle" fill="#91f3c4" font-size="30" font-weight="bold">200</text><text x="819" y="177" text-anchor="middle" fill="#c4e1d4" font-size="15">sessions released</text>
+<rect x="36" y="246" width="450" height="58" rx="8" fill="#512a33"/><text x="261" y="280" text-anchor="middle" fill="#f5b0ac" font-size="16">Core reset unseen by owner → fail closed</text>
+<rect x="514" y="246" width="450" height="58" rx="8" fill="#164a43"/><text x="739" y="280" text-anchor="middle" fill="#91f3c4" font-size="16">Explicit new generation → fresh guest</text>
+<text x="36" y="361" fill="#f1d58c" font-size="16">Behavioral and actual pinned hps_io tests. Physical integration remains unqualified.</text>
+</g></svg>
