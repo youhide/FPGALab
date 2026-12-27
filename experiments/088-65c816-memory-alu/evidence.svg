@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="t d">
+<title id="t">Shared memory ALU addressing matrix</title>
+<desc id="d">84 new opcode paths for a cost of 67 ALUTs and one FF in structural mapping. 198 of 256 opcode paths and 638912 execution checks.</desc>
+<rect width="1000" height="460" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="32" y="43" font-size="16" fill="#79e0bd">FPGALAB / STUDY 088 / MEMORY ALU MATRIX</text>
+<text x="32" y="83" font-size="29" font-weight="bold">One data path, 84 additional encodings</text>
+<text x="32" y="116" font-size="15" fill="#9eb2cb">6 ALU operations × 14 addressing forms • independent reference</text>
+<rect x="32" y="142" width="276" height="94" rx="10" fill="#223548"/>
+<rect x="362" y="142" width="276" height="94" rx="10" fill="#223548"/>
+<rect x="692" y="142" width="276" height="94" rx="10" fill="#223548"/>
+<path d="M310 189h49m-8-7 8 7-8 7M640 189h49m-8-7 8 7-8 7" fill="none" stroke="#79e0bd" stroke-width="2"/>
+<text x="50" y="170" font-size="14" fill="#9eb2cb">Decode address form</text><text x="50" y="205" font-size="21">14 modes</text>
+<text x="380" y="170" font-size="14" fill="#9eb2cb">Read operand</text><text x="380" y="205" font-size="21">byte bus</text>
+<text x="710" y="170" font-size="14" fill="#9eb2cb">Select ALU function</text><text x="710" y="205" font-size="21">6 families</text>
+<g font-size="14" fill="#9eb2cb"><text x="34" y="275">Opcode paths</text><text x="365" y="275">Executions</text><text x="755" y="275">Mismatch</text></g>
+<g font-size="32" font-weight="bold"><text x="34" y="316">198/256</text><text x="365" y="316">638,912</text><text x="755" y="316" fill="#79e0bd">0</text></g>
+<rect x="32" y="346" width="936" height="57" rx="8" fill="#223548"/>
+<text x="50" y="381" font-size="16" fill="#79e0bd">+84 opcode paths • +67 ALUTs • +1 FF</text>
+<text x="34" y="436" font-size="14" fill="#9eb2cb">2,315 ALUTs • 332 FFs • structural mapping only</text>
+</g></svg>
