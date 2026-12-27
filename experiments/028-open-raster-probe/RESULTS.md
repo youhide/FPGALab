@@ -42,7 +42,7 @@ or failure waiver is used.
 | Direct / 3 | 74.40 | **48.04** | **46.30** | 1 | Reject |
 | Registered / 1 | 78.67 | 53.28 | 53.76 | 0 | Pass (offline model only) |
 
-Candidate files from rejected runs are discarded. The registered variant's
+A fresh invocation of the complete routing script reproduced the entire measurements JSON byte-for-byte, including all three rejected seeds and the accepted candidate hash. Candidate files from rejected runs are discarded. The registered variant's
 final model frequency is 7.52% above the 50 MHz target. One passing placement
 does not establish seed-independent timing closure.
 

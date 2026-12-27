@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470">
+<rect width="1000" height="470" rx="20" fill="#101827"/>
+<g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="45" fill="#eef5fc" font-size="27" font-weight="bold">029 / Autonomous console self-test</text>
+<text x="36" y="74" fill="#9cacc2" font-size="15">Two reset-separated simulations · exact independent oracle · no physical programming</text>
+<rect x="36" y="96" width="214" height="85" rx="12" fill="#164a43"/><text x="143" y="135" text-anchor="middle" fill="#91f3c4" font-size="28" font-weight="bold">50</text><text x="143" y="159" text-anchor="middle" fill="#dcebe7" font-size="14">commands</text>
+<rect x="274" y="96" width="214" height="85" rx="12" fill="#164a43"/><text x="381" y="135" text-anchor="middle" fill="#91f3c4" font-size="28" font-weight="bold">16,384</text><text x="381" y="159" text-anchor="middle" fill="#dcebe7" font-size="14">RAM words</text>
+<rect x="512" y="96" width="214" height="85" rx="12" fill="#164a43"/><text x="619" y="135" text-anchor="middle" fill="#91f3c4" font-size="28" font-weight="bold">3,328</text><text x="619" y="159" text-anchor="middle" fill="#dcebe7" font-size="14">PCM samples</text>
+<rect x="750" y="96" width="214" height="85" rx="12" fill="#164a43"/><text x="857" y="135" text-anchor="middle" fill="#91f3c4" font-size="28" font-weight="bold">38,400</text><text x="857" y="159" text-anchor="middle" fill="#dcebe7" font-size="14">pixels</text>
+<text x="36" y="219" fill="#eef5fc" font-size="20" font-weight="bold">Open Cyclone V routing model / 50 MHz target</text>
+<text x="36" y="264" fill="#d8e4f2" font-size="15">Placement</text><rect x="175" y="243" width="617.4" height="28" rx="6" fill="#45ce99"/><text x="805" y="263" fill="#91f3c4" font-size="16">68.60</text>
+<text x="36" y="313" fill="#d8e4f2" font-size="15">Routed</text><rect x="175" y="292" width="383.58" height="28" rx="6" fill="#ea817e"/><text x="569" y="312" fill="#ea817e" font-size="16">42.62</text>
+<text x="36" y="362" fill="#d8e4f2" font-size="15">Final</text><rect x="175" y="341" width="369.54" height="28" rx="6" fill="#ea817e"/><text x="555" y="361" fill="#ea817e" font-size="16">41.06</text>
+<path d="M625 234V383" stroke="#f1d58c" stroke-width="2" stroke-dasharray="5 5"/><text x="625" y="401" fill="#f1d58c" font-size="14" text-anchor="middle">50 MHz</text>
+<text x="36" y="438" fill="#ea817e" font-size="16" font-weight="bold">REJECTED: timing closure failed, candidate removed. Simulation passed.</text>
+</g></svg>

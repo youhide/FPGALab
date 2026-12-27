@@ -1,0 +1,30 @@
+{
+  "accepted": false,
+  "exit_code": 1,
+  "rbf_sha256": null,
+  "seed": 1,
+  "timing_samples": [
+    {
+      "met_target": true,
+      "mhz": 68.6
+    },
+    {
+      "met_target": false,
+      "mhz": 42.62
+    },
+    {
+      "met_target": false,
+      "mhz": 41.06
+    }
+  ],
+  "utilization": {
+    "MISTRAL_BUF": 1489,
+    "MISTRAL_CLKENA": 1,
+    "MISTRAL_COMB": 4945,
+    "MISTRAL_FF": 2430,
+    "MISTRAL_IO": 14,
+    "MISTRAL_M10K": 57,
+    "cyclonev_hps_interface_mpu_general_purpose": 0,
+    "cyclonev_oscillator": 0
+  }
+}
