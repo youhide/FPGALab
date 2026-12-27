@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="t d">
+<title id="t">Mutable-pointer diagnostic and timing</title>
+<desc id="d">74 commands per run, 32 corrections and 57.93 MHz modeled target frequency. Both actual pointer destinations checked.</desc>
+<rect width="1000" height="460" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="32" y="43" font-size="16" fill="#79e0bd">FPGALAB / STUDY 087 / POINTER FIT</text>
+<text x="32" y="83" font-size="29" font-weight="bold">Autonomous mutable-pointer rollback</text>
+<text x="32" y="116" font-size="15" fill="#9eb2cb">Cyclone V • independent target counters • two final readbacks</text>
+<rect x="32" y="142" width="936" height="100" rx="10" fill="#223548"/>
+<text x="50" y="173" font-size="14" fill="#9eb2cb">Final modeled frequency / 50 MHz target (scale: 0–100 MHz)</text>
+<rect x="50" y="190" width="882" height="25" rx="5" fill="#182734"/>
+<rect x="50" y="190" width="510.94" height="25" rx="5" fill="#79e0bd"/>
+<path d="M491 182v42" stroke="#f2bc82" stroke-width="3"/>
+<text x="590" y="209" font-size="19" fill="#79e0bd">57.93 MHz</text>
+<g font-size="14" fill="#9eb2cb"><text x="34" y="278">Commands per run</text><text x="360" y="278">Corrections</text><text x="720" y="278">Reset runs</text></g>
+<g font-size="32" font-weight="bold"><text x="34" y="318">74</text><text x="360" y="318">32</text><text x="720" y="318">2</text></g>
+<rect x="32" y="346" width="936" height="57" rx="8" fill="#223548"/>
+<text x="50" y="381" font-size="16" fill="#79e0bd">Both targets recovered • 8 refusals • bad oracle rejected</text>
+<text x="34" y="436" font-size="14" fill="#9eb2cb">5,244 COMB • 1,908 FF • 17 M10K • no physical qualification</text>
+</g></svg>

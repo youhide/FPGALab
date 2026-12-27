@@ -1,0 +1,11 @@
+sources=(
+    ../085-65c816-indirect/rtl/cpu816.sv
+    ../086-65c816-pointer-rollback/rtl/frame816.sv
+    ../086-65c816-pointer-rollback/rtl/console816.sv
+    ../009-hybrid-state/rtl/hybrid_rollback.sv
+    ../022-bounded-console-pool/rtl/pool_adapter.sv
+    ../021-shared-page-pool/rtl/pooled_undo.sv
+    ../010-instruction-core/rtl/memory_arbiter.sv
+    ../016-synthesis-baseline/rtl/console_ram.sv
+    rtl/probe.sv
+)
