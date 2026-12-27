@@ -57,6 +57,8 @@ is modified.
 
 ## Remaining platform responsibilities
 
+The compile-only direct word callback is not deployable: [study 063](../063-bounded-owner-word/RESULTS.md) found unbounded upstream ACK waits and validates a bounded callback model.
+
 The exact Main_MiSTer owner loop integration, real reset/reconfiguration
 event notification, connection access control and shutdown lifecycle
 must be reviewed before installation. The current component assumes

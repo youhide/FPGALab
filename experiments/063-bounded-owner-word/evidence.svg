@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430">
+<rect width="1000" height="430" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="46" fill="#eef5fc" font-size="27" font-weight="bold">063 / Bounded owner-word handshake</text>
+<text x="36" y="76" fill="#9cacc2" font-size="15">Pinned upstream audit · fixed read/time budgets · no indefinite ACK wait</text>
+<rect x="36" y="105" width="290" height="98" rx="12" fill="#512a33"/><text x="181" y="149" fill="#f5b0ac" font-size="30" font-weight="bold" text-anchor="middle">2</text><text x="181" y="178" fill="#f5b0ac" font-size="15" text-anchor="middle">upstream unbounded loops</text>
+<rect x="355" y="105" width="290" height="98" rx="12" fill="#164a43"/><text x="500" y="149" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">8 reads</text><text x="500" y="178" fill="#c4e1d4" font-size="15" text-anchor="middle">stuck ACK fixture limit</text>
+<rect x="674" y="105" width="290" height="98" rx="12" fill="#164a43"/><text x="819" y="149" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">1 / 1</text><text x="819" y="178" fill="#c4e1d4" font-size="15" text-anchor="middle">owner acquire / release</text>
+<text x="36" y="247" fill="#eef5fc" font-size="18" font-weight="bold">Failure boundaries tested</text>
+<rect x="36" y="270" width="450" height="56" rx="8" fill="#26384f"/><text x="261" y="303" fill="#eef5fc" font-size="16" text-anchor="middle">8 generation transitions</text>
+<rect x="514" y="270" width="450" height="56" rx="8" fill="#26384f"/><text x="739" y="303" fill="#eef5fc" font-size="16" text-anchor="middle">5 readiness losses</text>
+<text x="36" y="382" fill="#f1d58c" font-size="16">Poison and release on failure; no automatic replay or physical access.</text>
+</g></svg>

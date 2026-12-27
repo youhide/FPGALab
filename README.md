@@ -72,6 +72,7 @@ Small experiments, measurable results, and clear boundaries between simulation a
 | 060 | [Version 2 Fit Probe](experiments/060-v2-fit-probe) | Diagnostic raw HPS and v2 console in open flow | 50.95 MHz final offline model; 12,903 staged ACKs · [study results](experiments/060-v2-fit-probe/RESULTS.md) |
 | 061 | [Reduced Audio Rate Ratio](experiments/061-reduced-audio-ratio) | GCD-reduced fractional PCM phase | 5,000,015 checks, 40% fewer isolated mapped ALUTs · [study results](experiments/061-reduced-audio-ratio/RESULTS.md) |
 | 062 | [Local Bus-owner IPC](experiments/062-owner-ipc) | Bounded Rust/C++ local IPC and single owner transaction execution | 94 actual hps_io sessions released; reset/timeout checks · [study results](experiments/062-owner-ipc/RESULTS.md) |
+| 063 | [Bounded Owner-word Handshake](experiments/063-bounded-owner-word) | Deadline-bounded ACK callback and fail-closed IPC | Two upstream unbounded loops found; stuck ACK isolated in 8 reads · [study results](experiments/063-bounded-owner-word/RESULTS.md) |
 
 <img src="experiments/001-frame-sync/architecture.svg" width="100%" alt="Frame Sync architecture: Linux Rust peer exchanges input packets with a future FPGA host. RTL and Rust are compared through canonical checkpoints." />
 
@@ -483,6 +484,14 @@ owner on a local Unix stream. The fixture executed a real sequence-zero
 STEP through the actual pinned hps_io RTL and released all sessions.
 [Read the study](experiments/062-owner-ipc/RESULTS.md).
 
+### 063 · Bounded Owner-word Handshake
+
+<img src="experiments/063-bounded-owner-word/evidence.svg" width="100%" alt="Bounded owner word handshake under stuck ACK and reset" />
+
+The existing upstream word helper has two unbounded ACK waits.
+The callback model uses finite budgets and rejects an uncertain
+transaction without retaining the selected bus. [Read the study](experiments/063-bounded-owner-word/RESULTS.md).
+
 ## Run locally
 
 Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No FPGA board required.
@@ -491,7 +500,7 @@ Requirements: Rust (stable 1.85 or later), Icarus Verilog 12, Bash, Python 3. No
 bash test.sh
 ```
 
-The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, two-host raw-GP netplay, complete GP netplay outage recovery, shared-clock scaled video, core extension framing, fractional PCM pacing, real core-facing extension simulation, Rust host framing, paced status polling, serialized sessions, evidence auditing authenticated input admission and authenticated live-console fault scenarios session bootstrap live-console bootstrap integration progress-based liveness reset-fenced extension checks versioned transaction trailers owner-observed reset epochs integrated v2 network console, diagnostic fit probe reduced PCM ratio checks and local C++ owner IPC. Experiments 016, 017, 021–024 and 061 also have optional Yosys synthesis entry points. Experiments 027–034, 036, 041, 042 and 060 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiments 039, 040, 049, 054 and 058 have optional ARM cross-target/QEMU execution entry points. Study 050 offers an optional pinned-framework/backend coverage audit. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required for execution; studies 051–055 initially download their locked cryptographic and system-random dependencies.
+The scripts run formatting checks, Rust tests, the UDP demo, the RTL comparison, the hybrid network experiment, and the RTL rollback experiment, predictive networking, variable-latency replay, streamed checkpoint storage, memory-backed rollback, incremental page undo, hybrid register/memory replay, instruction-core execution, raster presentation, confirmed audio output, integrated console verification, input-only networking between two live console simulations, independently paced peers with cumulative acknowledgments, synchronous memory integration, transactional host mailbox operation, Rust-to-mailbox retry recovery, independent Rust UDP hosts using live mailboxes, complete-outage recovery/termination, shared-page pool memory tests, bounded-pool console netplay, an autonomous rollback self-test, diagnostic video verification, MiSTer evaluation interface simulation, session agreement/epoch isolation, the open-flow probe wrapper simulation, raster observation with registered telemetry, autonomous console verification, multi-stage CPU integration, registered command stability, an isolated GP-port protocol, staged checkpoint response validation, GP-segmented mailbox netplay, integrated HPS behavioral wrapper, Rust GP codec, two-host raw-GP netplay, complete GP netplay outage recovery, shared-clock scaled video, core extension framing, fractional PCM pacing, real core-facing extension simulation, Rust host framing, paced status polling, serialized sessions, evidence auditing authenticated input admission and authenticated live-console fault scenarios session bootstrap live-console bootstrap integration progress-based liveness reset-fenced extension checks versioned transaction trailers owner-observed reset epochs integrated v2 network console, diagnostic fit probe reduced PCM ratio checks local C++ owner IPC and bounded owner-word checks. Experiments 016, 017, 021–024 and 061 also have optional Yosys synthesis entry points. Experiments 027–034, 036, 041, 042 and 060 have optional source-built open place-and-route entry points where specified; they do not program hardware. Experiments 039, 040, 049, 054 and 058 have optional ARM cross-target/QEMU execution entry points. Study 050 offers an optional pinned-framework/backend coverage audit. Each experiment also has its own test entry point. It generates temporary test vectors locally; no game ROM, external service, or account is required for execution; studies 051–055 initially download their locked cryptographic and system-random dependencies.
 
 ## Lab principles
 
@@ -515,7 +524,7 @@ any of the offline results.
 ## Next experiments
 
 - Establish a full qualified board-framework build with official vendor tooling or a verified complete open-flow implementation.
-- Integrate the local bus-owner IPC boundary into the actual Main_MiSTer scheduling paths with lifecycle generation reporting, connection access control and physical CDC/clock constraints.
+- Integrate the deadline-aware word callback and local bus-owner IPC into the actual Main_MiSTer scheduling paths with lifecycle generation reporting, connection access control and physical CDC/clock constraints.
 - Integrate the bounded bootstrap into an independent production network owner with secure out-of-band session-key provisioning and actual initial-state identity.
 - Extend portable instruction and peripheral coverage; verify multi-writer/DMA behavior before targeting a complete commercial console.
 
