@@ -1,0 +1,240 @@
+// Independent instruction-level model and deterministic bus fixtures.
+// No external ROM, emulator or CPU-core implementation is imported.
+use std::io::{self, Write};
+
+#[derive(Clone, Copy)]
+struct State {
+    a: u16, x: u16, y: u16, s: u16, d: u16, pc: u16,
+    dbr: u8, pbr: u8, p: u8, e: bool,
+}
+#[derive(Clone, Copy)]
+struct Event { addr: u32, write: bool, byte: u8 }
+impl State {
+    fn pack(self) -> u128 {
+        u128::from(self.a) | (u128::from(self.x) << 16) |
+        (u128::from(self.y) << 32) | (u128::from(self.s) << 48) |
+        (u128::from(self.d) << 64) | (u128::from(self.pc) << 80) |
+        (u128::from(self.dbr) << 96) | (u128::from(self.pbr) << 104) |
+        (u128::from(self.p) << 112) | (u128::from(self.e) << 120)
+    }
+    fn flag(&self, mask: u8) -> bool { self.p & mask != 0 }
+    fn set(&mut self, mask: u8, v: bool) {
+        if v { self.p |= mask; } else { self.p &= !mask; }
+    }
+    fn nz(&mut self, v: u16, mask: u16) {
+        self.set(0x80, v & ((mask >> 1) + 1) != 0);
+        self.set(2, v & mask == 0);
+    }
+    fn normalize(&mut self) {
+        if self.e { self.p |= 0x30; self.s = 0x100 | (self.s & 0xff); }
+        if self.flag(0x10) { self.x &= 0xff; self.y &= 0xff; }
+    }
+    fn byte(&mut self, trace: &mut Vec<Event>, v: u8) -> u16 {
+        trace.push(Event { addr: (u32::from(self.pbr) << 16) | u32::from(self.pc), write: false, byte: v });
+        self.pc = self.pc.wrapping_add(1);
+        u16::from(v)
+    }
+    fn stack_offset(&self, increment: bool) -> u16 {
+        let next=if increment { self.s.wrapping_add(1) } else { self.s.wrapping_sub(1) };
+        if self.e { 0x100 | (next & 255) } else { next }
+    }
+    fn push(&mut self, trace:&mut Vec<Event>, v:u8) {
+        trace.push(Event{addr:u32::from(self.s),write:true,byte:v});
+        self.s=self.stack_offset(false);
+    }
+    fn pull(&mut self, trace:&mut Vec<Event>, v:u8) -> u8 {
+        self.s=self.stack_offset(true);
+        trace.push(Event{addr:u32::from(self.s),write:false,byte:v});
+        v
+    }
+    fn push_word(&mut self, trace:&mut Vec<Event>, v:u16) {
+        self.push(trace,(v>>8) as u8);self.push(trace,v as u8);
+    }
+    fn set_a(&mut self, v: u16, mask: u16) {
+        self.a = (self.a & !mask) | (v & mask);
+        self.nz(v, mask);
+    }
+    fn run(mut self, op: u8, args: [u8; 3], data: [u8; 2]) -> (Self, bool, Vec<Event>) {
+        let mut trace = Vec::new();
+        self.byte(&mut trace, op);
+        let amask = if self.flag(0x20) { 0xff } else { 0xffff };
+        let imask = if self.flag(0x10) { 0xff } else { 0xffff };
+        let mut fault = false;
+        match op {
+            0x18 => self.set(1, false),
+            0x38 => self.set(1, true),
+            0xd8 => self.set(8, false),
+            0xf8 => self.set(8, true),
+            0xb8 => self.set(0x40, false),
+            0x58 => self.set(4, false),
+            0x78 => self.set(4, true),
+            0xfb => { let old = self.e; self.e = self.flag(1); self.set(1, old); self.normalize(); }
+            0xe8 | 0xca => {
+                self.x = if op == 0xe8 { self.x.wrapping_add(1) } else { self.x.wrapping_sub(1) } & imask;
+                self.nz(self.x, imask);
+            }
+            0xc8 | 0x88 => {
+                self.y = if op == 0xc8 { self.y.wrapping_add(1) } else { self.y.wrapping_sub(1) } & imask;
+                self.nz(self.y, imask);
+            }
+            0x48 | 0xda | 0x5a | 0x08 => {
+                let (v,mask)=match op {0x48=>(self.a,amask),0xda=>(self.x,imask),
+                    0x5a=>(self.y,imask),_=>(u16::from(self.p),255)};
+                if mask>255 {self.push_word(&mut trace,v);} else {self.push(&mut trace,v as u8);}
+            }
+            0x68 | 0xfa | 0x7a | 0x28 => {
+                let mask=match op {0x68=>amask,0xfa|0x7a=>imask,_=>255};
+                let mut v=u16::from(self.pull(&mut trace,data[0]));
+                if mask>255 {v|=u16::from(self.pull(&mut trace,data[1]))<<8;}
+                match op {
+                    0x68=>self.set_a(v,mask),
+                    0xfa=>{self.x=v;self.nz(v,mask);}
+                    0x7a=>{self.y=v;self.nz(v,mask);}
+                    _=>{self.p=v as u8;self.normalize();}
+                }
+            }
+            0x20 => {
+                let lo=self.byte(&mut trace,args[0]);let hi=self.byte(&mut trace,args[1]);
+                self.push_word(&mut trace,self.pc.wrapping_sub(1));
+                self.pc=(hi<<8)|lo;
+            }
+            0x22 => {
+                if self.e {fault=true;}
+                else {
+                    let lo=self.byte(&mut trace,args[0]);let hi=self.byte(&mut trace,args[1]);
+                    let old_bank=self.pbr;self.push(&mut trace,old_bank);
+                    let bank=self.byte(&mut trace,args[2]) as u8;
+                    self.push_word(&mut trace,self.pc.wrapping_sub(1));
+                    self.pbr=bank;self.pc=(hi<<8)|lo;
+                }
+            }
+            0x60|0x6b => {
+                if self.e && op==0x6b {fault=true;}
+                else {
+                    let lo=self.pull(&mut trace,data[0]);let hi=self.pull(&mut trace,data[1]);
+                    if op==0x6b {self.pbr=self.pull(&mut trace,args[2]);}
+                    self.pc=u16::from_le_bytes([lo,hi]).wrapping_add(1);
+                }
+            }
+            0xea => {}
+            0xc2 | 0xe2 => {
+                let v = self.byte(&mut trace, args[0]) as u8;
+                self.p = if op == 0xc2 { self.p & !v } else { self.p | v };
+                self.normalize();
+            }
+            0xa9 | 0xa2 | 0xa0 | 0x69 | 0x49 | 0x29 | 0x09 | 0xe9 | 0xc9 | 0xe0 | 0xc0 | 0x89 => {
+                let mask = if matches!(op,0xa2|0xa0|0xe0|0xc0) { imask } else { amask };
+                let mut v = self.byte(&mut trace, args[0]);
+                if mask > 255 { v |= self.byte(&mut trace, args[1]) << 8; }
+                match op {
+                    0xa9 => self.set_a(v, mask),
+                    0xa2 => { self.x = v; self.nz(v, mask); }
+                    0xa0 => { self.y = v; self.nz(v, mask); }
+                    0x49 => self.set_a(self.a ^ v, mask),
+                    0x29 => self.set_a(self.a & v, mask),
+                    0x09 => self.set_a(self.a | v, mask),
+                    0xe9 => {
+                        if self.flag(8) { fault = true; }
+                        else {
+                            let lhs=i32::from(self.a & mask);
+                            let rhs=i32::from(v);
+                            let diff=lhs-rhs-i32::from(!self.flag(1));
+                            let result=diff as u16 & mask;
+                            let sign=(mask>>1)+1;
+                            let signed=|q:i32| if q & i32::from(sign)!=0 { q-i32::from(mask)-1 } else {q};
+                            let signed_diff=signed(lhs)-signed(rhs)-i32::from(!self.flag(1));
+                            self.set(1,diff>=0);
+                            self.set(0x40,signed_diff < -i32::from(sign) || signed_diff >= i32::from(sign));
+                            self.set_a(result,mask);
+                        }
+                    }
+                    0xc9|0xe0|0xc0 => {
+                        let lhs=(match op {0xc9=>self.a,0xe0=>self.x,_=>self.y}) & mask;
+                        self.set(1,lhs>=v);
+                        self.nz(lhs.wrapping_sub(v),mask);
+                    }
+                    0x89 => self.set(2,(self.a & v & mask)==0),
+                    0x69 => {
+                        if self.flag(8) { fault = true; }
+                        else {
+                            let left = self.a & mask;
+                            let sum = u32::from(left) + u32::from(v) + u32::from(self.flag(1));
+                            let result = sum as u16 & mask;
+                            let sign = (mask >> 1) + 1;
+                            self.set(1, sum > u32::from(mask));
+                            self.set(0x40, (left & sign == v & sign) && (left & sign != result & sign));
+                            self.set_a(result, mask);
+                        }
+                    }
+                    _ => unreachable!(),
+                }
+            }
+            0x80 | 0xd0 | 0xf0 | 0x90 | 0xb0 | 0x10 | 0x30 | 0x50 | 0x70 => {
+                let offset = self.byte(&mut trace, args[0]) as u8 as i8;
+                let take = match op { 0x80 => true, 0xd0 => !self.flag(2), 0xf0 => self.flag(2), 0x90 => !self.flag(1),0xb0=>self.flag(1),0x10=>!self.flag(0x80),0x30=>self.flag(0x80),0x50=>!self.flag(0x40),_=>self.flag(0x40) };
+                if take { self.pc = self.pc.wrapping_add_signed(i16::from(offset)); }
+            }
+            0x4c | 0x5c | 0xad | 0x8d | 0xaf | 0x8f => {
+                let low = self.byte(&mut trace, args[0]);
+                let offset = low | (self.byte(&mut trace, args[1]) << 8);
+                let bank = if matches!(op,0x5c|0xaf|0x8f) { self.byte(&mut trace, args[2]) as u8 } else { self.dbr };
+                if op == 0x4c || op == 0x5c {
+                    self.pc = offset;
+                    if op == 0x5c { self.pbr = bank; }
+                } else if amask > 255 && offset == 0xffff {
+                    fault = true;
+                } else {
+                    let addr = (u32::from(bank) << 16) | u32::from(offset);
+                    let store = matches!(op,0x8d|0x8f);
+                    let n = if amask > 255 { 2 } else { 1 };
+                    for i in 0..n {
+                        trace.push(Event { addr: addr + i as u32, write: store, byte: if store { (self.a >> (i*8)) as u8 } else { data[i] } });
+                    }
+                    if !store { self.set_a(u16::from_le_bytes(data), amask); }
+                }
+            }
+            _ => fault = true,
+        }
+        (self, fault, trace)
+    }
+}
+fn rng(seed: &mut u64) -> u64 {
+    *seed ^= *seed << 13; *seed ^= *seed >> 7; *seed ^= *seed << 17; *seed
+}
+fn main() -> io::Result<()> {
+    let mut seed = 0xeafc_12d4_b517_93a1;
+    let ops = [0x18,0x38,0xd8,0xf8,0xfb,0xe8,0xca,0xc8,0x88,0xea,0xc2,0xe2,0xa9,0xa2,0xa0,0x69,0x49,0x29,0x09,0x80,0xd0,0xf0,0x90,0xb0,0x4c,0x5c,0xad,0x8d,0xaf,0x8f,0x48,0x68,0xda,0xfa,0x5a,0x7a,0x08,0x28,0x20,0x60,0x22,0x6b,0xe9,0xc9,0xe0,0xc0,0x89,0x10,0x30,0x50,0x70,0xb8,0x58,0x78,0x00,0xff];
+    let mut out = io::BufWriter::new(io::stdout().lock());
+    const MIXED:usize=28_000;
+    const N:usize=MIXED+2*256*256;
+    writeln!(out,"{N}")?;
+    let mut faults=0; let mut bus=0;
+    for i in 0..N {
+        let mut rand = || rng(&mut seed);
+        let mut state=State { a:rand() as u16,x:rand() as u16,y:rand() as u16,s:rand() as u16,d:rand() as u16,
+            pc:if i%7==0 {0xffff-(i%3) as u16} else {rand() as u16},
+            dbr:rand() as u8,pbr:rand() as u8,p:rand() as u8,e:i%3==0 };
+        if i%8==0 {state.s=0x0000;}else if i%8==1 {state.s=0xffff;}
+        else if i%8==2 {state.s=0x00ff;}else if i%8==3 {state.s=0x0100;}
+        state.normalize();
+        // Exercise all selected encodings regularly. Force boundary and
+        // arithmetic edge operands without changing the reference semantics.
+        let mut op=ops[i%ops.len()];
+        let mut args=if i%11==0 {[0xff,0xff,0xff]} else {[rand() as u8,rand() as u8,rand() as u8]};
+        let data=[rand() as u8,rand() as u8];
+        if i>=MIXED {
+            let n=i-MIXED;
+            op=0xe9;
+            state.a=(state.a & 0xff00)|((n>>9) as u16);
+            args[0]=(n>>1) as u8;
+            state.p=(state.p|0x20)&!0x09 | ((n&1) as u8);
+            state.normalize();
+        }
+        let (expected,fault,trace)=state.run(op,args,data);
+        faults+=usize::from(fault);bus+=trace.len();
+        writeln!(out,"{:032x} {:032x} {} {}",state.pack(),expected.pack(),u8::from(fault),trace.len())?;
+        for ev in trace { writeln!(out,"{:06x} {} {:02x}",ev.addr,u8::from(ev.write),ev.byte)?; }
+    }
+    eprintln!("{N} instruction vectors; {faults} explicit traps; {bus} expected byte transactions");
+    Ok(())
+}
