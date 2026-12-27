@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410">
+<rect width="1000" height="410" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="46" fill="#eef5fc" font-size="27" font-weight="bold">053 / Bounded session bootstrap</text>
+<text x="36" y="76" fill="#9cacc2" font-size="15">OS-generated session material · retry and readiness · deterministic virtual clock</text>
+<rect x="36" y="104" width="290" height="101" rx="12" fill="#164a43"/><text x="181" y="148" fill="#91f3c4" font-size="30" font-weight="bold" text-anchor="middle">64 + 64</text><text x="181" y="177" fill="#c4e1d4" font-size="15" text-anchor="middle">distinct keys and nonces</text>
+<rect x="355" y="104" width="290" height="101" rx="12" fill="#26384f"/><text x="500" y="148" fill="#e2e9f2" font-size="30" font-weight="bold" text-anchor="middle">660 ms</text><text x="500" y="177" fill="#a3b4ca" font-size="15" text-anchor="middle">virtual completion time</text>
+<rect x="674" y="104" width="290" height="101" rx="12" fill="#512a33"/><text x="819" y="148" fill="#f5b0ac" font-size="30" font-weight="bold" text-anchor="middle">5 s</text><text x="819" y="177" fill="#f5b0ac" font-size="15" text-anchor="middle">wrong-key expiry</text>
+<text x="36" y="250" fill="#eef5fc" font-size="18" font-weight="bold">29 handshake datagrams</text>
+<rect x="36" y="271" width="384" height="48" rx="6" fill="#aa4356"/><rect x="420" y="271" width="544" height="48" rx="6" fill="#29966a"/>
+<text x="228" y="301" text-anchor="middle" fill="#fff" font-size="16">12 dropped</text><text x="692" y="301" text-anchor="middle" fill="#fff" font-size="16">17 delivered</text>
+<text x="36" y="366" fill="#f1d58c" font-size="15">Virtual schedule, not latency measurement. Key provisioning remains external.</text>
+</g></svg>

@@ -1,0 +1,10 @@
+[package]
+name = "session-bootstrap"
+version = "0.1.0"
+edition = "2021"
+publish = false
+[dependencies]
+authenticated-session = { path = "../051-authenticated-session" }
+session-agreement = { path = "../026-session-agreement" }
+rust-netplay = { path = "../019-rust-netplay" }
+getrandom = "=0.3.4"
