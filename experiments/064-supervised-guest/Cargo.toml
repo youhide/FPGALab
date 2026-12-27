@@ -1,0 +1,10 @@
+[package]
+name = "supervised-guest"
+version = "0.1.0"
+edition = "2021"
+publish = false
+[dependencies]
+owner-ipc = { path = "../062-owner-ipc" }
+rust-mailbox-driver = { path = "../018-rust-mailbox-driver" }
+rust-gp-driver = { path = "../037-rust-gp-driver" }
+transaction-trailer = { path = "../057-transaction-trailer" }

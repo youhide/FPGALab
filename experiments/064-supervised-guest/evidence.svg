@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440">
+<rect width="1000" height="440" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="46" fill="#eef5fc" font-size="27" font-weight="bold">064 / Supervised private guest</text>
+<text x="36" y="76" fill="#9cacc2" font-size="15">Explicit spawn · private inherited FD · no listener · one launch per generation</text>
+<rect x="36" y="110" width="290" height="92" rx="10" fill="#456b9b"/><text x="181" y="145" text-anchor="middle" fill="#fff" font-size="17">C++ owner</text><text x="181" y="173" text-anchor="middle" fill="#e0e9f4" font-size="15">spawn, lifecycle, release</text>
+<path d="M333 156h72" stroke="#9cacc2" stroke-width="4"/><rect x="411" y="115" width="178" height="82" rx="9" fill="#26384f"/><text x="500" y="148" text-anchor="middle" fill="#eef5fc" font-size="16">Private pair</text><text x="500" y="174" text-anchor="middle" fill="#a3b4ca" font-size="14">guest FD 3</text>
+<path d="M595 156h72" stroke="#9cacc2" stroke-width="4"/><rect x="674" y="110" width="290" height="92" rx="10" fill="#164a43"/><text x="819" y="145" text-anchor="middle" fill="#91f3c4" font-size="17">Rust guest</text><text x="819" y="173" text-anchor="middle" fill="#c4e1d4" font-size="15">v2 IPC → real RTL fixture</text>
+<rect x="36" y="245" width="290" height="92" rx="11" fill="#164a43"/><text x="181" y="285" text-anchor="middle" fill="#91f3c4" font-size="28" font-weight="bold">4 / 4</text><text x="181" y="312" text-anchor="middle" fill="#c4e1d4" font-size="15">test guests reaped</text>
+<rect x="355" y="245" width="290" height="92" rx="11" fill="#512a33"/><text x="500" y="285" text-anchor="middle" fill="#f5b0ac" font-size="23" font-weight="bold">No restart</text><text x="500" y="312" text-anchor="middle" fill="#f5b0ac" font-size="15">same generation rejected</text>
+<rect x="674" y="245" width="290" height="92" rx="11" fill="#164a43"/><text x="819" y="285" text-anchor="middle" fill="#91f3c4" font-size="28" font-weight="bold">94</text><text x="819" y="312" text-anchor="middle" fill="#c4e1d4" font-size="15">RTL sessions released</text>
+<text x="36" y="389" fill="#f1d58c" font-size="16">Linux process fixture only. Actual runtime integration and hardware qualification remain pending.</text>
+</g></svg>
