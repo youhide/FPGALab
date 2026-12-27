@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="t d">
+<title id="t">65C816 indirect address construction</title>
+<desc id="d">114 opcode paths and 466880 differential executions with no mismatch. Short pointer page wrap differs from long pointer page crossing.</desc>
+<rect width="1000" height="460" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="32" y="43" font-size="16" fill="#79e0bd">FPGALAB / STUDY 085 / INDIRECT ADDRESSING</text>
+<text x="32" y="83" font-size="29" font-weight="bold">Read pointers before accessing data</text>
+<text x="32" y="116" font-size="15" fill="#9eb2cb">Bank-zero pointer fetch • 24-bit target • width-aware bus</text>
+<rect x="32" y="142" width="450" height="104" rx="10" fill="#223548"/>
+<rect x="518" y="142" width="450" height="104" rx="10" fill="#223548"/>
+<text x="50" y="171" font-size="15" fill="#9eb2cb">Aligned emulation / short pointer</text>
+<text x="50" y="205" font-size="22">12FF → 1200</text>
+<text x="536" y="171" font-size="15" fill="#9eb2cb">Long pointer / three bytes</text>
+<text x="536" y="205" font-size="22">12FF → 1300 → 1301</text>
+<g font-size="14" fill="#9eb2cb"><text x="34" y="285">Opcode paths</text><text x="345" y="285">Executions</text><text x="755" y="285">Mismatch</text></g>
+<g font-size="32" font-weight="bold"><text x="34" y="326">114</text><text x="345" y="326">466,880</text><text x="755" y="326" fill="#79e0bd">0</text></g>
+<rect x="32" y="350" width="936" height="54" rx="8" fill="#223548"/>
+<text x="50" y="384" font-size="15" fill="#79e0bd">30 actual RAM-byte writes • two replay schedules • rollback regression</text>
+<text x="34" y="436" font-size="14" fill="#9eb2cb">2,248 ALUTs • 331 FFs • structural mapping only</text>
+</g></svg>
