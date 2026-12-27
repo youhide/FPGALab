@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450">
+<rect width="1000" height="450" rx="20" fill="#101827"/><g font-family="DejaVu Sans,sans-serif">
+<text x="36" y="46" fill="#eef5fc" font-size="27" font-weight="bold">054 / Native and ARM authenticated console</text>
+<text x="36" y="76" fill="#9cacc2" font-size="15">Lossy bootstrap plus live RTL rollback · exact independent reference</text>
+<rect x="36" y="103" width="290" height="102" rx="12" fill="#164a43"/><text x="181" y="149" fill="#91f3c4" font-weight="bold" font-size="30" text-anchor="middle">55</text><text x="181" y="180" fill="#c4e1d4" font-size="15" text-anchor="middle">exact checkpoints</text>
+<rect x="355" y="103" width="290" height="102" rx="12" fill="#512a33"/><text x="500" y="149" fill="#f5b0ac" font-weight="bold" font-size="30" text-anchor="middle">4,628</text><text x="500" y="180" fill="#f5b0ac" font-size="15" text-anchor="middle">processed hostile rejects</text>
+<rect x="674" y="103" width="290" height="102" rx="12" fill="#26384f"/><text x="819" y="149" fill="#e2e9f2" font-weight="bold" font-size="30" text-anchor="middle">1.056 M</text><text x="819" y="180" fill="#a3b4ca" font-size="15" text-anchor="middle">exact simulated pixels</text>
+<text x="36" y="253" fill="#eef5fc" font-size="17">Native (28)</text><rect x="250" y="231" width="612" height="36" rx="5" fill="#29966a"/><text x="876" y="254" fill="#91f3c4" font-size="16">28</text>
+<text x="36" y="311" fill="#eef5fc" font-size="17">ARM / QEMU (27)</text><rect x="250" y="289" width="590" height="36" rx="5" fill="#456b9b"/><text x="853" y="312" fill="#b5d5fa" font-size="16">27</text>
+<text x="36" y="376" fill="#f1d58c" font-size="16">Native and emulated hosts verified; physical hardware and full framework fit unverified.</text>
+<text x="36" y="409" fill="#9cacc2" font-size="14">Permanent abort compares only captured confirmed states, not final speculative state.</text>
+</g></svg>
