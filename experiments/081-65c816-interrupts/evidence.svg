@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="t d">
+<title id="t">65C816 interrupt entry and replay</title>
+<desc id="d">350144 execution checks, 16000 NMI, 4000 accepted IRQ and 4000 masked IRQ boundaries; zero mismatch.</desc>
+<rect width="1000" height="460" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="32" y="43" font-size="16" fill="#79e0bd">FPGALAB / STUDY 081 / INTERRUPT BOUNDARIES</text>
+<text x="32" y="83" font-size="29" font-weight="bold">Interrupt entry, nesting and return</text>
+<text x="32" y="116" font-size="15" fill="#9eb2cb">Explicit step boundary • NMI priority • native and emulation stacks</text>
+<rect x="32" y="142" width="276" height="98" rx="10" fill="#223548"/>
+<rect x="362" y="142" width="276" height="98" rx="10" fill="#223548"/>
+<rect x="692" y="142" width="276" height="98" rx="10" fill="#223548"/>
+<path d="M310 191h49m-8-7 8 7-8 7M640 191h49m-8-7 8 7-8 7" fill="none" stroke="#79e0bd" stroke-width="2"/>
+<text x="50" y="170" font-size="14" fill="#9eb2cb">1 / Save CPU</text>
+<text x="50" y="208" font-size="23">PBR PC P</text>
+<text x="380" y="170" font-size="14" fill="#9eb2cb">2 / Vector</text>
+<text x="380" y="208" font-size="23">IRQ / NMI</text>
+<text x="710" y="170" font-size="14" fill="#9eb2cb">3 / RTI</text>
+<text x="710" y="208" font-size="23">P PC PBR</text>
+<g font-size="14" fill="#9eb2cb">
+<text x="34" y="280">Instruction / event executions</text>
+<text x="390" y="280">Interrupt boundary checks</text>
+<text x="790" y="280">Mismatch</text>
+</g>
+<g font-size="31" font-weight="bold">
+<text x="34" y="321">350,144</text>
+<text x="390" y="321">24,000</text>
+<text x="790" y="321" fill="#79e0bd">0</text>
+</g>
+<rect x="32" y="346" width="936" height="56" rx="8" fill="#223548"/>
+<text x="51" y="381" font-size="15" fill="#e9b77f">NMI 16,000</text>
+<text x="375" y="381" font-size="15" fill="#79e0bd">IRQ 4,000</text>
+<text x="696" y="381" font-size="15" fill="#bd93f9">Masked IRQ 4,000</text>
+<text x="34" y="436" font-size="14" fill="#9eb2cb">Cyclone V structural: 1,405 ALUTs • 312 FFs • no physical programming</text>
+</g></svg>
