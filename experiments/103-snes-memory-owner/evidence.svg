@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+<title id="title">Study 103 mixed-memory journal owner and measured replay</title>
+<rect width="960" height="480" rx="18" fill="#111827"/>
+<g font-family="system-ui,sans-serif" fill="#e2e8f0">
+<text x="32" y="46" font-size="26" font-weight="700">Study 103 · canonical memory rollback</text>
+<text x="32" y="75" font-size="15" fill="#94a3b8">One physical word owner · first-write page history · no external memory image restore</text>
+<rect x="32" y="109" width="198" height="86" rx="9" fill="#25364d" stroke="#6699cd"/>
+<text x="48" y="137" font-size="18" font-weight="700">65C816 + PPU</text><text x="48" y="163" font-size="14">WRAM / VRAM / CGRAM</text><text x="48" y="182" font-size="13">44 journaled writes</text>
+<path d="M230 151h48" stroke="#94a3b8" stroke-width="3"/>
+<rect x="278" y="109" width="248" height="86" rx="9" fill="#263b57" stroke="#60a5fa"/>
+<text x="294" y="137" font-size="18" font-weight="700">Canonical word owner</text><text x="294" y="162" font-size="14">Read → lane merge → commit</text><text x="294" y="182" font-size="13">Guest ack after journal</text>
+<path d="M526 151h41v-23h38m-38 23v42h38" stroke="#94a3b8" stroke-width="3" fill="none"/>
+<rect x="605" y="94" width="323" height="64" rx="8" fill="#25453d" stroke="#4ade80"/><text x="621" y="119" font-size="18" font-weight="700">197,120 live bytes</text><text x="621" y="142" font-size="14">49,280 exact physical words</text>
+<rect x="605" y="172" width="323" height="64" rx="8" fill="#263b57" stroke="#60a5fa"/><text x="621" y="197" font-size="18" font-weight="700">4 KiB shared history</text><text x="621" y="220" font-size="14">3 allocated pages per actual program</text>
+<rect x="32" y="270" width="896" height="119" rx="12" stroke="#4ade80" fill="#172f2c"/>
+<text x="51" y="302" font-size="22" font-weight="700" fill="#86efac">246,400 canonical word comparisons</text>
+<text x="51" y="332" font-size="16">985,600 compared bytes · 130 CPU steps · exact rewind and replay</text>
+<text x="51" y="361" font-size="16">Fifth-page capacity test: no successful ack · no new live word mutation</text>
+<text x="32" y="434" font-size="14" fill="#94a3b8">Linux simulation · logical capacity only · no full frame scheduler, DMA, concurrent scanout or hardware fitting</text>
+</g>
+</svg>
