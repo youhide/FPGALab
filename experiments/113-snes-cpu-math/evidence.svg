@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title">
+<title id="title">113 — iterative unsigned CPU arithmetic MMIO compatibility</title>
+<rect width="960" height="430" rx="18" fill="#111827"/>
+<g font-family="system-ui,sans-serif" fill="#e2e8f0">
+<text x="32" y="45" font-size="26" font-weight="700">Study 113 · CPU arithmetic MMIO</text>
+<text x="32" y="75" font-size="15" fill="#94a3b8">Iterative shift/add and restoring division · retained working state</text>
+<rect x="32" y="105" width="432" height="112" rx="10" fill="#263b57" stroke="#60a5fa"/>
+<text x="50" y="138" font-size="23" font-weight="700">65,536 byte products</text><text x="50" y="169" font-size="17">All 256 × 256 unsigned combinations</text><text x="50" y="195" font-size="14">8 iterations · 48 virtual master ticks</text>
+<rect x="482" y="105" width="446" height="112" rx="10" fill="#263b57" stroke="#60a5fa"/>
+<text x="500" y="138" font-size="23" font-weight="700">32,768 division vectors</text><text x="500" y="169" font-size="17">Every divisor · zero and edge cases</text><text x="500" y="195" font-size="14">16 iterations · 96 virtual master ticks</text>
+<rect x="32" y="252" width="896" height="130" rx="12" fill="#172f2c" stroke="#4ade80"/>
+<text x="50" y="286" font-size="22" font-weight="700" fill="#86efac">16 actual observed WRAM result bytes identical to Snes9x</text>
+<text x="50" y="319" font-size="17">98,304 arithmetic cases · 147,840 canonical word comparisons</text>
+<text x="50" y="351" font-size="15">Mid-operation checkpoint restored · early read refused · actual CPU program replayed</text>
+<text x="32" y="404" font-size="13" fill="#94a3b8">Settled result compatibility · virtual nominal delay only · no physical arithmetic timing claim</text>
+</g></svg>
