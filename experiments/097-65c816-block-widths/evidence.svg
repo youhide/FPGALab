@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="t d">
+<title id="t">Block moves with independently selected index and count widths</title>
+<desc id="d">Full 16-bit count with width-selected index increments; 800 complete external block programs and 402522 transferred byte boundaries without mismatch.</desc>
+<rect width="1000" height="460" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="32" y="43" font-size="16" fill="#79e0bd">FPGALAB / STUDY 097 / BLOCK WIDTHS</text>
+<text x="32" y="83" font-size="29" font-weight="bold">Transfer byte, then checkpoint</text>
+<text x="32" y="116" font-size="15" fill="#9eb2cb">Native and emulation · 8/16-bit indices · independent 16-bit count</text>
+<rect x="32" y="142" width="276" height="94" rx="10" fill="#223548"/>
+<rect x="362" y="142" width="276" height="94" rx="10" fill="#223548"/>
+<rect x="692" y="142" width="276" height="94" rx="10" fill="#223548"/>
+<path d="M310 189h49m-8-7 8 7-8 7M640 189h49m-8-7 8 7-8 7" fill="none" stroke="#79e0bd" stroke-width="2"/>
+<text x="50" y="170" font-size="14" fill="#9eb2cb">Source and destination</text><text x="50" y="205" font-size="21">Read + write</text>
+<text x="380" y="170" font-size="14" fill="#9eb2cb">Index width</text><text x="380" y="205" font-size="21">X/Y ± 1</text>
+<text x="710" y="170" font-size="14" fill="#9eb2cb">Independent count</text><text x="710" y="205" font-size="21">A − 1 / PC</text>
+<g font-size="14" fill="#9eb2cb"><text x="34" y="275">Full transfer runs</text><text x="365" y="275">Byte boundaries</text><text x="755" y="275">Mismatch</text></g>
+<g font-size="32" font-weight="bold"><text x="34" y="316">800</text><text x="365" y="316">402,522</text><text x="755" y="316" fill="#79e0bd">0</text></g>
+<rect x="32" y="346" width="936" height="57" rx="8" fill="#223548"/>
+<text x="50" y="381" font-size="16" fill="#79e0bd">280 external X8 wrapping programs · 37 extended PLB page-two rows</text>
+<text x="34" y="436" font-size="14" fill="#9eb2cb">3,327 ALUTs · 310 FFs · structural mapping only · no physical qualification</text>
+</g></svg>
