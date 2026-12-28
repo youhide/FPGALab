@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-labelledby="t d">
+<title id="t">Serial decimal correction versus carry lookahead</title>
+<desc id="d">Final modeled timing improves from a rejected 42.89 MHz to an accepted 54.32 MHz with identical 50 MHz constraint. 1,937,344 local instruction executions and 80,000 external corpus executions pass.</desc>
+<rect width="1000" height="500" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="32" y="43" font-size="16" fill="#79e0bd">FPGALAB / STUDY 098 / DECIMAL LOOKAHEAD</text>
+<text x="32" y="83" font-size="29" font-weight="bold">Break the decimal timing bottleneck</text>
+<text x="32" y="116" font-size="15" fill="#9eb2cb">Exact Cyclone V target · unchanged 50 MHz requirement · seed 1</text>
+<g font-size="14" fill="#9eb2cb">
+<text x="35" y="169">Serial final model</text>
+<text x="35" y="234">Lookahead final model</text>
+<text x="35" y="299">Lookahead routed model</text>
+</g>
+<rect x="260" y="145" width="610" height="28" rx="7" fill="#223548"/>
+<rect x="260" y="210" width="610" height="28" rx="7" fill="#223548"/>
+<rect x="260" y="275" width="610" height="28" rx="7" fill="#223548"/>
+<rect x="260" y="145" width="327" height="28" rx="7" fill="#ed8b94"/>
+<rect x="260" y="210" width="414" height="28" rx="7" fill="#79e0bd"/>
+<rect x="260" y="275" width="430" height="28" rx="7" fill="#6dc8de"/>
+<path d="M641 132v184" stroke="#edf3ff" stroke-dasharray="5 5" stroke-width="2"/>
+<text x="650" y="134" font-size="12" fill="#edf3ff">50 MHz gate</text>
+<g font-size="19" font-weight="bold"><text x="884" y="166" fill="#ed8b94">42.89</text><text x="884" y="231" fill="#79e0bd">54.32</text><text x="884" y="296" fill="#6dc8de">56.37</text></g>
+<text x="260" y="336" font-size="14" fill="#ed8b94">Serial: rejected</text>
+<text x="550" y="336" font-size="14" fill="#79e0bd">Lookahead: accepted offline</text>
+<rect x="32" y="359" width="936" height="69" rx="8" fill="#223548"/>
+<text x="50" y="386" font-size="17" fill="#79e0bd">1,937,344 local + 80,000 external executions, zero unexpected mismatch</text>
+<text x="50" y="412" font-size="15" fill="#9eb2cb">114 decimal checks per autonomous reset · 74 commands</text>
+<text x="34" y="472" font-size="14" fill="#9eb2cb">6,344 COMB · 1,893 FF · 17 M10K · isolated offline route only</text>
+</g></svg>
