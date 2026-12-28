@@ -1,0 +1,30 @@
+{
+  "aluts": 18438,
+  "board_framework_included": false,
+  "clock_timing": null,
+  "dsp": 8,
+  "ffs": 10592,
+  "m10k": 338,
+  "mapped_cells": {
+    "MISTRAL_ALUT2": 1379,
+    "MISTRAL_ALUT3": 2181,
+    "MISTRAL_ALUT4": 3960,
+    "MISTRAL_ALUT5": 3832,
+    "MISTRAL_ALUT6": 1762,
+    "MISTRAL_ALUT_ARITH": 5324,
+    "MISTRAL_FF": 10592,
+    "MISTRAL_M10K": 338,
+    "MISTRAL_MLAB": 2467,
+    "MISTRAL_MUL18X18": 8,
+    "MISTRAL_NOT": 156
+  },
+  "mapped_with_dsp": true,
+  "mlab_primitives": 2467,
+  "physical_qualified": false,
+  "place_route": false,
+  "programming_allowed": false,
+  "structural_only": true,
+  "target_family": "cyclonev",
+  "tool": "Yosys 0.52",
+  "top": "snes_latest_diagnostic"
+}

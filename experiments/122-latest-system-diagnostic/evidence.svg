@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 435">
+<rect width="1100" height="435" rx="20" fill="#171b2a"/>
+<g font-family="monospace" fill="#e8eaff">
+<text x="32" y="45" font-size="24" font-weight="bold">CONSOLIDATED SYSTEM · STRUCTURAL GATE</text>
+<text x="32" y="73" font-size="14" fill="#9ab4ce">Yosys 0.52 · Cyclone V standalone native primitives · no physical fit or fmax claim</text>
+<rect x="32" y="97" width="500" height="220" rx="12" fill="#24354c"/>
+<text x="52" y="125" font-size="16" fill="#8ee4f6">AUTONOMOUS RESET-TO-VERDICT</text>
+<text x="52" y="162" font-size="25">2,650,409 clocks</text>
+<text x="52" y="195" font-size="18">131,648 memory checks</text>
+<text x="52" y="224" font-size="18">66 exact confirmed stereo pairs</text>
+<text x="52" y="261" font-size="16" fill="#bf9cf6">STATE D5D7056A</text>
+<text x="52" y="286" font-size="16" fill="#bf9cf6">PCM   FF063663</text>
+<rect x="550" y="97" width="518" height="220" rx="12" fill="#24354c"/>
+<text x="570" y="125" font-size="16" fill="#8ee4f6">STANDALONE NATIVE MAPPING</text>
+<text x="570" y="160" font-size="21">18,438 ALUT</text>
+<text x="570" y="187" font-size="21">10,592 FF</text>
+<text x="570" y="214" font-size="21">338 M10K</text>
+<text x="570" y="241" font-size="21">2,467 MLAB primitives</text>
+<text x="570" y="268" font-size="21">8 DSP multipliers</text>
+<text x="570" y="296" font-size="14" fill="#aab3c8">Not physical block utilization</text>
+<rect x="32" y="340" width="1036" height="64" rx="12" fill="#30445c"/>
+<text x="52" y="368" font-size="17">PASS: logical / structural / pinned source preparation</text>
+<text x="52" y="390" font-size="14" fill="#c8a9ee">BLOCKED: official Quartus fitter, multicorner timing and physical authorization</text>
+</g></svg>
