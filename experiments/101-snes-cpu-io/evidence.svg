@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+<title id="title">101 — CPU I/O interrupt and controller state</title><desc id="desc">Actual original CPU takes NMI and IRQ, reads two joypad serial ports, and exactly replays CPU, device checkpoint and RAM after coordinated restore.</desc>
+<rect width="960" height="560" rx="18" fill="#111827"/>
+<g font-family="system-ui,sans-serif" fill="#e2e8f0">
+<text x="32" y="46" font-size="26" font-weight="700">Study 101 · CPU I/O, IRQ and joypad state</text>
+<text x="32" y="76" font-size="15" fill="#94a3b8">Original reset-vector program · instruction-boundary event model</text>
+<rect x="32" y="105" width="179" height="83" rx="9" fill="#25364d" stroke="#6699cd"/><text x="49" y="137" font-size="19" font-weight="700">65C816 CPU</text><text x="49" y="164" font-size="15">128-bit checkpoint</text>
+<path d="M211 146h44" stroke="#94a3b8" stroke-width="3"/>
+<rect x="255" y="105" width="224" height="83" rx="9" fill="#25364d" stroke="#6699cd"/><text x="273" y="137" font-size="19" font-weight="700">CPU bus mux</text><text x="273" y="164" font-size="15">Global MDR · 8 bits</text>
+<path d="M479 146h48v-20h42m-42 20v64h42" fill="none" stroke="#94a3b8" stroke-width="3"/>
+<rect x="569" y="96" width="359" height="61" rx="9" fill="#25453d" stroke="#4ade80"/><text x="585" y="122" font-size="18" font-weight="700">WRAM aperture + port</text><text x="585" y="143" font-size="14">25-bit peripheral checkpoint</text>
+<rect x="569" y="170" width="359" height="74" rx="9" fill="#263b57" stroke="#60a5fa"/><text x="585" y="196" font-size="18" font-weight="700">NMI / IRQ / manual joypad</text><text x="585" y="220" font-size="14">64-bit retained I/O checkpoint</text>
+<path d="M750 244v27H121v-83" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="267" y="263" font-size="14" fill="#facc15">retained NMI edge + IRQ level</text>
+<text x="32" y="310" font-size="18" font-weight="700">Actual original CPU handler outputs</text>
+<g font-family="monospace" font-size="24" font-weight="700">
+<rect x="32" y="326" width="200" height="60" rx="8" fill="#263b57"/><text x="48" y="362">C2</text><rect x="255" y="326" width="200" height="60" rx="8" fill="#263b57"/><text x="271" y="362">41</text>
+<rect x="478" y="326" width="200" height="60" rx="8" fill="#263b57"/><text x="494" y="362">C2</text><rect x="701" y="326" width="227" height="60" rx="8" fill="#263b57"/><text x="717" y="362">5C</text>
+</g>
+<g font-size="13" fill="#94a3b8"><text x="92" y="361">NMI status</text><text x="315" y="361">Pad 1</text><text x="538" y="361">IRQ status</text><text x="762" y="361">Pad 2</text></g>
+<rect x="32" y="408" width="896" height="105" rx="12" fill="#172f2c" stroke="#4ade80"/>
+<text x="50" y="438" font-size="20" font-weight="700" fill="#86efac">Exact coordinated replay</text>
+<text x="50" y="468" font-size="16">40 CPU steps · 2 NMI · 2 IRQ · 20 WRAM writes · 73 direct I/O checks</text>
+<text x="50" y="494" font-size="16">128-bit CPU + 97-bit device state + 131,072 RAM bytes matched</text>
+<text x="32" y="543" font-size="13" fill="#94a3b8">Simulation only · no physical 5A22 cycle timing, autojoy, DMA, PPU or hardware qualification</text>
+</g></svg>
