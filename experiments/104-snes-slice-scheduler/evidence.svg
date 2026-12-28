@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 455" role="img" aria-labelledby="title">
+<title id="title">104 — automatic slice correction and journal capacity admission</title>
+<rect width="960" height="455" rx="18" fill="#111827"/>
+<g font-family="system-ui,sans-serif" fill="#e2e8f0">
+<text x="32" y="46" font-size="26" font-weight="700">Study 104 · bounded instruction-slice scheduler</text>
+<text x="32" y="75" font-size="15" fill="#94a3b8">Actual CPU + controller I/O + canonical RTL memory owner</text>
+<text x="32" y="112" font-size="18" font-weight="700">Original controller samples</text>
+<text x="32" y="173" font-size="18" font-weight="700">Replayed after rewind</text>
+<g font-family="monospace" font-size="24" font-weight="700">
+<rect x="340" y="91" width="130" height="41" rx="6" fill="#25453d"/><text x="390" y="120">01</text>
+<rect x="482" y="91" width="130" height="41" rx="6" fill="#263b57"/><text x="532" y="120">00</text>
+<rect x="624" y="91" width="130" height="41" rx="6" fill="#263b57"/><text x="674" y="120">01</text>
+<rect x="766" y="91" width="130" height="41" rx="6" fill="#263b57"/><text x="816" y="120">00</text>
+<rect x="340" y="152" width="130" height="41" rx="6" fill="#25453d"/><text x="390" y="181">01</text>
+<rect x="482" y="152" width="130" height="41" rx="6" fill="#66501b"/><text x="532" y="181">01</text>
+<rect x="624" y="152" width="130" height="41" rx="6" fill="#66501b"/><text x="674" y="181">00</text>
+<rect x="766" y="152" width="130" height="41" rx="6" fill="#66501b"/><text x="816" y="181">01</text>
+</g>
+<text x="32" y="230" font-size="18" font-weight="700">Capacity admission (8-page test)</text>
+<rect x="32" y="244" width="455" height="34" rx="5" fill="#64748b"/>
+<rect x="32" y="244" width="284" height="34" rx="5" fill="#60a5fa"/><text x="44" y="267" font-size="15" fill="#10243c">5 allocated pages</text>
+<text x="325" y="267" font-size="15" fill="#fff">3 remaining</text>
+<path d="M487 261h51" stroke="#facc15" stroke-width="3"/>
+<rect x="538" y="239" width="390" height="44" rx="6" fill="#66501b"/><text x="552" y="266" font-size="16">Abort before next instruction; restore all state</text>
+<rect x="32" y="311" width="896" height="96" rx="12" stroke="#4ade80" fill="#172f2c"/>
+<text x="51" y="342" font-size="22" font-weight="700" fill="#86efac">98,566 physical word comparisons</text>
+<text x="51" y="374" font-size="17">13 commands · 9 publications · 74 CPU steps · exact rejected-slice rollback</text>
+<text x="32" y="434" font-size="13" fill="#94a3b8">Linux simulation only · instruction slice ≠ SNES video frame · no physical qualification</text>
+</g></svg>
