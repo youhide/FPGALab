@@ -1,0 +1,125 @@
+// Original CPU, virtual external bus timing, PPU/CPU ports and bounded DMA.
+// One shared device bus and one atomic quiescent checkpoint.
+module snes_readback_system(
+    input logic clk,reset,step,advance,idle_master_enable,
+    output logic idle,done,fault,rejected,
+    output logic [127:0] cpu_state,
+    output logic [738:0] device_state,
+    input logic restore_valid,
+    input logic [127:0] restore_cpu,
+    input logic [738:0] restore_devices,
+    output logic restore_accepted,
+    input logic [11:0] pad1,pad2,
+    input logic frame_open,
+    input logic [7:0] free_pages,
+    output logic master_tick,backend_wait,
+    output logic [31:0] raster_field,
+    output logic [8:0] hcount,vcount,
+    output logic ram_valid,ram_write,
+    output logic [16:0] ram_address,
+    output logic [7:0] ram_wdata,
+    input logic ram_ready,
+    input logic [7:0] ram_rdata,
+    output logic rom_valid,
+    output logic [21:0] rom_address,
+    input logic rom_ready,
+    input logic [7:0] rom_rdata,
+    output logic vram_valid,vram_write,
+    output logic [14:0] vram_word,
+    output logic [1:0] vram_lanes,
+    output logic [15:0] vram_wdata,
+    input logic vram_ready,
+    input logic [15:0] vram_rdata,
+    output logic cgram_valid,cgram_write,
+    output logic [7:0] cgram_address,
+    output logic [14:0] cgram_wdata,
+    input logic cgram_ready,
+    input logic [14:0] cgram_rdata,
+    output logic forced_blank,
+    output logic [3:0] brightness,
+    output logic [14:0] bg_map_base,bg_tile_base,
+    output logic [9:0] bg_scroll_x,bg_scroll_y,
+    output logic bg_enabled
+);
+    logic cpu_idle,cpu_fault,cpu_valid,cpu_write,cpu_ready,cpu_rejected,cpu_restored;
+    logic [23:0] cpu_address;logic [7:0] cpu_wdata,cpu_rdata;
+    logic [1:0] irq_ack;
+    logic paced_valid,paced_write,paced_ready,paced_rejected,pacer_idle,pacer_tick,pacer_wait,fastrom,pacer_restored;
+    logic [23:0] paced_address;logic [7:0] paced_wdata,paced_rdata;
+    logic dma_selected,dma_ready,dma_rejected,dma_block,dma_owner,dma_done,dma_fault,dma_tick,dma_valid,dma_write,dma_restored;
+    logic [23:0] dma_address;logic [7:0] dma_wdata,dma_rdata;
+    logic [455:0] dma_cp;
+    logic shared_ready,shared_rejected;
+    logic [7:0] shared_rdata;
+    wire shared_valid=dma_owner?dma_valid:paced_valid&&!dma_selected;
+    wire shared_write=dma_owner?dma_write:paced_write;
+    wire [23:0] shared_address=dma_owner?dma_address:paced_address;
+    wire [7:0] shared_wdata=dma_owner?dma_wdata:paced_wdata;
+    logic io_selected,io_ready,io_rejected,nmi,irq,io_restored;
+    logic [7:0] io_rdata,mdr;
+    logic [63:0] io_cp;
+    logic ppu_selected,ppu_ready,ppu_rejected,ppu_restored;
+    logic [79:0] ppu_cp;
+    logic [7:0] ppu_rdata;
+    logic bg_selected,bg_ready,bg_rejected,bg_restored;
+    logic [51:0] bg_cp;
+    logic mem_ready,mem_rejected,mem_restored;
+    logic [7:0] mem_rdata;
+    logic [24:0] mem_cp;
+    logic [2:0] subdot;
+    logic hblank,vblank,dot_tick,time_restored;
+    logic [52:0] time_cp;
+    wire [7:0] flags=restore_cpu[119:112];
+    wire canonical_cpu=restore_cpu[127:123]==0&&!(restore_cpu[122]&&restore_cpu[121])&&
+        (!restore_cpu[120]||(flags[5:4]==2'b11&&restore_cpu[63:56]==8'h01))&&
+        (!flags[4]||(restore_cpu[31:24]==0&&restore_cpu[47:40]==0));
+    wire [52:0] time_target=restore_devices[686:634];
+    wire restored_short=time_target[21]&&time_target[11:3]==240;
+    wire restored_long=!restored_short&&(time_target[20:12]==323||time_target[20:12]==327);
+    wire canonical_time=time_target[20:12]<340&&time_target[11:3]<262&&time_target[2:0]<=(restored_long?5:3);
+    wire restore_all=restore_valid&&idle&&!reset&&canonical_cpu&&canonical_time&&
+        !restore_devices[738]&&restore_devices[632:625]==0&&restore_devices[143:138]==0&&restore_devices[79:73]==0&&restore_devices[47:43]==0;
+    assign idle=cpu_idle&&pacer_idle&&!dma_block;
+    assign fault=cpu_fault||dma_fault;
+    assign rejected=cpu_rejected||(dma_owner&&shared_rejected);
+    wire idle_master_tick=idle_master_enable&&idle&&cpu_state[121]&&!step&&!restore_valid&&!reset;
+    assign master_tick=pacer_tick||dma_tick||idle_master_tick;
+    assign backend_wait=pacer_wait||(dma_owner&&dma_valid&&!shared_ready&&!shared_rejected);
+    assign device_state={bg_cp,time_cp,fastrom,dma_cp,mdr,mem_cp,io_cp,ppu_cp};
+    assign paced_ready=!dma_owner&&(dma_selected?dma_ready:shared_ready);
+    assign paced_rejected=!dma_owner&&(dma_selected?dma_rejected:shared_rejected);
+    assign paced_rdata=dma_selected?dma_rdata:shared_rdata;
+    assign shared_ready=bg_selected?bg_ready:io_selected?io_ready:ppu_selected?ppu_ready:mem_ready;
+    assign shared_rejected=bg_selected?bg_rejected:io_selected?io_rejected:ppu_selected?ppu_rejected:mem_rejected;
+    assign shared_rdata=bg_selected?mdr:io_selected?io_rdata:ppu_selected?ppu_rdata:mem_rdata;
+    always_ff @(posedge clk)begin
+        if(reset)begin mdr<=0;restore_accepted<=0;end
+        else begin
+            restore_accepted<=restore_all;
+            if(restore_all)mdr<=restore_devices[176:169];
+            else if(cpu_valid&&cpu_ready)mdr<=cpu_write?cpu_wdata:cpu_rdata;
+            else if(dma_owner&&dma_valid&&shared_ready)mdr<=dma_write?dma_wdata:shared_rdata;
+        end
+    end
+    cpu816_interrupt cpu(clk,reset,step&&idle&&!restore_valid,cpu_idle,done,cpu_fault,cpu_valid,cpu_write,cpu_address,cpu_wdata,
+        cpu_ready,cpu_rdata,restore_all,restore_cpu,cpu_restored,cpu_state,irq,nmi,irq_ack);
+    snes_bus_pacer pacer(clk,reset,advance,cpu_valid,cpu_write,cpu_address,cpu_wdata,cpu_ready,cpu_rejected,cpu_rdata,
+        paced_valid,paced_write,paced_address,paced_wdata,paced_ready,paced_rejected,paced_rdata,
+        pacer_tick,pacer_wait,pacer_idle,fastrom,restore_all,restore_devices[633],pacer_restored);
+    snes_bidirectional_dma dma(clk,reset,paced_valid&&!dma_owner,paced_write,paced_address,paced_wdata,dma_selected,dma_ready,dma_rejected,dma_rdata,
+        frame_open,free_pages,cpu_idle&&pacer_idle,dma_block,dma_owner,dma_done,dma_fault,dma_tick,
+        dma_valid,dma_write,dma_address,dma_wdata,shared_ready,shared_rejected,shared_rdata,restore_all,restore_devices[632:177],dma_restored,dma_cp);
+    snes_ntsc_time timebase(clk,reset,master_tick,hcount,vcount,subdot,raster_field,hblank,vblank,dot_tick,
+        restore_all,time_target,time_restored,time_cp);
+    snes_cpu_io io(clk,reset,shared_valid,shared_write,shared_address,shared_wdata,mdr,io_selected,io_ready,io_rejected,io_rdata,
+        vblank,hblank,dot_tick,hcount,vcount,pad1,pad2,irq_ack==2'b10,nmi,irq,restore_all,restore_devices[143:80],io_restored,io_cp);
+    snes_ppu_readback ppu(clk,reset,shared_valid,shared_write,shared_address,shared_wdata,vblank,ppu_selected,ppu_ready,ppu_rejected,ppu_rdata,
+        vram_valid,vram_write,vram_word,vram_lanes,vram_wdata,vram_ready,vram_rdata,
+        cgram_valid,cgram_write,cgram_address,cgram_wdata,cgram_ready,cgram_rdata,
+        forced_blank,brightness,restore_all,restore_devices[79:0],ppu_restored,ppu_cp);
+    snes_bus mem(clk,reset,shared_valid&&!io_selected&&!ppu_selected&&!bg_selected,shared_write,shared_address,shared_wdata,
+        mem_ready,mem_rejected,mem_rdata,ram_valid,ram_write,ram_address,ram_wdata,ram_ready,ram_rdata,
+        rom_valid,rom_address,rom_ready,rom_rdata,restore_all,restore_devices[168:144],mem_restored,mem_cp);
+    snes_bg1_regs bg(clk,reset,shared_valid,shared_write,shared_address,shared_wdata,bg_selected,bg_ready,bg_rejected,
+        bg_map_base,bg_tile_base,bg_scroll_x,bg_scroll_y,bg_enabled,restore_all,restore_devices[738:687],bg_restored,bg_cp);
+endmodule
