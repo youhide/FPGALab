@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="title">
+<title id="title">106 — measured NTSC master time and external address pacing</title>
+<rect width="960" height="460" rx="18" fill="#111827"/>
+<g font-family="system-ui,sans-serif" fill="#e2e8f0">
+<text x="32" y="45" font-size="26" font-weight="700">Study 106 · external master-clock timing</text>
+<text x="32" y="75" font-size="15" fill="#94a3b8">Noninterlaced NTSC geometry · CPU-address speed classification</text>
+<rect x="32" y="106" width="896" height="87" rx="10" fill="#25364d" stroke="#6699cd"/>
+<text x="49" y="136" font-size="20" font-weight="700">714,732 tick-by-tick geometry checks</text>
+<text x="49" y="163" font-size="16">357,368 normal field + 357,364 short-line field · 178,160 dots</text>
+<text x="49" y="183" font-size="13" fill="#b6c8dc">340 dots/line · long dots 323 / 327 · short odd-field scanline 240</text>
+<text x="32" y="231" font-size="18" font-weight="700">Actual CPU external bytes and modeled tick cost per run</text>
+<rect x="32" y="246" width="524" height="36" rx="4" fill="#60a5fa"/>
+<rect x="556" y="246" width="280" height="36" fill="#a78bfa"/>
+<rect x="836" y="246" width="92" height="36" fill="#facc15"/>
+<text x="47" y="270" font-size="15" fill="#10243c">35 × 6 = 210 ticks</text><text x="573" y="270" font-size="15" fill="#211338">14 × 8 = 112 ticks</text><text x="845" y="270" font-size="13" fill="#332900">3×12</text>
+<rect x="32" y="311" width="896" height="104" rx="12" fill="#172f2c" stroke="#4ade80"/>
+<text x="50" y="344" font-size="22" font-weight="700" fill="#86efac">358 identical virtual master ticks</text>
+<text x="50" y="375" font-size="16">15 vs 203 backend wait fabric clocks · exact CPU/device/time state replay</text>
+<text x="50" y="397" font-size="13" fill="#94a3b8">262,144 speed-table checks · actual CPU program toggles MEMSEL</text>
+<text x="32" y="440" font-size="13" fill="#94a3b8">Virtual external bus timing only · no internal CPU cycles, refresh, DMA or hardware deadlines qualified</text>
+</g></svg>
