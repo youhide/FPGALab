@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title">
+<title id="title">111 — independent Snes9x reference comparison</title>
+<rect width="960" height="430" rx="18" fill="#111827"/>
+<g font-family="system-ui,sans-serif" fill="#e2e8f0">
+<text x="32" y="45" font-size="26" font-weight="700">Study 111 · independent SNES reference</text>
+<text x="32" y="76" font-size="15" fill="#94a3b8">Same original LoROM cartridge image · same controller sequence RRDL</text>
+<rect x="32" y="111" width="280" height="94" rx="10" fill="#263b57" stroke="#60a5fa"/><text x="50" y="141" font-size="20" font-weight="700">FPGALab RTL</text><text x="50" y="166" font-size="15">128×128 RGB555 board crop</text><text x="50" y="188" font-size="13">Original CPU, DMA and BG1</text>
+<rect x="648" y="111" width="280" height="94" rx="10" fill="#263b57" stroke="#60a5fa"/><text x="666" y="141" font-size="20" font-weight="700">Snes9x 1.63</text><text x="666" y="166" font-size="15">256×224 actual raster</text><text x="666" y="188" font-size="13">Independent upstream core</text>
+<path d="M312 158h40m296 0h-40" stroke="#94a3b8" stroke-width="3"/>
+<rect x="352" y="119" width="256" height="78" rx="10" fill="#25453d" stroke="#4ade80"/><text x="370" y="151" font-size="20" font-weight="700">Exact pixel comparison</text><text x="370" y="177" font-size="15">5 states · 81,920 pixels</text>
+<rect x="32" y="246" width="896" height="119" rx="12" stroke="#4ade80" fill="#172f2c"/>
+<text x="50" y="278" font-size="23" font-weight="700" fill="#86efac">5 byte-identical rendered PNGs</text>
+<text x="50" y="309" font-size="16">Player, gem and score agree at every state; actual images compared bit-for-bit</text>
+<text x="50" y="338" font-size="16">1,024 BG1 scroll-latch checks · unsupported modes explicitly refused</text>
+<text x="32" y="403" font-size="13" fill="#94a3b8">One original fixture and visible crop · not full game compatibility, full raster timing or physical qualification</text>
+</g></svg>
