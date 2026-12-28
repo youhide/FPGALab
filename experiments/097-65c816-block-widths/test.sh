@@ -34,6 +34,8 @@ fi
 "${VVP:-vvp}" ${VVP_FLAGS:-} "$tmp/alias"
 "${IVERILOG:-iverilog}" ${IVERILOG_FLAGS:-} -g2012 -s boundary_tb -o "$tmp/boundary" rtl/cpu816.sv tests/boundary_tb.sv
 "${VVP:-vvp}" ${VVP_FLAGS:-} "$tmp/boundary"
+"${IVERILOG:-iverilog}" ${IVERILOG_FLAGS:-} -g2012 -s max_move_tb -o "$tmp/max" rtl/cpu816.sv tests/max_move_tb.sv
+"${VVP:-vvp}" ${VVP_FLAGS:-} "$tmp/max"
 # Re-run the memory ALU and RMW integrated rollback using this CPU.
 (
     cd ../090-65c816-memory-netplay

@@ -29,6 +29,27 @@ to 00FF and 00FE. Emulation MVP wraps in the reverse direction;
 two while returning S to page one. Other directed CPU/control/
 address and composite-state tests pass.
 
+A second directed RAM test executes the full 65,536-byte count
+starting at A=FFFF in native forward mode and emulation backward
+mode, including repeated 8-bit wrap. Both transfer sequences run
+without restoring between bytes. It checks all 131,072 destination
+writes, the 16-bit count and repeat/final PC at every byte, the
+final indices and all 65,536 destination RAM bytes after each
+transfer. This directly covers the architectural maximum beyond
+the independent corpus's 1,000-byte maximum.
+
+## Full retained instruction regression
+
+In addition to the focused test, the optional full differential
+entry point passed with the finalized CPU: 968,672 vectors under
+two schedules (1,937,344 executions), all 256 opcode byte values
+and 256 nonfault decoder paths. It accepted 4,765,332 reads and
+273,300 writes, with 10,078,725 in-flight restore refusals and
+15,117,357 checked abstract bus cycles. The local reference still
+expects 1,026 explicit refusal vectors for restricted behavior;
+no unexpected mismatch was observed. The full directed and live
+UDP compatibility regression also passed.
+
 ## Complete external transfer programs
 
 Four pinned data files (`44.e/n.json`, `54.e/n.json`) have 100

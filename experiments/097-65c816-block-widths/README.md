@@ -10,6 +10,8 @@ the full accumulator count. Each completed byte is an interruptible
 checkpoint boundary; the PC returns to the opcode until count
 underflow, when the instruction finishes.
 
+A directed RAM test also runs the full 65,536-byte transfer count in native and emulation.
+
 PLB also now uses the full intermediate stack address in emulation,
 canonicalizing S only on retirement, as documented for this
 extended stack pull. A page-two read at S=01FF is verified.
