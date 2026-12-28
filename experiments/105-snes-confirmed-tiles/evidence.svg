@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title">
+<title id="title">Study 105 confirmed diagnostic tilemap presentation</title>
+<rect width="960" height="430" rx="18" fill="#111827"/>
+<g font-family="system-ui,sans-serif" fill="#e2e8f0">
+<text x="32" y="45" font-size="26" font-weight="700">Study 105 · confirmed tilemap presentation</text>
+<text x="32" y="76" font-size="15" fill="#94a3b8">Actual CPU-written VRAM/CGRAM · stable confirmed source · atomic front image</text>
+<rect x="32" y="107" width="208" height="83" rx="9" fill="#25364d" stroke="#6699cd"/><text x="48" y="138" font-size="20" font-weight="700">Memory owner</text><text x="48" y="163" font-size="14">6,260 read requests</text>
+<path d="M240 149h54" stroke="#94a3b8" stroke-width="3"/>
+<rect x="294" y="107" width="237" height="83" rx="9" fill="#263b57" stroke="#60a5fa"/><text x="310" y="138" font-size="20" font-weight="700">2bpp tile sampler</text><text x="310" y="163" font-size="14">Map → row → palette</text>
+<path d="M531 149h52" stroke="#94a3b8" stroke-width="3"/>
+<rect x="583" y="94" width="345" height="56" rx="8" fill="#263b57" stroke="#60a5fa"/><text x="600" y="119" font-size="18" font-weight="700">Staging bank · 1,024 pixels</text><text x="600" y="139" font-size="13">Reject if source lease is lost</text>
+<rect x="583" y="170" width="345" height="56" rx="8" fill="#25453d" stroke="#4ade80"/><text x="600" y="197" font-size="18" font-weight="700">Front bank · complete image</text><text x="600" y="216" font-size="13">Swap only on full image completion</text>
+<path d="M752 150v20" stroke="#4ade80" stroke-width="3"/>
+<rect x="32" y="260" width="896" height="112" rx="12" stroke="#4ade80" fill="#172f2c"/>
+<text x="50" y="294" font-size="22" font-weight="700" fill="#86efac">3,072 exact RGB555 comparisons</text>
+<text x="50" y="326" font-size="16">2 complete publications · 1 speculative refusal · 1 interrupted staging render</text>
+<text x="50" y="351" font-size="16">Previous image retained; actual capture included</text>
+<text x="32" y="404" font-size="13" fill="#94a3b8">Diagnostic simulation · no real raster timebase, concurrent scanout, actual hardware or full SNES PPU claim</text>
+</g></svg>
