@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="t d">
+<title id="t">Data address provenance and bank wrapping</title>
+<desc id="d">Direct and stack word accesses wrap within bank zero; absolute and long use 24-bit progression. 131072 local and 240000 external/refusal executions, no unexpected mismatches.</desc>
+<rect width="1000" height="460" rx="18" fill="#111c2a"/>
+<g font-family="monospace" fill="#edf3ff">
+<text x="32" y="43" font-size="16" fill="#79e0bd">FPGALAB / STUDY 096 / DATA ADDRESSES</text>
+<text x="32" y="83" font-size="29" font-weight="bold">Same address, different wrap policy</text>
+<text x="32" y="116" font-size="15" fill="#9eb2cb">Addressing mode selects the carry boundary, not the numerical bank alone.</text>
+<rect x="32" y="142" width="450" height="90" rx="10" fill="#223548"/>
+<rect x="518" y="142" width="450" height="90" rx="10" fill="#223548"/>
+<text x="50" y="171" font-size="14" fill="#9eb2cb">DIRECT / STACK-RELATIVE</text><text x="50" y="205" font-size="24">00:FFFF → 00:0000</text>
+<text x="536" y="171" font-size="14" fill="#9eb2cb">ABSOLUTE / LONG / INDIRECT DATA</text><text x="536" y="205" font-size="24">00:FFFF → 01:0000</text>
+<g font-size="14" fill="#9eb2cb"><text x="34" y="275">Local executions</text><text x="365" y="275">External + refusal runs</text><text x="755" y="275">Unexpected mismatch</text></g>
+<g font-size="32" font-weight="bold"><text x="34" y="316">131,072</text><text x="365" y="316">240,000</text><text x="755" y="316" fill="#79e0bd">0</text></g>
+<rect x="32" y="346" width="936" height="57" rx="8" fill="#223548"/>
+<text x="50" y="381" font-size="16" fill="#f5bd75">28 disputed unaligned E-mode pointer cases explicitly refused, not called matches.</text>
+<text x="34" y="436" font-size="14" fill="#9eb2cb">3,421 ALUTs · 310 FFs · structural mapping only · no physical qualification</text>
+</g></svg>
