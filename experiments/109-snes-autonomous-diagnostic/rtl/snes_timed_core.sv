@@ -1,0 +1,82 @@
+// Portable synthesizable diagnostic system boundary. The ROM is supplied
+// externally; this module exposes only quiescent command and inspection
+// interfaces, free from board-specific pins and vendor primitives.
+module snes_timed_core(
+    input logic clk,system_reset,advance,
+    input logic cmd_valid,
+    input logic [1:0] cmd_op,
+    input logic [6:0] cmd_steps,
+    input logic [31:0] cmd_target,
+    input logic [23:0] cmd_context,
+    output logic cmd_ready,cmd_done,cmd_rejected,publish,fault,
+    output logic [31:0] published_frame,retained_floor,
+    output logic [127:0] published_cpu,
+    output logic [654:0] published_devices,
+    output logic [6:0] allocated_pages,
+    output logic master_tick,backend_wait,boot_ready,
+    output logic rom_valid,
+    output logic [21:0] rom_address,
+    input logic rom_ready,
+    input logic [7:0] rom_rdata,
+    input logic inspect_valid,
+    input logic [15:0] inspect_address,
+    output logic inspect_ready,inspect_done,inspect_rejected,
+    output logic [31:0] inspect_data
+);
+    wire reset=system_reset||!boot_ready;
+    logic idle,done,core_fault,core_rejected,restore_accepted,step,restore_valid;
+    logic [127:0] cpu_state,restore_cpu;
+    logic [654:0] device_state,restore_devices;
+    logic [11:0] pad1,pad2;
+    logic frame_open;
+    logic [31:0] raster_field;
+    logic [8:0] hcount,vcount;
+    logic ram_valid,ram_write,vram_valid,cgram_valid,forced_blank;
+    logic [16:0] ram_address;
+    logic [7:0] ram_wdata,cgram_address,ram_rdata;
+    logic [14:0] vram_word,cgram_wdata;
+    logic [1:0] vram_lanes;
+    logic [15:0] vram_wdata;
+    logic [3:0] brightness;
+    logic ram_ready,vram_ready,cgram_ready;
+    wire [7:0] free_pages=8'd64-{1'b0,allocated_pages};
+    snes_timed_dma_system core(clk,reset,step,advance,idle,done,core_fault,core_rejected,
+        cpu_state,device_state,restore_valid,restore_cpu,restore_devices,restore_accepted,pad1,pad2,
+        frame_open,free_pages,master_tick,backend_wait,raster_field,hcount,vcount,ram_valid,ram_write,
+        ram_address,ram_wdata,ram_ready,ram_rdata,rom_valid,rom_address,rom_ready,rom_rdata,
+        vram_valid,vram_word,vram_lanes,vram_wdata,vram_ready,cgram_valid,cgram_address,cgram_wdata,cgram_ready,
+        forced_blank,brightness);
+    logic guest_valid,guest_write,guest_conflict,guest_ready,owner_fault;
+    logic [15:0] guest_address;logic [3:0] guest_mask;logic [31:0] guest_data,guest_rdata;
+    snes_memory_map mapper(ram_valid,ram_write,ram_address,ram_wdata,vram_valid,vram_word,vram_lanes,vram_wdata,
+        cgram_valid,cgram_address,cgram_wdata,guest_valid,guest_write,guest_conflict,guest_address,
+        guest_mask,guest_data,guest_ready,guest_rdata,ram_ready,vram_ready,cgram_ready,ram_rdata);
+    logic ctl_mem_valid,host_ready,host_done,host_rejected;
+    logic [2:0] ctl_mem_op;
+    logic [31:0] ctl_mem_target,host_data,frame;
+    logic inspect_active,ctl_ready,controller_fault;
+    wire inspect_launch=inspect_valid&&inspect_ready;
+    assign inspect_ready=ctl_ready&&!inspect_active&&!cmd_valid&&!fault;
+    assign cmd_ready=ctl_ready&&!inspect_active&&!fault;
+    assign fault=controller_fault||owner_fault||guest_conflict;
+    assign inspect_data=host_data;
+    always_ff @(posedge clk)begin
+        if(reset)begin inspect_active<=0;inspect_done<=0;inspect_rejected<=0;end
+        else begin
+            inspect_done<=0;inspect_rejected<=0;
+            if(inspect_launch)inspect_active<=1;
+            else if(inspect_active&&host_done)begin inspect_active<=0;inspect_done<=1;inspect_rejected<=host_rejected;end
+        end
+    end
+    snes_memory_owner #(.POOL_BITS(6)) owner(clk,system_reset,boot_ready,guest_valid,guest_write,guest_conflict,
+        guest_address,guest_mask,guest_data,guest_ready,guest_rdata,owner_fault,ctl_mem_valid||inspect_launch,
+        inspect_launch?3'd6:ctl_mem_op,ctl_mem_target,inspect_address,host_ready,host_done,host_rejected,
+        host_data,frame_open,frame,retained_floor,allocated_pages);
+    logic [23:0] context_state;
+    assign {pad1,pad2}=context_state;
+    snes_timed_slice_controller ctl(clk,reset,cmd_valid&&!inspect_active,cmd_op,cmd_steps,cmd_target,cmd_context,
+        ctl_ready,cmd_done,cmd_rejected,controller_fault,publish,published_frame,published_cpu,published_devices,
+        step,restore_valid,restore_cpu,restore_devices,idle,done,core_fault,core_rejected,restore_accepted,cpu_state,device_state,
+        context_state,ctl_mem_valid,ctl_mem_op,ctl_mem_target,host_ready,host_done,host_rejected,owner_fault,
+        frame,retained_floor,allocated_pages);
+endmodule

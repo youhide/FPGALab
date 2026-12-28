@@ -57,7 +57,7 @@ module snes_dma #(parameter integer MAX_BYTES=32)(
     logic [15:0] end_a;
     always_comb begin
         admission=frame_open&&mm_wdata!=0;
-        total=0;end_a=0;
+        total=0;end_a=0;k=0;
         for(j=0;j<8;j=j+1)if(mm_wdata[j])begin
             total=total+(das[j]==0?65536:32'(das[j]));
             end_a=dmap[j][3]?a1t[j]:dmap[j][4]?a1t[j]-(das[j]-1'b1):a1t[j]+(das[j]-1'b1);

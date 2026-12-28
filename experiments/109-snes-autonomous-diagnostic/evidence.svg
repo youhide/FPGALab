@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="title">
+<title id="title">Study 109 autonomous diagnostic and Cyclone V structural mapping</title>
+<rect width="960" height="450" rx="18" fill="#111827"/>
+<g font-family="system-ui,sans-serif" fill="#e2e8f0">
+<text x="32" y="45" font-size="26" font-weight="700">Study 109 · autonomous timed-console diagnostic</text>
+<text x="32" y="75" font-size="15" fill="#94a3b8">Original CPU/DMA fixture · independent oracle · Cyclone V structural mapping</text>
+<rect x="32" y="105" width="432" height="121" rx="10" fill="#172f2c" stroke="#4ade80"/>
+<text x="50" y="137" font-size="23" font-weight="700" fill="#86efac">PASS × 2</text><text x="50" y="168" font-size="18">197,120 compared words / run</text>
+<text x="50" y="195" font-size="15">1,042,639 fabric cycles · 3,368 virtual ticks</text>
+<rect x="482" y="105" width="446" height="121" rx="10" fill="#3d2429" stroke="#f87171"/>
+<text x="500" y="137" font-size="23" font-weight="700" fill="#fca5a5">Bad oracle refused × 2</text>
+<text x="500" y="168" font-size="18">Fails after 4 checked words</text><text x="500" y="195" font-size="15">No false success verdict</text>
+<text x="32" y="263" font-size="19" font-weight="700">Mapped primitive counts · no fitted timing</text>
+<rect x="32" y="278" width="274" height="74" rx="8" fill="#25364d"/><text x="49" y="309" font-size="22" font-weight="700">10,478 ALUT</text><text x="49" y="335" font-size="14">4,299 FF primitives</text>
+<rect x="321" y="278" width="274" height="74" rx="8" fill="#263b57"/><text x="338" y="309" font-size="22" font-weight="700">210 M10K</text><text x="338" y="335" font-size="14">~37.7% nominal count of 557</text>
+<rect x="610" y="278" width="318" height="74" rx="8" fill="#263b57"/><text x="627" y="309" font-size="22" font-weight="700">839 MLAB cells</text><text x="627" y="335" font-size="14">32×1 primitives, not physical blocks</text>
+<text x="32" y="389" font-size="16" fill="#facc15">Next physical gate: official Study 099 board project fitting and timing review</text>
+<text x="32" y="425" font-size="13" fill="#94a3b8">Simulation and structural synthesis only · no placement, board framework fit, bitstream or hardware test</text>
+</g></svg>
