@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="title">
+<title id="title">107 — CPU-configured bounded DMA ownership</title>
+<rect width="960" height="460" rx="18" fill="#111827"/>
+<g font-family="system-ui,sans-serif" fill="#e2e8f0">
+<text x="32" y="45" font-size="26" font-weight="700">Study 107 · bounded general DMA ownership</text>
+<text x="32" y="75" font-size="15" fill="#94a3b8">Real CPU-configured channels · exclusive bus · journaled PPU targets</text>
+<rect x="32" y="107" width="180" height="80" rx="9" fill="#25364d" stroke="#6699cd"/><text x="48" y="138" font-size="20" font-weight="700">65C816 CPU</text><text x="48" y="163" font-size="14">4300–4376, 420B</text>
+<path d="M212 147h44" stroke="#94a3b8" stroke-width="3"/>
+<rect x="256" y="107" width="260" height="80" rx="9" fill="#263b57" stroke="#60a5fa"/><text x="272" y="138" font-size="20" font-weight="700">8-channel DMA</text><text x="272" y="163" font-size="14">8 patterns · bounded preflight</text>
+<path d="M516 147h46v-23h35m-35 23v47h35" fill="none" stroke="#94a3b8" stroke-width="3"/>
+<rect x="597" y="95" width="331" height="59" rx="8" fill="#263b57" stroke="#60a5fa"/><text x="613" y="121" font-size="19" font-weight="700">Channel 0 · ROM → VRAM</text><text x="613" y="142" font-size="14">16 bytes · mode 1</text>
+<rect x="597" y="165" width="331" height="59" rx="8" fill="#25453d" stroke="#4ade80"/><text x="613" y="191" font-size="19" font-weight="700">Channel 1 · ROM → CGRAM</text><text x="613" y="212" font-size="14">8 bytes · mode 0</text>
+<text x="32" y="261" font-size="18" font-weight="700">Virtual timing per integrated run</text>
+<rect x="32" y="274" width="100" height="35" rx="4" fill="#64748b"/><rect x="132" y="274" width="796" height="35" rx="4" fill="#60a5fa"/>
+<text x="42" y="297" font-size="14" fill="#fff">24 overhead</text><text x="148" y="297" font-size="15" fill="#10243c">24 bytes × 8 = 192 ticks</text>
+<rect x="32" y="331" width="896" height="94" rx="12" fill="#172f2c" stroke="#4ade80"/>
+<text x="50" y="362" font-size="22" font-weight="700" fill="#86efac">147,840 canonical physical word comparisons</text>
+<text x="50" y="394" font-size="16">86 CPU steps · 48 DMA reads / writes · 432 virtual ticks · 2 pages per run</text>
+<text x="32" y="447" font-size="13" fill="#94a3b8">Virtual A-to-B DMA subset · no HDMA, full alignment, real-time timing or hardware qualification</text>
+</g></svg>
