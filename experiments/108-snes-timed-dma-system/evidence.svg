@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="title">
+<title id="title">108 — unified CPU and DMA virtual master time rollback</title>
+<rect width="960" height="450" rx="18" fill="#111827"/>
+<g font-family="system-ui,sans-serif" fill="#e2e8f0">
+<text x="32" y="45" font-size="26" font-weight="700">Study 108 · unified timed rollback system</text>
+<text x="32" y="75" font-size="15" fill="#94a3b8">Exclusive CPU/DMA master tick stream · device and raster checkpoint</text>
+<rect x="32" y="107" width="229" height="83" rx="9" fill="#25364d" stroke="#6699cd"/><text x="48" y="139" font-size="19" font-weight="700">CPU external bus</text><text x="48" y="163" font-size="15">2,720 ticks</text>
+<rect x="32" y="204" width="229" height="71" rx="9" fill="#263b57" stroke="#60a5fa"/><text x="48" y="233" font-size="19" font-weight="700">General DMA</text><text x="48" y="257" font-size="15">648 ticks · 72 bytes</text>
+<path d="M261 149h43v43h45m-88 47h43v-47" fill="none" stroke="#94a3b8" stroke-width="3"/>
+<rect x="349" y="152" width="258" height="83" rx="9" fill="#263b57" stroke="#60a5fa"/><text x="365" y="183" font-size="19" font-weight="700">Virtual master time</text><text x="365" y="208" font-size="14">53-bit NTSC position</text>
+<path d="M607 192h48" stroke="#94a3b8" stroke-width="3"/>
+<rect x="655" y="152" width="273" height="83" rx="9" fill="#25453d" stroke="#4ade80"/><text x="671" y="181" font-size="18" font-weight="700">Boundary checkpoint</text><text x="671" y="207" font-size="14">128 CPU + 655 device bits</text>
+<rect x="32" y="304" width="896" height="105" rx="12" fill="#172f2c" stroke="#4ade80"/>
+<text x="50" y="336" font-size="22" font-weight="700" fill="#86efac">964 identical slice ticks after correction and replay</text>
+<text x="50" y="368" font-size="16">766 vs 1,491 wait clocks · 246,400 physical word comparisons</text>
+<text x="50" y="391" font-size="14">29-page pressure → 36-page reservation denial → complete rollback</text>
+<text x="32" y="434" font-size="13" fill="#94a3b8">Virtual external bus and DMA timing · instruction slices · no full CPU/video frame timing or hardware qualification</text>
+</g></svg>
