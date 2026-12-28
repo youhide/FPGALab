@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title">
+<title id="title">Study 102 measured VRAM and CGRAM memory-port replay</title>
+<rect width="960" height="430" rx="18" fill="#111827"/>
+<g font-family="system-ui,sans-serif" fill="#e2e8f0">
+<text x="32" y="45" font-size="26" font-weight="700">Study 102 · original CPU to planar pixels</text>
+<text x="32" y="75" font-size="15" fill="#94a3b8">Forced-blank write ports · separate video memories · 2bpp tile sampler</text>
+<rect x="32" y="109" width="172" height="75" rx="9" fill="#25364d" stroke="#6699cd"/><text x="47" y="141" font-size="20" font-weight="700">65C816</text><text x="47" y="165" font-size="14">122 steps</text>
+<path d="M204 146h40" stroke="#94a3b8" stroke-width="3"/>
+<rect x="244" y="109" width="187" height="75" rx="9" fill="#25364d" stroke="#6699cd"/><text x="261" y="141" font-size="19" font-weight="700">PPU ports</text><text x="261" y="165" font-size="14">48-bit checkpoint</text>
+<path d="M431 146h38v-25h32m-32 25v42h32" stroke="#94a3b8" stroke-width="3" fill="none"/>
+<rect x="501" y="94" width="180" height="54" rx="7" fill="#263b57" stroke="#60a5fa"/><text x="517" y="117" font-size="18" font-weight="700">64 KiB VRAM</text><text x="517" y="135" font-size="12">32 byte writes</text>
+<rect x="501" y="161" width="180" height="54" rx="7" fill="#25453d" stroke="#4ade80"/><text x="517" y="184" font-size="18" font-weight="700">256 CGRAM</text><text x="517" y="202" font-size="12">8 color writes</text>
+<path d="M681 121h31v26h24m-55 41h31v-41" fill="none" stroke="#94a3b8" stroke-width="3"/>
+<rect x="736" y="109" width="192" height="75" rx="9" fill="#263b57" stroke="#60a5fa"/><text x="751" y="141" font-size="18" font-weight="700">RGB555 pixels</text><text x="751" y="165" font-size="14">256 exact samples</text>
+<rect x="32" y="254" width="896" height="120" rx="12" stroke="#4ade80" fill="#172f2c"/>
+<text x="51" y="285" font-size="23" font-weight="700" fill="#86efac">262,144 VRAM address-remap comparisons</text>
+<text x="51" y="315" font-size="17">Exact CPU + 145-bit device registers and complete VRAM/CGRAM replay</text>
+<text x="51" y="345" font-size="17">All 4 tile orientations compared with independent color-index oracle</text>
+<text x="32" y="404" font-size="13" fill="#94a3b8">Linux RTL simulation only · incomplete renderer · no device programming or physical qualification</text>
+</g></svg>
